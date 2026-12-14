@@ -22,6 +22,8 @@ from pathlib import Path
 
 import yaml
 
+from tests import _skip
+
 PASS, FAIL = [], []
 SIGTERM_AT = ""
 
@@ -146,8 +148,9 @@ def main() -> int:
         str(sorted(p.name for p in (tmp / "backups").glob("*"))))
 
     if sys.platform != "darwin":
-        print("  [SKIPPED] stop during a long backup: generates a ~360 MB database, which is heavy "
-              "work and never runs on the VM. The VM proof is a real systemctl stop mid-backup.")
+        _skip.skip("stop during a long backup",
+                   "macOS only: generates a ~360 MB database, heavy work that never runs on the VM "
+                   "(the VM proof is a real systemctl stop mid-backup)")
     else:
         big = Path(tempfile.mkdtemp(prefix="newsfeed-shutdown-big-"))
         cfg_big = make_config(big, on_start=True)
@@ -174,8 +177,8 @@ def main() -> int:
             str(sorted(p.name for p in (big / "backups").glob("*"))))
         import shutil as _sh; _sh.rmtree(big, ignore_errors=True)
 
-    print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
-    return 1 if FAIL else 0
+    print(f"\n{len(PASS)} passed, {len(FAIL)} failed, {len(_skip.SKIPPED)} skipped")
+    return _skip.exit_code(FAIL)
 
 
 if __name__ == "__main__":

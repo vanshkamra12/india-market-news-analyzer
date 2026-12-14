@@ -32,6 +32,12 @@ from .timestamps import ValidatedStamp
 log = logging.getLogger("newsfeed.daemon")
 
 
+# "Never flushed". Not 0.0: time.monotonic() counts from boot on Linux, so on a host up for less
+# than monitoring.state_flush_sec -- the VM after every reboot, a fresh CI runner -- 0.0 made the
+# first flush wait until that many seconds after boot. Found by the first CI run.
+INITIAL_STATE_FLUSH = float("-inf")
+
+
 class Daemon:
     def __init__(self, cfg, console=None, tail_filter=None) -> None:
         self.cfg = cfg
@@ -46,9 +52,9 @@ class Daemon:
         self.started_wall: str = ""
         self.started_monotonic: float = 0.0
         self.health_events: list[str] = []
-        # 0.0 means the first poll flushes immediately, which corrects the stale values a restart
-        # leaves behind rather than waiting out a full interval.
-        self._last_state_flush: float = 0.0
+        # The first poll flushes immediately, which corrects the stale values a restart leaves
+        # behind rather than waiting out a full interval. See INITIAL_STATE_FLUSH.
+        self._last_state_flush: float = INITIAL_STATE_FLUSH
         self._stop_requested_at: float | None = None
         self.stopped_by_signal: str | None = None
         # Set on stop so an hourly backup in progress (copy + integrity_check, ~3 min on the VM,

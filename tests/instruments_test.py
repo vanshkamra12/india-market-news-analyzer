@@ -442,7 +442,8 @@ def source_state_flush_section() -> None:
     import asyncio
     import sqlite3
     import time as _time
-    from newsfeed.daemon import Daemon
+    from newsfeed import daemon as daemon_mod
+    from newsfeed.daemon import INITIAL_STATE_FLUSH, Daemon
     from newsfeed.scheduler import SourceState
 
     conn = sqlite3.connect(":memory:")
@@ -470,7 +471,7 @@ def source_state_flush_section() -> None:
             self.conn = conn
             self.states = [st]
             self.write_lock = asyncio.Lock()
-            self._last_state_flush = 0.0
+            self._last_state_flush = INITIAL_STATE_FLUSH     # the daemon's own starting value
             self.cfg = self
             self._flush_sec = flush_sec
         def get(self, key):
@@ -495,6 +496,27 @@ def source_state_flush_section() -> None:
     check("consecutive_failures advanced", after["consecutive_failures"] == 2)
     check("updated_at advanced -- the column whose freezing exposed the fault",
           after["updated_at"] != before["updated_at"])
+
+    print("\n  -- a host booted less than one interval ago (every VM reboot, every fresh CI runner) --")
+    # time.monotonic() counts from boot on Linux. With the old starting value of 0.0 the first
+    # flush on such a host waited until state_flush_sec after boot; CI caught it on its first run.
+    from types import SimpleNamespace
+    real_time = daemon_mod.time
+    def flush_just_booted(initial):
+        conn.execute("UPDATE sources SET last_success_at='2026-01-01T00:00:00Z' WHERE id=1")
+        s2 = Stub(300)
+        s2._last_state_flush = initial
+        daemon_mod.time = SimpleNamespace(monotonic=lambda: 60.0)
+        try:
+            asyncio.run(Daemon._flush_state_if_due(s2))
+        finally:
+            daemon_mod.time = real_time
+        return conn.execute("SELECT last_success_at FROM sources WHERE id=1").fetchone()[0]
+    check("60 s after boot, the first call still flushes",
+          flush_just_booted(INITIAL_STATE_FLUSH) == st.last_success_wall)
+    check("and with the old 0.0 it would not have -- the check is falsifiable",
+          flush_just_booted(0.0) == "2026-01-01T00:00:00Z")
+    flush_just_booted(INITIAL_STATE_FLUSH)          # leave the row as the next section expects
 
     print("\n  -- rate limiting: a second call inside the interval must NOT write again --")
     st.last_success_wall = "2026-10-10T13:00:00.000Z"
