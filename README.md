@@ -4,9 +4,13 @@
 
 - **222,168 articles from 47 public feeds** (regulators, exchanges, central banks, financial
   press), ingested from 2 Sep to 14 Dec 2026 by a daemon on a 1 GB cloud VM.
-- **Median detection time of 61 s** on official tier-0 feeds (government, RBI, Fed, ECB): the
-  time from our previous poll to storing a new item, over 7,485 items, 91% of them from PIB. Two
-  independent calculations agree (61.4 s from the stored latency, 61.0 s from the poll log).
+- **New items on official feeds are stored within about one poll cycle.** The tier-0 feeds
+  (government, RBI, SEBI, Fed, ECB) are polled about every 60 s. The median time from our
+  previous poll of a feed to storing a new item is 61 s (7,485 items, 91% of them from PIB; two
+  independent calculations agree). That figure is bounded by the poll interval; it is not the
+  time since publication. Feeds can lag the publisher's own site: PIB's release pages appeared
+  about 7.5 minutes (447 s) before we stored the item, and at most 60 s of that was our polling
+  (measured early in the project).
 - **No LLM or ML in the pipeline.** Every tagger, matcher and linker is a keyword, a regular
   expression or arithmetic, so a rerun gives the same output.
 - **23 test suites**, run in CI with no data. A check that needs the private corpus prints

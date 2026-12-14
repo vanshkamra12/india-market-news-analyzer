@@ -103,10 +103,15 @@ from every accuracy measurement in this criterion. See NOTES L28.
 shutdowns: 135 → 135, 173 → 173, and 233 → 235 articles (the 2 being genuinely new),
 with zero duplicate identity keys and zero duplicate raw payloads each time.
 
-### 7. `stats` reports p50 / p90 / p99 detection latency and the dedup collapse rate
-**Status: partially met.** Latency percentiles and the decomposition exist and are
-reported by the run report; the collapse rate is reported by `newsfeed dedup`. The
-unified `newsfeed stats` command is Step 9.
+### 7. Detection latency percentiles and the dedup collapse rate are reported
+**Status: partially met. There is no `stats` command:** it was planned (Step 9) and never
+built. What exists instead:
+- the report at the end of `./newsfeed.sh run` prints, per source, the publisher floor and the
+  p50 and p90 of total publish-to-detection latency;
+- `our_detection_sec` percentiles are printed by no command; query the `v_latency_sample` and
+  `v_latency_decomposition` views;
+- `./newsfeed.sh dedup --rebuild` prints the collapse rate;
+- p99 is not reported anywhere.
 
 ---
 
