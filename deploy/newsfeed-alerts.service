@@ -1,0 +1,15 @@
+[Unit]
+Description=newsfeed alarm check (ntfy push)
+# Deliberately NOT After=newsfeed.service: the alerter must run even when the daemon will not
+# start, which is precisely the case it exists to report.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/news-analyzer
+ExecStart=/home/ubuntu/news-analyzer/.venv/bin/python scripts/alerts.py
+StandardOutput=append:/home/ubuntu/news-analyzer/logs/alerts.log
+StandardError=append:/home/ubuntu/news-analyzer/logs/alerts.log
+Nice=10

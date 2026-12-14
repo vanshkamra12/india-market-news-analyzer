@@ -1,0 +1,12 @@
+[Unit]
+Description=run the newsfeed alarm check every 5 minutes
+
+[Timer]
+# 2 min after boot so a failed daemon start is reported rather than waiting out a full period.
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

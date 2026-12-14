@@ -1,0 +1,58 @@
+# ALLOWLIST. Everything at the top level is ignored unless it is un-ignored below, so a new
+# database, export, log, backup or credential file can never be committed by accident: it would
+# have to be named here first. Data, eval/ (blind grading sets), HANDOFF.md and NOTES.md (working
+# state and log), logs/, run/, archive/, backups/, launchd plists and every dotfile stay local.
+/*
+
+!/.gitignore
+!/.github/
+!/newsfeed/
+!/eventstudy/
+!/tests/
+!/scripts/
+!/deploy/
+!/docs/
+!/config.yaml
+!/requirements.txt
+!/requirements-mac.txt
+!/newsfeed.sh
+!/HYPOTHESES.md
+!/ACCEPTANCE.md
+!/RECOVERY.md
+!/README.md
+!/LICENSE
+
+# Claude Code's working instructions stay local, like HANDOFF.md and NOTES.md.
+/CLAUDE.md
+
+# Inside the allowed directories: never data. The event study's data and raw price files
+# (NSE Indices terms) live beside its code and must not follow it.
+/eventstudy/data/
+/eventstudy/raw/
+__pycache__/
+*.pyc
+.DS_Store
+._*
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.parquet
+*.ndjson
+*.gz
+*.zip
+*.tar
+*.csv
+*.log
+
+# Credentials and capability values, wherever they turn up. An ntfy topic is publish-AND-subscribe,
+# and a healthchecks ping URL lets anyone keep the dead-man alive from outside -- which would
+# silence the alarm it exists to raise. Host and key path are read from .vm_host / .vm_key.
+.env
+.env.*
+*.key
+*.pem
+.vm_*
+.ntfy_topic
+.healthchecks_url
+.secret_scan_extra

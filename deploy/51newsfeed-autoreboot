@@ -1,0 +1,14 @@
+// A kernel security update that never activates is not a security update: linux-image-oracle
+// was installed on 2026-10-07 and the host kept running the old kernel. Rebooting is only safe
+// because systemd reboot survival is proven -- the daemon came back 21s after boot with a
+// measured 133s ingestion gap, well inside the 900s outage threshold.
+//
+// 20:30 UTC = 02:00 IST: after the US close (20:00 UTC) and long before the Indian pre-open
+// (03:45 UTC), so the gap lands in the quietest part of the day for this corpus.
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "20:30";
+// Otherwise one forgotten ssh session postpones the reboot indefinitely.
+Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
+// Old kernels at ~100 MB each would otherwise accumulate on /boot.
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";

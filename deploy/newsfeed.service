@@ -1,0 +1,43 @@
+[Unit]
+Description=newsfeed ingestion daemon
+Documentation=file:/home/ubuntu/news-analyzer/RECOVERY.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/news-analyzer
+# No --duration: runs until signalled. systemd owns the lifetime.
+ExecStart=/home/ubuntu/news-analyzer/.venv/bin/python -m newsfeed run
+# SIGTERM lets the daemon drain in-flight polls and write its pidfile cleanly.
+KillSignal=SIGTERM
+TimeoutStopSec=90
+Restart=always
+RestartSec=15
+
+# 1 GB host. MemoryHigh throttles and reclaims before MemoryMax kills, so a spike is
+# slowed rather than fatal -- the failure mode that lost 6.4 days on the Mac was an
+# out-of-memory kill, so dying on a spike is exactly what must not happen here.
+MemoryHigh=600M
+MemoryMax=800M
+# Prefer being reclaimed over being killed.
+OOMPolicy=continue
+# Low-priority against the host's own agents on a 1/8 OCPU shape.
+Nice=5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+
+StandardOutput=append:/home/ubuntu/news-analyzer/logs/daemon.log
+StandardError=append:/home/ubuntu/news-analyzer/logs/daemon.err.log
+
+# Modest hardening; the daemon only needs its own directory and outbound network.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/news-analyzer
+
+[Install]
+WantedBy=multi-user.target

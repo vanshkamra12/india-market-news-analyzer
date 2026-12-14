@@ -1,0 +1,4 @@
+# Mac-only extras (analysis and exports). Never installed on the 1 GB ingestion VM, which is why
+# these are not in requirements.txt.
+-r requirements.txt
+pyarrow==21.0.0        # eventstudy/fo_export.py: Parquet for the F&O data export

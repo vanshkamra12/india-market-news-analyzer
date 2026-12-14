@@ -1,0 +1,3802 @@
+[
+{
+"article_id": 1,
+"fetched_at": "2030-01-07T03:20:00.000Z",
+"title": "Synthetica 01 Industries Limited - Ex-Date: 09-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 1 PER SHARE |FACE VALUE:10 |RECORD DATE:09-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 08:30:00"
+},
+{
+"article_id": 2,
+"fetched_at": "2030-01-07T03:20:00.000Z",
+"title": "Synthetica 02 Industries Limited - Ex-Date: 09-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:09-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 08:30:00"
+},
+{
+"article_id": 3,
+"fetched_at": "2030-01-07T03:20:00.000Z",
+"title": "Synthetica 03 Industries Limited - Ex-Date: 09-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:09-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 08:30:00"
+},
+{
+"article_id": 4,
+"fetched_at": "2030-01-07T03:20:00.000Z",
+"title": "Synthetica 04 Industries Limited - Ex-Date: 09-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:4 |FACE VALUE:10 |RECORD DATE:09-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 08:30:00"
+},
+{
+"article_id": 5,
+"fetched_at": "2030-01-07T03:20:00.000Z",
+"title": "Synthetica 05 Industries Limited - Ex-Date: 09-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 5:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:09-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 08:30:00"
+},
+{
+"article_id": 6,
+"fetched_at": "2030-01-07T03:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 08:30:00"
+},
+{
+"article_id": 7,
+"fetched_at": "2030-01-07T03:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 08:30:00"
+},
+{
+"article_id": 8,
+"fetched_at": "2030-01-07T03:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 08:30:00"
+},
+{
+"article_id": 9,
+"fetched_at": "2030-01-07T08:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 13:30:00"
+},
+{
+"article_id": 10,
+"fetched_at": "2030-01-07T08:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 13:30:00"
+},
+{
+"article_id": 11,
+"fetched_at": "2030-01-07T08:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 13:30:00"
+},
+{
+"article_id": 12,
+"fetched_at": "2030-01-07T16:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 21:30:00"
+},
+{
+"article_id": 13,
+"fetched_at": "2030-01-07T16:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 21:30:00"
+},
+{
+"article_id": 14,
+"fetched_at": "2030-01-07T16:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "07-Jan-2030 21:30:00"
+},
+{
+"article_id": 15,
+"fetched_at": "2030-01-08T03:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "08-Jan-2030 08:30:00"
+},
+{
+"article_id": 16,
+"fetched_at": "2030-01-08T03:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "08-Jan-2030 08:30:00"
+},
+{
+"article_id": 17,
+"fetched_at": "2030-01-08T03:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "08-Jan-2030 08:30:00"
+},
+{
+"article_id": 18,
+"fetched_at": "2030-01-08T03:20:00.000Z",
+"title": "Synthetica 09 Industries Limited - Ex-Date: 10-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:9 |FACE VALUE:10 |RECORD DATE:10-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "08-Jan-2030 08:30:00"
+},
+{
+"article_id": 19,
+"fetched_at": "2030-01-08T10:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "08-Jan-2030 15:30:00"
+},
+{
+"article_id": 20,
+"fetched_at": "2030-01-08T10:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "08-Jan-2030 15:30:00"
+},
+{
+"article_id": 21,
+"fetched_at": "2030-01-08T10:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "08-Jan-2030 15:30:00"
+},
+{
+"article_id": 22,
+"fetched_at": "2030-01-08T20:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 01:30:00"
+},
+{
+"article_id": 23,
+"fetched_at": "2030-01-08T20:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 01:30:00"
+},
+{
+"article_id": 24,
+"fetched_at": "2030-01-08T20:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 01:30:00"
+},
+{
+"article_id": 25,
+"fetched_at": "2030-01-09T02:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 07:30:00"
+},
+{
+"article_id": 26,
+"fetched_at": "2030-01-09T02:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 07:30:00"
+},
+{
+"article_id": 27,
+"fetched_at": "2030-01-09T02:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 07:30:00"
+},
+{
+"article_id": 28,
+"fetched_at": "2030-01-09T11:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 16:30:00"
+},
+{
+"article_id": 29,
+"fetched_at": "2030-01-09T11:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 16:30:00"
+},
+{
+"article_id": 30,
+"fetched_at": "2030-01-09T11:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 16:30:00"
+},
+{
+"article_id": 31,
+"fetched_at": "2030-01-09T16:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 21:30:00"
+},
+{
+"article_id": 32,
+"fetched_at": "2030-01-09T16:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 21:30:00"
+},
+{
+"article_id": 33,
+"fetched_at": "2030-01-09T16:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "09-Jan-2030 21:30:00"
+},
+{
+"article_id": 34,
+"fetched_at": "2030-01-10T00:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 05:30:00"
+},
+{
+"article_id": 35,
+"fetched_at": "2030-01-10T00:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 05:30:00"
+},
+{
+"article_id": 36,
+"fetched_at": "2030-01-10T00:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 05:30:00"
+},
+{
+"article_id": 37,
+"fetched_at": "2030-01-10T00:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 05:30:00"
+},
+{
+"article_id": 38,
+"fetched_at": "2030-01-10T00:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 05:30:00"
+},
+{
+"article_id": 39,
+"fetched_at": "2030-01-10T00:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 05:30:00"
+},
+{
+"article_id": 40,
+"fetched_at": "2030-01-10T11:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 16:30:00"
+},
+{
+"article_id": 41,
+"fetched_at": "2030-01-10T11:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 16:30:00"
+},
+{
+"article_id": 42,
+"fetched_at": "2030-01-10T11:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 16:30:00"
+},
+{
+"article_id": 43,
+"fetched_at": "2030-01-10T11:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 16:30:00"
+},
+{
+"article_id": 44,
+"fetched_at": "2030-01-10T11:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 16:30:00"
+},
+{
+"article_id": 45,
+"fetched_at": "2030-01-10T11:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 16:30:00"
+},
+{
+"article_id": 46,
+"fetched_at": "2030-01-10T11:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 16:30:00"
+},
+{
+"article_id": 47,
+"fetched_at": "2030-01-10T18:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 23:30:00"
+},
+{
+"article_id": 48,
+"fetched_at": "2030-01-10T18:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 23:30:00"
+},
+{
+"article_id": 49,
+"fetched_at": "2030-01-10T18:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 23:30:00"
+},
+{
+"article_id": 50,
+"fetched_at": "2030-01-10T18:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 23:30:00"
+},
+{
+"article_id": 51,
+"fetched_at": "2030-01-10T18:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 23:30:00"
+},
+{
+"article_id": 52,
+"fetched_at": "2030-01-10T18:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 23:30:00"
+},
+{
+"article_id": 53,
+"fetched_at": "2030-01-10T18:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 23:30:00"
+},
+{
+"article_id": 54,
+"fetched_at": "2030-01-10T18:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 23:30:00"
+},
+{
+"article_id": 55,
+"fetched_at": "2030-01-10T18:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "10-Jan-2030 23:30:00"
+},
+{
+"article_id": 56,
+"fetched_at": "2030-01-11T04:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 09:30:00"
+},
+{
+"article_id": 57,
+"fetched_at": "2030-01-11T04:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 09:30:00"
+},
+{
+"article_id": 58,
+"fetched_at": "2030-01-11T04:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 09:30:00"
+},
+{
+"article_id": 59,
+"fetched_at": "2030-01-11T04:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 09:30:00"
+},
+{
+"article_id": 60,
+"fetched_at": "2030-01-11T04:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 09:30:00"
+},
+{
+"article_id": 61,
+"fetched_at": "2030-01-11T04:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 09:30:00"
+},
+{
+"article_id": 62,
+"fetched_at": "2030-01-11T04:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 09:30:00"
+},
+{
+"article_id": 63,
+"fetched_at": "2030-01-11T04:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 09:30:00"
+},
+{
+"article_id": 64,
+"fetched_at": "2030-01-11T04:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 09:30:00"
+},
+{
+"article_id": 65,
+"fetched_at": "2030-01-11T10:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 15:30:00"
+},
+{
+"article_id": 66,
+"fetched_at": "2030-01-11T10:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 15:30:00"
+},
+{
+"article_id": 67,
+"fetched_at": "2030-01-11T10:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 15:30:00"
+},
+{
+"article_id": 68,
+"fetched_at": "2030-01-11T10:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 15:30:00"
+},
+{
+"article_id": 69,
+"fetched_at": "2030-01-11T10:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 15:30:00"
+},
+{
+"article_id": 70,
+"fetched_at": "2030-01-11T10:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 15:30:00"
+},
+{
+"article_id": 71,
+"fetched_at": "2030-01-11T10:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 15:30:00"
+},
+{
+"article_id": 72,
+"fetched_at": "2030-01-11T10:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 15:30:00"
+},
+{
+"article_id": 73,
+"fetched_at": "2030-01-11T10:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "11-Jan-2030 15:30:00"
+},
+{
+"article_id": 74,
+"fetched_at": "2030-01-11T19:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 00:30:00"
+},
+{
+"article_id": 75,
+"fetched_at": "2030-01-11T19:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 00:30:00"
+},
+{
+"article_id": 76,
+"fetched_at": "2030-01-11T19:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 00:30:00"
+},
+{
+"article_id": 77,
+"fetched_at": "2030-01-11T19:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 00:30:00"
+},
+{
+"article_id": 78,
+"fetched_at": "2030-01-11T19:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 00:30:00"
+},
+{
+"article_id": 79,
+"fetched_at": "2030-01-11T19:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 00:30:00"
+},
+{
+"article_id": 80,
+"fetched_at": "2030-01-11T19:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 00:30:00"
+},
+{
+"article_id": 81,
+"fetched_at": "2030-01-11T19:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 00:30:00"
+},
+{
+"article_id": 82,
+"fetched_at": "2030-01-11T19:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 00:30:00"
+},
+{
+"article_id": 83,
+"fetched_at": "2030-01-12T00:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 05:30:00"
+},
+{
+"article_id": 84,
+"fetched_at": "2030-01-12T00:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 05:30:00"
+},
+{
+"article_id": 85,
+"fetched_at": "2030-01-12T00:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 05:30:00"
+},
+{
+"article_id": 86,
+"fetched_at": "2030-01-12T00:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 05:30:00"
+},
+{
+"article_id": 87,
+"fetched_at": "2030-01-12T00:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 05:30:00"
+},
+{
+"article_id": 88,
+"fetched_at": "2030-01-12T00:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 05:30:00"
+},
+{
+"article_id": 89,
+"fetched_at": "2030-01-12T00:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 05:30:00"
+},
+{
+"article_id": 90,
+"fetched_at": "2030-01-12T00:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 05:30:00"
+},
+{
+"article_id": 91,
+"fetched_at": "2030-01-12T00:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 05:30:00"
+},
+{
+"article_id": 92,
+"fetched_at": "2030-01-12T08:20:00.000Z",
+"title": "Synthetica 06 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 13:30:00"
+},
+{
+"article_id": 93,
+"fetched_at": "2030-01-12T08:20:00.000Z",
+"title": "Synthetica 07 Industries Limited - Ex-Date: 14-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:14-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 13:30:00"
+},
+{
+"article_id": 94,
+"fetched_at": "2030-01-12T08:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 13:30:00"
+},
+{
+"article_id": 95,
+"fetched_at": "2030-01-12T08:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 13:30:00"
+},
+{
+"article_id": 96,
+"fetched_at": "2030-01-12T08:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 13:30:00"
+},
+{
+"article_id": 97,
+"fetched_at": "2030-01-12T08:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 13:30:00"
+},
+{
+"article_id": 98,
+"fetched_at": "2030-01-12T08:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 13:30:00"
+},
+{
+"article_id": 99,
+"fetched_at": "2030-01-12T08:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 13:30:00"
+},
+{
+"article_id": 100,
+"fetched_at": "2030-01-12T08:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "12-Jan-2030 13:30:00"
+},
+{
+"article_id": 101,
+"fetched_at": "2030-01-12T19:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 00:30:00"
+},
+{
+"article_id": 102,
+"fetched_at": "2030-01-12T19:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 00:30:00"
+},
+{
+"article_id": 103,
+"fetched_at": "2030-01-12T19:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 00:30:00"
+},
+{
+"article_id": 104,
+"fetched_at": "2030-01-12T19:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 00:30:00"
+},
+{
+"article_id": 105,
+"fetched_at": "2030-01-12T19:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 00:30:00"
+},
+{
+"article_id": 106,
+"fetched_at": "2030-01-12T19:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 00:30:00"
+},
+{
+"article_id": 107,
+"fetched_at": "2030-01-12T19:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 00:30:00"
+},
+{
+"article_id": 108,
+"fetched_at": "2030-01-13T02:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 07:30:00"
+},
+{
+"article_id": 109,
+"fetched_at": "2030-01-13T02:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 07:30:00"
+},
+{
+"article_id": 110,
+"fetched_at": "2030-01-13T02:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 07:30:00"
+},
+{
+"article_id": 111,
+"fetched_at": "2030-01-13T02:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 07:30:00"
+},
+{
+"article_id": 112,
+"fetched_at": "2030-01-13T02:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 07:30:00"
+},
+{
+"article_id": 113,
+"fetched_at": "2030-01-13T02:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 07:30:00"
+},
+{
+"article_id": 114,
+"fetched_at": "2030-01-13T02:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 07:30:00"
+},
+{
+"article_id": 115,
+"fetched_at": "2030-01-13T12:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 17:30:00"
+},
+{
+"article_id": 116,
+"fetched_at": "2030-01-13T12:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 17:30:00"
+},
+{
+"article_id": 117,
+"fetched_at": "2030-01-13T12:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 17:30:00"
+},
+{
+"article_id": 118,
+"fetched_at": "2030-01-13T12:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 17:30:00"
+},
+{
+"article_id": 119,
+"fetched_at": "2030-01-13T12:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 17:30:00"
+},
+{
+"article_id": 120,
+"fetched_at": "2030-01-13T12:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 17:30:00"
+},
+{
+"article_id": 121,
+"fetched_at": "2030-01-13T12:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 17:30:00"
+},
+{
+"article_id": 122,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 123,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 124,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 125,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 126,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 127,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 128,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 129,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 130,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 131,
+"fetched_at": "2030-01-13T18:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "13-Jan-2030 23:30:00"
+},
+{
+"article_id": 132,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 133,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 134,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 135,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 136,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 137,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 138,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 139,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 140,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 141,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 142,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 143,
+"fetched_at": "2030-01-14T03:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 08:30:00"
+},
+{
+"article_id": 144,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 145,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 10 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 146,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 11 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 147,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 148,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 13 Industries Limited - Ex-Date: 16-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:16-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 149,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 150,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 151,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 152,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 153,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 154,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 155,
+"fetched_at": "2030-01-14T08:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 13:30:00"
+},
+{
+"article_id": 156,
+"fetched_at": "2030-01-14T16:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 21:30:00"
+},
+{
+"article_id": 157,
+"fetched_at": "2030-01-14T16:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 21:30:00"
+},
+{
+"article_id": 158,
+"fetched_at": "2030-01-14T16:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 21:30:00"
+},
+{
+"article_id": 159,
+"fetched_at": "2030-01-14T16:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 21:30:00"
+},
+{
+"article_id": 160,
+"fetched_at": "2030-01-14T16:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 21:30:00"
+},
+{
+"article_id": 161,
+"fetched_at": "2030-01-14T16:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 21:30:00"
+},
+{
+"article_id": 162,
+"fetched_at": "2030-01-14T16:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 21:30:00"
+},
+{
+"article_id": 163,
+"fetched_at": "2030-01-14T16:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 21:30:00"
+},
+{
+"article_id": 164,
+"fetched_at": "2030-01-14T16:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "14-Jan-2030 21:30:00"
+},
+{
+"article_id": 165,
+"fetched_at": "2030-01-15T03:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 08:30:00"
+},
+{
+"article_id": 166,
+"fetched_at": "2030-01-15T03:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 08:30:00"
+},
+{
+"article_id": 167,
+"fetched_at": "2030-01-15T03:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 08:30:00"
+},
+{
+"article_id": 168,
+"fetched_at": "2030-01-15T03:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 08:30:00"
+},
+{
+"article_id": 169,
+"fetched_at": "2030-01-15T03:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 08:30:00"
+},
+{
+"article_id": 170,
+"fetched_at": "2030-01-15T03:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 08:30:00"
+},
+{
+"article_id": 171,
+"fetched_at": "2030-01-15T03:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 08:30:00"
+},
+{
+"article_id": 172,
+"fetched_at": "2030-01-15T03:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 08:30:00"
+},
+{
+"article_id": 173,
+"fetched_at": "2030-01-15T03:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 08:30:00"
+},
+{
+"article_id": 174,
+"fetched_at": "2030-01-15T10:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 15:30:00"
+},
+{
+"article_id": 175,
+"fetched_at": "2030-01-15T10:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 15:30:00"
+},
+{
+"article_id": 176,
+"fetched_at": "2030-01-15T10:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 15:30:00"
+},
+{
+"article_id": 177,
+"fetched_at": "2030-01-15T10:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 15:30:00"
+},
+{
+"article_id": 178,
+"fetched_at": "2030-01-15T10:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 15:30:00"
+},
+{
+"article_id": 179,
+"fetched_at": "2030-01-15T10:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 15:30:00"
+},
+{
+"article_id": 180,
+"fetched_at": "2030-01-15T10:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 15:30:00"
+},
+{
+"article_id": 181,
+"fetched_at": "2030-01-15T10:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 15:30:00"
+},
+{
+"article_id": 182,
+"fetched_at": "2030-01-15T10:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "15-Jan-2030 15:30:00"
+},
+{
+"article_id": 183,
+"fetched_at": "2030-01-15T20:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 01:30:00"
+},
+{
+"article_id": 184,
+"fetched_at": "2030-01-15T20:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 01:30:00"
+},
+{
+"article_id": 185,
+"fetched_at": "2030-01-15T20:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 01:30:00"
+},
+{
+"article_id": 186,
+"fetched_at": "2030-01-15T20:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 01:30:00"
+},
+{
+"article_id": 187,
+"fetched_at": "2030-01-15T20:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 01:30:00"
+},
+{
+"article_id": 188,
+"fetched_at": "2030-01-15T20:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 01:30:00"
+},
+{
+"article_id": 189,
+"fetched_at": "2030-01-15T20:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 01:30:00"
+},
+{
+"article_id": 190,
+"fetched_at": "2030-01-15T20:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 01:30:00"
+},
+{
+"article_id": 191,
+"fetched_at": "2030-01-15T20:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 01:30:00"
+},
+{
+"article_id": 192,
+"fetched_at": "2030-01-16T02:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 07:30:00"
+},
+{
+"article_id": 193,
+"fetched_at": "2030-01-16T02:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 07:30:00"
+},
+{
+"article_id": 194,
+"fetched_at": "2030-01-16T02:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 07:30:00"
+},
+{
+"article_id": 195,
+"fetched_at": "2030-01-16T02:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 07:30:00"
+},
+{
+"article_id": 196,
+"fetched_at": "2030-01-16T02:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 07:30:00"
+},
+{
+"article_id": 197,
+"fetched_at": "2030-01-16T02:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 07:30:00"
+},
+{
+"article_id": 198,
+"fetched_at": "2030-01-16T02:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 07:30:00"
+},
+{
+"article_id": 199,
+"fetched_at": "2030-01-16T02:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 07:30:00"
+},
+{
+"article_id": 200,
+"fetched_at": "2030-01-16T02:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 07:30:00"
+},
+{
+"article_id": 201,
+"fetched_at": "2030-01-16T11:20:00.000Z",
+"title": "Synthetica 08 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 16:30:00"
+},
+{
+"article_id": 202,
+"fetched_at": "2030-01-16T11:20:00.000Z",
+"title": "Synthetica 12 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 16:30:00"
+},
+{
+"article_id": 203,
+"fetched_at": "2030-01-16T11:20:00.000Z",
+"title": "Synthetica 14 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:5 |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 16:30:00"
+},
+{
+"article_id": 204,
+"fetched_at": "2030-01-16T11:20:00.000Z",
+"title": "Synthetica 15 Industries Limited - Ex-Date: 18-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 6:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:18-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 16:30:00"
+},
+{
+"article_id": 205,
+"fetched_at": "2030-01-16T11:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 16:30:00"
+},
+{
+"article_id": 206,
+"fetched_at": "2030-01-16T11:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 16:30:00"
+},
+{
+"article_id": 207,
+"fetched_at": "2030-01-16T11:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 16:30:00"
+},
+{
+"article_id": 208,
+"fetched_at": "2030-01-16T11:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 16:30:00"
+},
+{
+"article_id": 209,
+"fetched_at": "2030-01-16T11:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 16:30:00"
+},
+{
+"article_id": 210,
+"fetched_at": "2030-01-16T16:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 21:30:00"
+},
+{
+"article_id": 211,
+"fetched_at": "2030-01-16T16:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 21:30:00"
+},
+{
+"article_id": 212,
+"fetched_at": "2030-01-16T16:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 21:30:00"
+},
+{
+"article_id": 213,
+"fetched_at": "2030-01-16T16:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 21:30:00"
+},
+{
+"article_id": 214,
+"fetched_at": "2030-01-16T16:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "16-Jan-2030 21:30:00"
+},
+{
+"article_id": 215,
+"fetched_at": "2030-01-17T00:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 05:30:00"
+},
+{
+"article_id": 216,
+"fetched_at": "2030-01-17T00:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 05:30:00"
+},
+{
+"article_id": 217,
+"fetched_at": "2030-01-17T00:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 05:30:00"
+},
+{
+"article_id": 218,
+"fetched_at": "2030-01-17T00:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 05:30:00"
+},
+{
+"article_id": 219,
+"fetched_at": "2030-01-17T00:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 05:30:00"
+},
+{
+"article_id": 220,
+"fetched_at": "2030-01-17T11:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 16:30:00"
+},
+{
+"article_id": 221,
+"fetched_at": "2030-01-17T11:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 16:30:00"
+},
+{
+"article_id": 222,
+"fetched_at": "2030-01-17T11:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 16:30:00"
+},
+{
+"article_id": 223,
+"fetched_at": "2030-01-17T11:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 16:30:00"
+},
+{
+"article_id": 224,
+"fetched_at": "2030-01-17T11:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 16:30:00"
+},
+{
+"article_id": 225,
+"fetched_at": "2030-01-17T18:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 23:30:00"
+},
+{
+"article_id": 226,
+"fetched_at": "2030-01-17T18:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 23:30:00"
+},
+{
+"article_id": 227,
+"fetched_at": "2030-01-17T18:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 23:30:00"
+},
+{
+"article_id": 228,
+"fetched_at": "2030-01-17T18:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 23:30:00"
+},
+{
+"article_id": 229,
+"fetched_at": "2030-01-17T18:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "17-Jan-2030 23:30:00"
+},
+{
+"article_id": 230,
+"fetched_at": "2030-01-18T04:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 09:30:00"
+},
+{
+"article_id": 231,
+"fetched_at": "2030-01-18T04:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 09:30:00"
+},
+{
+"article_id": 232,
+"fetched_at": "2030-01-18T04:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 09:30:00"
+},
+{
+"article_id": 233,
+"fetched_at": "2030-01-18T04:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 09:30:00"
+},
+{
+"article_id": 234,
+"fetched_at": "2030-01-18T04:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 09:30:00"
+},
+{
+"article_id": 235,
+"fetched_at": "2030-01-18T04:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 09:30:00"
+},
+{
+"article_id": 236,
+"fetched_at": "2030-01-18T04:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 09:30:00"
+},
+{
+"article_id": 237,
+"fetched_at": "2030-01-18T04:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 09:30:00"
+},
+{
+"article_id": 238,
+"fetched_at": "2030-01-18T10:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 15:30:00"
+},
+{
+"article_id": 239,
+"fetched_at": "2030-01-18T10:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 15:30:00"
+},
+{
+"article_id": 240,
+"fetched_at": "2030-01-18T10:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 15:30:00"
+},
+{
+"article_id": 241,
+"fetched_at": "2030-01-18T10:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 15:30:00"
+},
+{
+"article_id": 242,
+"fetched_at": "2030-01-18T10:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 15:30:00"
+},
+{
+"article_id": 243,
+"fetched_at": "2030-01-18T10:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 15:30:00"
+},
+{
+"article_id": 244,
+"fetched_at": "2030-01-18T10:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 15:30:00"
+},
+{
+"article_id": 245,
+"fetched_at": "2030-01-18T10:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "18-Jan-2030 15:30:00"
+},
+{
+"article_id": 246,
+"fetched_at": "2030-01-18T19:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 00:30:00"
+},
+{
+"article_id": 247,
+"fetched_at": "2030-01-18T19:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 00:30:00"
+},
+{
+"article_id": 248,
+"fetched_at": "2030-01-18T19:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 00:30:00"
+},
+{
+"article_id": 249,
+"fetched_at": "2030-01-18T19:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 00:30:00"
+},
+{
+"article_id": 250,
+"fetched_at": "2030-01-18T19:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 00:30:00"
+},
+{
+"article_id": 251,
+"fetched_at": "2030-01-18T19:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 00:30:00"
+},
+{
+"article_id": 252,
+"fetched_at": "2030-01-18T19:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 00:30:00"
+},
+{
+"article_id": 253,
+"fetched_at": "2030-01-18T19:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 00:30:00"
+},
+{
+"article_id": 254,
+"fetched_at": "2030-01-19T00:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 05:30:00"
+},
+{
+"article_id": 255,
+"fetched_at": "2030-01-19T00:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 05:30:00"
+},
+{
+"article_id": 256,
+"fetched_at": "2030-01-19T00:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 05:30:00"
+},
+{
+"article_id": 257,
+"fetched_at": "2030-01-19T00:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 05:30:00"
+},
+{
+"article_id": 258,
+"fetched_at": "2030-01-19T00:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 05:30:00"
+},
+{
+"article_id": 259,
+"fetched_at": "2030-01-19T00:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 05:30:00"
+},
+{
+"article_id": 260,
+"fetched_at": "2030-01-19T00:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 05:30:00"
+},
+{
+"article_id": 261,
+"fetched_at": "2030-01-19T00:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 05:30:00"
+},
+{
+"article_id": 262,
+"fetched_at": "2030-01-19T08:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 13:30:00"
+},
+{
+"article_id": 263,
+"fetched_at": "2030-01-19T08:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 13:30:00"
+},
+{
+"article_id": 264,
+"fetched_at": "2030-01-19T08:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 13:30:00"
+},
+{
+"article_id": 265,
+"fetched_at": "2030-01-19T08:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 13:30:00"
+},
+{
+"article_id": 266,
+"fetched_at": "2030-01-19T08:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 13:30:00"
+},
+{
+"article_id": 267,
+"fetched_at": "2030-01-19T08:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 13:30:00"
+},
+{
+"article_id": 268,
+"fetched_at": "2030-01-19T08:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 13:30:00"
+},
+{
+"article_id": 269,
+"fetched_at": "2030-01-19T08:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "19-Jan-2030 13:30:00"
+},
+{
+"article_id": 270,
+"fetched_at": "2030-01-19T19:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 00:30:00"
+},
+{
+"article_id": 271,
+"fetched_at": "2030-01-19T19:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 00:30:00"
+},
+{
+"article_id": 272,
+"fetched_at": "2030-01-19T19:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 00:30:00"
+},
+{
+"article_id": 273,
+"fetched_at": "2030-01-19T19:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 00:30:00"
+},
+{
+"article_id": 274,
+"fetched_at": "2030-01-19T19:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 00:30:00"
+},
+{
+"article_id": 275,
+"fetched_at": "2030-01-19T19:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 00:30:00"
+},
+{
+"article_id": 276,
+"fetched_at": "2030-01-19T19:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 00:30:00"
+},
+{
+"article_id": 277,
+"fetched_at": "2030-01-19T19:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 00:30:00"
+},
+{
+"article_id": 278,
+"fetched_at": "2030-01-20T02:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 07:30:00"
+},
+{
+"article_id": 279,
+"fetched_at": "2030-01-20T02:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 07:30:00"
+},
+{
+"article_id": 280,
+"fetched_at": "2030-01-20T02:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 07:30:00"
+},
+{
+"article_id": 281,
+"fetched_at": "2030-01-20T02:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 07:30:00"
+},
+{
+"article_id": 282,
+"fetched_at": "2030-01-20T02:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 07:30:00"
+},
+{
+"article_id": 283,
+"fetched_at": "2030-01-20T02:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 07:30:00"
+},
+{
+"article_id": 284,
+"fetched_at": "2030-01-20T02:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 07:30:00"
+},
+{
+"article_id": 285,
+"fetched_at": "2030-01-20T02:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 07:30:00"
+},
+{
+"article_id": 286,
+"fetched_at": "2030-01-20T02:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 07:30:00"
+},
+{
+"article_id": 287,
+"fetched_at": "2030-01-20T12:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 17:30:00"
+},
+{
+"article_id": 288,
+"fetched_at": "2030-01-20T12:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 17:30:00"
+},
+{
+"article_id": 289,
+"fetched_at": "2030-01-20T12:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 17:30:00"
+},
+{
+"article_id": 290,
+"fetched_at": "2030-01-20T12:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 17:30:00"
+},
+{
+"article_id": 291,
+"fetched_at": "2030-01-20T12:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 17:30:00"
+},
+{
+"article_id": 292,
+"fetched_at": "2030-01-20T12:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 17:30:00"
+},
+{
+"article_id": 293,
+"fetched_at": "2030-01-20T12:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 17:30:00"
+},
+{
+"article_id": 294,
+"fetched_at": "2030-01-20T12:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 17:30:00"
+},
+{
+"article_id": 295,
+"fetched_at": "2030-01-20T12:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 17:30:00"
+},
+{
+"article_id": 296,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 16 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 297,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 298,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 299,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 19 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:1 |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 300,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 20 Industries Limited - Ex-Date: 22-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 2:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:22-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 301,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 302,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 303,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 304,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 305,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 25 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 7:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 306,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 26 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 8 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 307,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 27 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 308,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 28 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 309,
+"fetched_at": "2030-01-20T18:20:00.000Z",
+"title": "Synthetica 29 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:2 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "20-Jan-2030 23:30:00"
+},
+{
+"article_id": 310,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 311,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 312,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 313,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 314,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 315,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 316,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 25 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 7:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 317,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 26 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 8 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 318,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 27 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 319,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 28 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 320,
+"fetched_at": "2030-01-21T03:20:00.000Z",
+"title": "Synthetica 29 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:2 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 08:30:00"
+},
+{
+"article_id": 321,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 322,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 323,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 324,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 325,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 326,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 327,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 25 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 7:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 328,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 26 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 8 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 329,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 27 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 330,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 28 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 331,
+"fetched_at": "2030-01-21T08:20:00.000Z",
+"title": "Synthetica 29 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:2 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 13:30:00"
+},
+{
+"article_id": 332,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 333,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 334,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 335,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 336,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 337,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 338,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 25 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 7:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 339,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 26 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 8 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 340,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 27 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 341,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 28 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 342,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 29 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:2 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 343,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 30 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 3:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 344,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 31 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 345,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 32 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 5 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 346,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 33 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 347,
+"fetched_at": "2030-01-21T16:20:00.000Z",
+"title": "Synthetica 34 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:7 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "21-Jan-2030 21:30:00"
+},
+{
+"article_id": 348,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 349,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 350,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 351,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 352,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 353,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 354,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 25 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 7:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 355,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 26 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 8 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 356,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 27 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 357,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 28 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 358,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 29 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:2 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 359,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 30 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 3:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 360,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 31 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 361,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 32 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 5 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 362,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 33 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 363,
+"fetched_at": "2030-01-22T03:20:00.000Z",
+"title": "Synthetica 34 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:7 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 08:30:00"
+},
+{
+"article_id": 364,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 17 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 365,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 366,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 21 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 3 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 367,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 22 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 368,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 23 Industries Limited - Ex-Date: 24-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:24-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 369,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 370,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 25 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 7:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 371,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 26 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 8 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 372,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 27 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 373,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 28 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 374,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 29 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:2 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 375,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 30 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 3:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 376,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 31 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 377,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 32 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 5 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 378,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 33 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 379,
+"fetched_at": "2030-01-22T10:20:00.000Z",
+"title": "Synthetica 34 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:7 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "22-Jan-2030 15:30:00"
+},
+{
+"article_id": 380,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 381,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 382,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 25 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 7:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 383,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 26 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 8 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 384,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 27 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 385,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 28 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 386,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 29 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:2 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 387,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 30 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 3:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 388,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 31 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 389,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 32 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 5 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 390,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 33 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 391,
+"fetched_at": "2030-01-22T20:20:00.000Z",
+"title": "Synthetica 34 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:7 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 01:30:00"
+},
+{
+"article_id": 392,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 18 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 10/- PER SHARE TO RS 2/- PER SHARE |FACE VALUE:2 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 393,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 24 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:6 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 394,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 25 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 7:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 395,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 26 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 8 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 396,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 27 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 397,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 28 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 398,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 29 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:2 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 399,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 30 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 3:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 400,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 31 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 4 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 401,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 32 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 5 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 402,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 33 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 403,
+"fetched_at": "2030-01-23T02:20:00.000Z",
+"title": "Synthetica 34 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:7 |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 07:30:00"
+},
+{
+"article_id": 404,
+"fetched_at": "2030-01-23T11:20:00.000Z",
+"title": "Synthetica 35 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 8:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 16:30:00"
+},
+{
+"article_id": 405,
+"fetched_at": "2030-01-23T11:20:00.000Z",
+"title": "Synthetica 36 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 16:30:00"
+},
+{
+"article_id": 406,
+"fetched_at": "2030-01-23T11:20:00.000Z",
+"title": "Synthetica 37 Industries Limited - Ex-Date: 27-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 1 PER SHARE |FACE VALUE:10 |RECORD DATE:27-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 16:30:00"
+},
+{
+"article_id": 407,
+"fetched_at": "2030-01-23T11:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 16:30:00"
+},
+{
+"article_id": 408,
+"fetched_at": "2030-01-23T11:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 16:30:00"
+},
+{
+"article_id": 409,
+"fetched_at": "2030-01-23T11:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 16:30:00"
+},
+{
+"article_id": 410,
+"fetched_at": "2030-01-23T16:20:00.000Z",
+"title": "Synthetica 35 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 8:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 21:30:00"
+},
+{
+"article_id": 411,
+"fetched_at": "2030-01-23T16:20:00.000Z",
+"title": "Synthetica 36 Industries Limited - Ex-Date: 25-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 9 PER SHARE |FACE VALUE:10 |RECORD DATE:25-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 21:30:00"
+},
+{
+"article_id": 412,
+"fetched_at": "2030-01-23T16:20:00.000Z",
+"title": "Synthetica 37 Industries Limited - Ex-Date: 27-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 1 PER SHARE |FACE VALUE:10 |RECORD DATE:27-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 21:30:00"
+},
+{
+"article_id": 413,
+"fetched_at": "2030-01-23T16:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 21:30:00"
+},
+{
+"article_id": 414,
+"fetched_at": "2030-01-23T16:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 21:30:00"
+},
+{
+"article_id": 415,
+"fetched_at": "2030-01-23T16:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "23-Jan-2030 21:30:00"
+},
+{
+"article_id": 416,
+"fetched_at": "2030-01-24T00:20:00.000Z",
+"title": "Synthetica 37 Industries Limited - Ex-Date: 27-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 1 PER SHARE |FACE VALUE:10 |RECORD DATE:27-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 05:30:00"
+},
+{
+"article_id": 417,
+"fetched_at": "2030-01-24T00:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 05:30:00"
+},
+{
+"article_id": 418,
+"fetched_at": "2030-01-24T00:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 05:30:00"
+},
+{
+"article_id": 419,
+"fetched_at": "2030-01-24T00:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 05:30:00"
+},
+{
+"article_id": 420,
+"fetched_at": "2030-01-24T11:20:00.000Z",
+"title": "Synthetica 37 Industries Limited - Ex-Date: 27-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 1 PER SHARE |FACE VALUE:10 |RECORD DATE:27-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 16:30:00"
+},
+{
+"article_id": 421,
+"fetched_at": "2030-01-24T11:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 16:30:00"
+},
+{
+"article_id": 422,
+"fetched_at": "2030-01-24T11:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 16:30:00"
+},
+{
+"article_id": 423,
+"fetched_at": "2030-01-24T11:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 16:30:00"
+},
+{
+"article_id": 424,
+"fetched_at": "2030-01-24T18:20:00.000Z",
+"title": "Synthetica 37 Industries Limited - Ex-Date: 27-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 1 PER SHARE |FACE VALUE:10 |RECORD DATE:27-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 23:30:00"
+},
+{
+"article_id": 425,
+"fetched_at": "2030-01-24T18:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 23:30:00"
+},
+{
+"article_id": 426,
+"fetched_at": "2030-01-24T18:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 23:30:00"
+},
+{
+"article_id": 427,
+"fetched_at": "2030-01-24T18:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "24-Jan-2030 23:30:00"
+},
+{
+"article_id": 428,
+"fetched_at": "2030-01-25T04:20:00.000Z",
+"title": "Synthetica 37 Industries Limited - Ex-Date: 27-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 1 PER SHARE |FACE VALUE:10 |RECORD DATE:27-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "25-Jan-2030 09:30:00"
+},
+{
+"article_id": 429,
+"fetched_at": "2030-01-25T04:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "25-Jan-2030 09:30:00"
+},
+{
+"article_id": 430,
+"fetched_at": "2030-01-25T04:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "25-Jan-2030 09:30:00"
+},
+{
+"article_id": 431,
+"fetched_at": "2030-01-25T04:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "25-Jan-2030 09:30:00"
+},
+{
+"article_id": 432,
+"fetched_at": "2030-01-25T10:20:00.000Z",
+"title": "Synthetica 37 Industries Limited - Ex-Date: 27-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 1 PER SHARE |FACE VALUE:10 |RECORD DATE:27-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "25-Jan-2030 15:30:00"
+},
+{
+"article_id": 433,
+"fetched_at": "2030-01-25T10:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "25-Jan-2030 15:30:00"
+},
+{
+"article_id": 434,
+"fetched_at": "2030-01-25T10:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "25-Jan-2030 15:30:00"
+},
+{
+"article_id": 435,
+"fetched_at": "2030-01-25T10:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "25-Jan-2030 15:30:00"
+},
+{
+"article_id": 436,
+"fetched_at": "2030-01-25T19:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 00:30:00"
+},
+{
+"article_id": 437,
+"fetched_at": "2030-01-25T19:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 00:30:00"
+},
+{
+"article_id": 438,
+"fetched_at": "2030-01-25T19:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 00:30:00"
+},
+{
+"article_id": 439,
+"fetched_at": "2030-01-26T00:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 05:30:00"
+},
+{
+"article_id": 440,
+"fetched_at": "2030-01-26T00:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 05:30:00"
+},
+{
+"article_id": 441,
+"fetched_at": "2030-01-26T00:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 05:30:00"
+},
+{
+"article_id": 442,
+"fetched_at": "2030-01-26T08:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 13:30:00"
+},
+{
+"article_id": 443,
+"fetched_at": "2030-01-26T08:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 13:30:00"
+},
+{
+"article_id": 444,
+"fetched_at": "2030-01-26T08:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 13:30:00"
+},
+{
+"article_id": 445,
+"fetched_at": "2030-01-26T08:20:00.000Z",
+"title": "Synthetica 41 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 5 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 13:30:00"
+},
+{
+"article_id": 446,
+"fetched_at": "2030-01-26T08:20:00.000Z",
+"title": "Synthetica 42 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 13:30:00"
+},
+{
+"article_id": 447,
+"fetched_at": "2030-01-26T08:20:00.000Z",
+"title": "Synthetica 43 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 13:30:00"
+},
+{
+"article_id": 448,
+"fetched_at": "2030-01-26T08:20:00.000Z",
+"title": "Synthetica 44 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:8 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 13:30:00"
+},
+{
+"article_id": 449,
+"fetched_at": "2030-01-26T08:20:00.000Z",
+"title": "Synthetica 45 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 9:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "26-Jan-2030 13:30:00"
+},
+{
+"article_id": 450,
+"fetched_at": "2030-01-26T19:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 00:30:00"
+},
+{
+"article_id": 451,
+"fetched_at": "2030-01-26T19:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 00:30:00"
+},
+{
+"article_id": 452,
+"fetched_at": "2030-01-26T19:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 00:30:00"
+},
+{
+"article_id": 453,
+"fetched_at": "2030-01-26T19:20:00.000Z",
+"title": "Synthetica 41 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 5 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 00:30:00"
+},
+{
+"article_id": 454,
+"fetched_at": "2030-01-26T19:20:00.000Z",
+"title": "Synthetica 42 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 00:30:00"
+},
+{
+"article_id": 455,
+"fetched_at": "2030-01-26T19:20:00.000Z",
+"title": "Synthetica 43 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 00:30:00"
+},
+{
+"article_id": 456,
+"fetched_at": "2030-01-26T19:20:00.000Z",
+"title": "Synthetica 44 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:8 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 00:30:00"
+},
+{
+"article_id": 457,
+"fetched_at": "2030-01-26T19:20:00.000Z",
+"title": "Synthetica 45 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 9:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 00:30:00"
+},
+{
+"article_id": 458,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 38 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 459,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 39 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:3 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 460,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 40 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 4:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 461,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 41 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 5 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 462,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 42 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 463,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 43 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 464,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 44 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:8 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 465,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 45 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 9:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 466,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 46 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 1 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 467,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 47 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 2 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 468,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 48 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 469,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 49 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:4 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 470,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 50 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 5:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 471,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 51 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:INTERIM DIVIDEND - RS 6 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 472,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 52 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:SPECIAL DIVIDEND - RS 7 PER SHARE |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 473,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 53 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BUY BACK |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 474,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 54 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:BONUS 1:9 |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+},
+{
+"article_id": 475,
+"fetched_at": "2030-01-27T02:20:00.000Z",
+"title": "Synthetica 55 Industries Limited - Ex-Date: 29-Jan-2030",
+"link": "https://example.invalid/corporate-filings-actions",
+"summary": "SERIES:EQ |PURPOSE:RIGHTS 1:20 @ PREMIUM RS 150/- |FACE VALUE:10 |RECORD DATE:29-Jan-2030 |BOOK CLOSURE START DATE:- |BOOK CLOSURE END DATE:-",
+"published": "27-Jan-2030 07:30:00"
+}
+]

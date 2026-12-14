@@ -1,0 +1,236 @@
+"""Archive delta tests: the replay that every restore depends on.
+
+    ./.venv/bin/python -m tests.archive_test
+
+`import_deltas` is what `pull_archive.py --verify` (and the 7-day `--auto` cadence) runs to
+rebuild the corpus from base + deltas. Neither backup_test nor reparse_test touches it, so a
+change to it had never executed when it was shipped. These drive `export` and `import_deltas`
+end to end on throwaway databases built by the real migrations.
+
+  1. PER-DELTA WIPE   -- a whole-table export is a complete snapshot, so a later delta must
+                         REPLACE an earlier one. A row deleted between two deltas must not
+                         survive the restore.
+  2. HASH SKIP        -- an unchanged whole table is not re-exported, so a caught-up pull
+                         writes zero rows and reports nothing changed.
+  3. EMPTIED TABLE    -- a table that becomes empty changes its hash while contributing zero
+                         rows; the delta must still say so, and the replay must empty it.
+  4. CAUGHT-UP RULE   -- the puller's decision to discard a delta.
+"""
+
+from __future__ import annotations
+
+import glob
+import gzip
+import importlib.util
+import json
+import os
+import shutil
+import sqlite3
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+from newsfeed import archive, db
+from newsfeed.config import load
+
+PASS, FAIL = [], []
+
+
+def check(name: str, condition: bool, detail: str = "") -> None:
+    (PASS if condition else FAIL).append(name)
+    print(f"  [{'PASS' if condition else 'FAIL'}] {name}"
+          f"{(' -- ' + detail) if detail and not condition else ''}")
+
+
+def fresh(tmp: Path, name: str) -> sqlite3.Connection:
+    d = tmp / name
+    d.mkdir()
+    raw = yaml.safe_load(Path("config.yaml").read_text())
+    raw["database"]["path"] = "t.db"
+    (d / "config.yaml").write_text(yaml.safe_dump(raw))
+    conn = db.connect(load(d / "config.yaml"))
+    db.migrate(conn)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def add_publisher(conn, key: str) -> None:
+    conn.execute("INSERT INTO publishers(key,name,created_at) VALUES (?,?,?)",
+                 (key, key.upper(), db.utcnow()))
+    conn.commit()
+
+
+def keys(conn) -> set[str]:
+    return {r[0] for r in conn.execute("SELECT key FROM publishers")}
+
+
+def meta(path: str) -> dict:
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        return json.loads(fh.readline())["_meta"]
+
+
+def load_puller():
+    spec = importlib.util.spec_from_file_location("pull_archive", "scripts/pull_archive.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def main() -> int:
+    tmp = Path(tempfile.mkdtemp(prefix="archive_test_"))
+    out = str(tmp / "deltas")
+    try:
+        print("\n== 1. a later whole-table snapshot REPLACES an earlier one on replay ==")
+        vm = fresh(tmp, "vm")
+        base_keys = keys(vm)                 # whatever migrations seed, if anything
+        add_publisher(vm, "keep")
+        add_publisher(vm, "gone")
+        # A non-empty whole table that never changes again, to show a skipped table survives.
+        vm.execute("INSERT INTO timestamp_parser_versions(version,is_current,registered_at,note) "
+                   "VALUES ('ts-fixture',0,'2026-10-11T00:00:00Z','fixture')")
+        vm.commit()
+        d1 = archive.export(vm, out)
+        vm.execute("DELETE FROM publishers WHERE key='gone'")
+        vm.commit()
+        d2 = archive.export(vm, out)
+        check("the two deltas are distinct files", d1["path"] != d2["path"])
+        r = fresh(tmp, "restore1")
+        res = archive.import_deltas(r, [d1["path"], d2["path"]])
+        got = keys(r)
+        check("the row present in delta 1 is in the restore", "keep" in got)
+        check("the row deleted before delta 2 does NOT survive the restore",
+              "gone" not in got, f"restored {sorted(got)}")
+        check("restore equals the source exactly", got == keys(vm),
+              f"{sorted(got)} vs {sorted(keys(vm))}")
+        check("no fk violations", res["fk_violations"] == 0, str(res["fk_detail"]))
+        res2 = archive.import_deltas(r, [d1["path"], d2["path"]])
+        check("replaying the same chain again is idempotent", keys(r) == keys(vm))
+        check("and re-applies no append-only row", not any(
+            t in archive.APPEND_ONLY for t in res2["applied"]), str(res2["applied"]))
+
+        print("\n== 2. an unchanged whole table is not re-exported ==")
+        d3 = archive.export(vm, out, since=d2["marks"], since_hashes=d2["hashes"])
+        check("a caught-up export carries zero rows", d3["rows"] == 0, str(
+            {t: c for t, c in d3["by_table"].items() if c}))
+        check("and reports nothing changed", d3["full_changed"] == [], str(d3["full_changed"]))
+        check("every whole table was skipped",
+              sorted(d3["full_skipped"]) == sorted(archive.WHOLE_TABLES))
+        d3b = archive.export(vm, out, since=d2["marks"])
+        check("WITHOUT since_hashes the same state re-exports every whole table "
+              "(the check is falsifiable)",
+              d3b["rows"] > 0 and sorted(d3b["full_changed"]) == sorted(archive.WHOLE_TABLES))
+        add_publisher(vm, "new")
+        d4 = archive.export(vm, out, since=d3["marks"], since_hashes=d3["hashes"])
+        check("a changed table is re-exported", d4["full_changed"] == ["publishers"],
+              str(d4["full_changed"]))
+        check("and only that table", d4["by_table"]["publishers"] == len(keys(vm))
+              and d4["rows"] == len(keys(vm)), str(d4["by_table"]))
+        # The skipped tables must still restore: the chain is base + every delta.
+        r = fresh(tmp, "restore2")
+        archive.import_deltas(r, [d1["path"], d2["path"], d3["path"], d4["path"]])
+        check("a chain containing skip-deltas restores publishers exactly",
+              keys(r) == keys(vm), f"{sorted(keys(r))} vs {sorted(keys(vm))}")
+        check("and a skipped table (timestamp_parser_versions) survives from the earlier delta",
+              r.execute("SELECT version FROM timestamp_parser_versions").fetchall()
+              == vm.execute("SELECT version FROM timestamp_parser_versions").fetchall()
+              and r.execute("SELECT COUNT(*) FROM timestamp_parser_versions").fetchone()[0] == 1)
+
+        print("\n== 3. a table that becomes EMPTY is emptied on replay ==")
+        vm.execute("DELETE FROM sources")          # publishers is referenced by sources
+        vm.execute("DELETE FROM publishers")
+        vm.commit()
+        d5 = archive.export(vm, out, since=d4["marks"], since_hashes=d4["hashes"])
+        check("the emptied table contributes zero rows", d5["by_table"]["publishers"] == 0)
+        check("but is named in full_changed", "publishers" in d5["full_changed"],
+              str(d5["full_changed"]))
+        check("and the delta's own header records it", "publishers" in meta(d5["path"])
+              ["full_changed"])
+        chain = [d1["path"], d2["path"], d3["path"], d4["path"], d5["path"]]
+        r = fresh(tmp, "restore3")
+        archive.import_deltas(r, chain)
+        check("the restore of an emptied table is empty", keys(r) == set(),
+              f"restored {sorted(keys(r))}")
+
+        print("\n== 5. a restore gets its schema from migrate(), never from an archived ledger ==")
+        reference = archive.schema_objects(vm)
+        check("schema_migrations is no longer archived", "schema_migrations" not in
+              archive.NON_DERIVABLE and d4["by_table"].get("schema_migrations") is None)
+        check("interpreted timestamps are archived",
+              "article_timestamps" in archive.APPEND_ONLY
+              and "timestamp_parser_versions" in archive.WHOLE_TABLES)
+        # A base taken before 031/032: their objects absent and their ledger rows absent, which
+        # is exactly what the Oct 7 base is.
+        stale = fresh(tmp, "stale")
+        for stmt in ("DROP VIEW v_latency_exclusions", "DROP VIEW v_latency_sample",
+                     "DROP VIEW v_article_published", "DROP TABLE article_timestamps",
+                     "DROP TABLE timestamp_parser_versions",
+                     "DELETE FROM schema_migrations WHERE version LIKE '031%' OR version LIKE '032%'"):
+            stale.execute(stmt)
+        stale.commit()
+        stale_path = tmp / "stale" / "t.db"
+        stale.close()
+        base_gz = str(tmp / "base.db.gz")
+        with open(stale_path, "rb") as src, gzip.open(base_gz, "wb") as dst:
+            shutil.copyfileobj(src, dst)
+        # An old-format delta: it carries the VM's ledger, claiming 031/032 are applied.
+        old_delta = str(tmp / "delta-20261007T000000Z.ndjson.gz")
+        with gzip.open(old_delta, "wt", encoding="utf-8") as fh:
+            fh.write(json.dumps({"_meta": {"version": "archive-1"}}) + "\n")
+            for row in vm.execute("SELECT * FROM schema_migrations"):
+                fh.write(json.dumps({"t": "schema_migrations", "r": dict(row)}) + "\n")
+            fh.write(json.dumps({"t": "schema_migrations", "r": {
+                "version": "999_bogus", "checksum": "x", "applied_at": "x"}}) + "\n")
+        out_db = str(tmp / "rebuilt.db")
+        res = archive.rebuild(base_gz, out_db, [old_delta])
+        rc = sqlite3.connect(out_db)
+        cmp = archive.compare_schemas(archive.schema_objects(rc), reference)
+        check("the rebuild applied the base's missing migrations",
+              any(m.startswith("031") for m in res["migrations_applied"])
+              and any(m.startswith("032") for m in res["migrations_applied"]),
+              str(res["migrations_applied"]))
+        check("its schema equals a freshly migrated database's", cmp["ok"], str(cmp))
+        check("the archived ledger rows were ignored", res["ignored"].get("schema_migrations", 0)
+              > 0 and not rc.execute("SELECT 1 FROM schema_migrations "
+                                     "WHERE version='999_bogus'").fetchone())
+        rc.close()
+        res = archive.rebuild(base_gz, out_db, [old_delta], migrate=False)
+        rc = sqlite3.connect(out_db)
+        cmp = archive.compare_schemas(archive.schema_objects(rc), reference)
+        rc.close()
+        check("WITHOUT migrate() (the old path) the schema check goes red", not cmp["ok"])
+        check("and names the missing view", "view:v_article_published" in cmp["missing"],
+              str(cmp["missing"]))
+
+        print("\n== 4. the puller discards a delta only when NOTHING changed ==")
+        pa = load_puller()
+        check("zero rows, nothing changed -> caught up",
+              pa.caught_up({"rows": 0, "full_changed": []}))
+        check("zero rows but a table emptied -> NOT caught up (must be kept)",
+              not pa.caught_up({"rows": 0, "full_changed": ["publishers"]}))
+        check("rows present -> not caught up",
+              not pa.caught_up({"rows": 3, "full_changed": []}))
+        check("an old-format result with no full_changed key and zero rows -> caught up",
+              pa.caught_up({"rows": 0}))
+
+        print("\n== 6. a scheduled retry slot skips only after a SUCCESSFUL pull ==")
+        import datetime as _dt
+        now = _dt.datetime(2026, 10, 27, 9, 0, tzinfo=_dt.timezone.utc)
+        iso = lambda h: (now - _dt.timedelta(hours=h)).isoformat(timespec="seconds")
+        check("no success on record -> pull", pa.auto_should_skip({}, now) is None)
+        check("succeeded 6h ago (the 02:30 slot) -> later slots skip",
+              pa.auto_should_skip({"_last_pull_ok": iso(6)}, now) is not None)
+        check("last success 26h ago (02:30 failed today) -> retry",
+              pa.auto_should_skip({"_last_pull_ok": iso(26)}, now) is None)
+        check("a recent VERIFY does not count as a pull",
+              pa.auto_should_skip({"_last_verify": iso(1)}, now) is None)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
+    return 1 if FAIL else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

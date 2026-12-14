@@ -1,0 +1,2791 @@
+database:
+  path: data/newsfeed.db
+  wal: true
+  busy_timeout_ms: 10000
+logging:
+  path: logs/newsfeed.log
+  level: INFO
+  rotate_bytes: 20971520
+  backup_count: 5
+http:
+  user_agent: newsfeed/0.1 (Indian market news ingestion)
+  timeout_sec: 10
+  # Lowered from 20. Peak daemon memory reached 631 MB against MemoryHigh=600M on a 952 MB host,
+  # and concurrency is what drives memory: each in-flight fetch holds a response buffer and then a
+  # parse. 24 sources sit on 9 hosts and the per_host limits below already cap parallelism per
+  # publisher, so 20 global slots were never the binding constraint -- the busiest instant is the
+  # 5 tier-0 sources plus a handful of tier-2, under 10 in flight. 8 leaves headroom without
+  # throttling anything that was actually running.
+  max_concurrency: 8
+  respect_robots_txt: true
+  max_redirects: 5
+  # Inside systemd's TimeoutStopSec=90 with room to spare: grace + lock wait + the state save must
+  # all fit. 75 left 15s for everything after the grace and every observed stop was SIGKILLed (L106).
+  shutdown_grace_sec: 40
+  shutdown_lock_wait_sec: 20
+  # Per-host request timeout overrides, keyed by host AS HostPolicy NAMES IT -- the registrable
+  # domain (eia.gov, not www.eia.gov; a www key silently never matched). eia.gov: through Oct 21 its successful
+  # responses had p90 ~10.4s against the 10s default, so the cap itself made 10-17% of polls time
+  # out. It recovered on its own from Oct 22 (0 timeouts, p90 ~0.5s); this guards a relapse (L106).
+  host_timeout_sec:
+    eia.gov: 30
+  per_host:
+    default_concurrency: 2
+    tier0_concurrency: 1
+    min_interval_sec: 1.5
+    tier0_min_interval_sec: 2.5
+polling:
+  default_interval_sec: 300
+  min_interval_sec: 30
+  max_interval_sec: 600
+  tier0_max_interval_sec: 60
+  # Tier 3 polls at a fixed interval (see Scheduler.next_interval). Measured cost: five Google News
+  # query feeds at 60s would be ~1,051 MB/day; at 900s ~70 MB/day, and when:7d loses nothing.
+  tier3_interval_sec: 900
+  cadence_window_items: 20
+  cadence_window_hours: 24
+  jitter_pct: 10
+  cadence_divisor: 2.0
+  idle_backoff_multiplier: 1.5
+  backoff:
+    initial_sec: 30
+    multiplier: 2.0
+    max_sec: 1800
+    honour_retry_after: true
+    retry_statuses:
+    - 429
+    - 500
+    - 502
+    - 503
+    - 504
+health:
+  degraded_after_failures: 3
+  disabled_after_failures: 10
+  stale_warning_hours: 24
+  stale_warning_hours_tier0: 12
+timestamps:
+  max_backdate_days: 14
+  future_skew_tolerance_sec: 120
+  identical_ts_window: 25
+  identical_ts_ratio_threshold: 0.6
+  distinct_ts_min: 3
+  assume_ist_when_naive: true
+  naive_trust: inferred
+  # Bumped whenever the parsing or validation of a feed timestamp changes. Interpreted timestamps
+  # are stored per version in article_timestamps, so a correction re-parses rather than overwriting
+  # -- the three corrections this parser has already needed each stranded the rows parsed before it.
+  parser_version: ts-3   # ts-3: SEBI date-only "+0530" zone recognised (L104)
+documents:
+  fetch_tiers:
+  - 0
+  timeout_sec: 15
+  max_bytes: 2097152
+  extractor_version: extract-1
+  recover_timestamps: true
+  min_selector_match_rate: 0.5
+  hosts_without_dates:
+  - sebi.gov.in
+  min_selector_attempts: 5
+  date_rules:
+  - name: pib_prdatetime
+    host_suffix: pib.gov.in
+    element_regex: <div[^>]*id="PrDateTime"[^>]*>(?P<block>.*?)</div>
+    date_regex: (?P<d>\d{1,2})\s+(?P<mon>[A-Za-z]{3,9})\s+(?P<y>\d{4})\s+(?P<h>\d{1,2}):(?P<mi>\d{2})\s*(?P<ampm>AM|PM)
+    timezone_offset_minutes: 330
+normalisation:
+  version: norm-2
+dedup:
+  version: dedup-2
+  window_hours: 72
+  # The pairwise window above bounds each individual link. It does NOT bound a story's
+  # total span, because dedup is single-linkage: a recurring daily report near-duplicates
+  # the next day's edition, which near-duplicates the one after, and the story walks
+  # forward a day at a time. Story 522 reached seven days of "Rupee falls N paise". A STORY
+  # is N articles reporting ONE publication event, so the span is capped outright and an
+  # article that would overrun it seeds its own story instead.
+  # Set equal to window_hours, not below it: the matcher is authorised to link a pair up to
+  # window_hours apart, so forbidding the resulting story would be incoherent (the config
+  # loader rejects that). Equality is exactly the missing invariant -- a story may be as
+  # wide as one authorised link, and no wider, which stops transitive accumulation without
+  # changing what the matcher may link.
+  max_story_span_hours: 72
+  metric: tfidf_cosine
+  min_token_length: 3
+  index_top_terms: 12
+  cross_source_only: true
+  near_dup_threshold: 0.6
+  near_miss_margin: 0.2
+  trust_rank:
+    trusted: 3
+    document: 2
+    inferred: 1
+    untrusted: 0
+  minhash_seed: 20260831
+  minhash_permutations: 128
+  shingle_size: 3
+  title_weight: 2.0
+  stopwords:
+  - the
+  - a
+  - an
+  - to
+  - of
+  - in
+  - true
+  - for
+  - at
+  - by
+  - with
+  - from
+  - as
+  - is
+  - are
+  - was
+  - were
+  - be
+  - has
+  - have
+  - after
+  - over
+  - amid
+  - says
+  - said
+  - new
+  - india
+  - indian
+  wire_copy_threshold: 0.9
+  entity_assisted_threshold: null
+linkage:
+  version: link-1
+  supergroups:
+    policy:
+    - govt_policy
+    - regulatory
+    - gst
+    - tariff_trade
+    monetary:
+    - rbi
+    - fed
+    fiscal:
+    - budget
+    corporate:
+    - earnings
+    - ma
+    - ipo
+    - order_win
+    - capital_raise
+    - partnership
+    commodity:
+    - commodity_shock
+    - crude
+    - monsoon_agri
+    flows:
+    - fii_dii
+    geo:
+    - geopolitical
+  weights:
+    entity: 0.45
+    anchor: 0.25
+    supergroup: 0.15
+    recency: 0.15
+  anchor_redistribution:
+    entity: 0.6
+    recency: 0.4
+  thresholds:
+    link: 0.75
+    # A multi-subject story (round-up, daily rate report, live-updates series) must clear a
+    # higher bar to resolve into a link. It shares entities and event family with every
+    # other edition of itself, so the ordinary gate cannot tell two days apart; all five
+    # EVENT false positives in the week-38 grade were of this shape. Anything below this
+    # still lands in candidate_links with its confidence, so nothing is lost -- only the
+    # unrecoverable direction is made harder.
+    link_multi_subject: 0.92
+    review_floor: 0.45
+    review_floor_early_state: 0.0
+  early_states:
+  - rumoured
+  - reported
+  entity_idf_floor: 1.5
+  min_shared_entities: 1
+  recency_half_life_days: 21
+  # Window for matching an event to a scheduled-calendar entry. Wide on purpose: an event is
+  # seeded by its EARLIEST story, which for a scheduled announcement is a preview written days
+  # ahead -- exactly the case the calendar exists to handle. 7 days each way covers the preview
+  # cycle for an FOMC or MPC decision without reaching the previous meeting in the series
+  # (FOMC meetings are ~6 weeks apart, MPC ~2 months).
+  calendar_match_window_hours: 168
+  max_gap_days: 120
+  merge_threshold: 0.92
+  entity_gate_max_df_share: 0.02
+  entity_gate_min_shared_topical: 2
+  # Kinds that can NEVER be a sole gate key, whatever their document frequency. Topicality
+  # is a property of what an entity NAMES, not of how often it appears: `entity_gate_max_
+  # df_share` demotes an entity for being common, and a topical entity can be rare.
+  # "Production Linked Incentive" (kind scheme, df share 0.164%) passed the gate alone and
+  # glued five unrelated PLI programmes into one event -- bank staff, agrochemicals, auto,
+  # bulk drugs and aggregate disbursement. It is rare by construction, because it names an
+  # umbrella policy instrument rather than an occurrence, so no threshold can separate it.
+  # Two of these together still gate (entity_gate_min_shared_topical), which is what makes
+  # "Crude Oil" + "Iran" work.
+  non_gating_kinds:
+  - scheme
+  - commodity
+  - geography
+  # Added after simulation over 4,047 resolved links. A currency or an index alone is never
+  # an occurrence -- "NRI deposit scheme may mobilise $65 billion" was linked on "Indian
+  # Rupee" alone, and another event on "Bank Nifty" alone. A ministry is an actor, not an
+  # occurrence ("India growth likely 6.7-6.8% in FY27" on "NITI Aayog" alone). Combined cost
+  # about 49 links, none of them in the labelled sample.
+  - currency
+  - index
+  - ministry
+  # `regulator` deliberately STAYS gating, at a measured cost of 247 links (6.1%). The common
+  # regulators are already blocked by df-share (RBI at 5.5%); what passes is SEBI at 1.771%,
+  # the Fed at 1.12%, IRDAI at 0.66%. A SEBI enforcement order genuinely IS an event in which
+  # SEBI is the identifying actor -- and the only three-state event this build has produced
+  # (event 815, the Fed rate hike) is held together by "Federal Reserve" alone. Banning the
+  # kind would have destroyed it. The right discriminator is an order/circular anchor, which
+  # is unavailable: anchors cover 16.0% of articles and 11.7% of SEBI articles.
+event_states:
+  version: states-4
+  states:
+  - rumoured
+  # `anticipated` is NOT a synonym for `rumoured`. rumoured means the OCCURRENCE was uncertain
+  # (nobody knew the ethanol decision was coming); anticipated means the occurrence was publicly
+  # scheduled and only the OUTCOME was uncertain (everyone knew the Fed would rule on 16
+  # September). Collapsing them would make every routine data release look like leaked
+  # information, which is the one distinction this machine exists to draw.
+  - anticipated
+  - reported
+  - official
+  - implemented
+  - amended
+  - reversed
+  initial_state: reported
+  allowed_transitions:
+    rumoured:
+    - anticipated          # a rumoured measure can later acquire a scheduled date
+    - reported
+    - official
+    - implemented
+    - reversed
+    anticipated:
+    # Deliberately cannot become `rumoured`: a scheduled event does not become unscheduled.
+    - reported
+    - official
+    - implemented
+    - reversed
+    reported:
+    - official
+    - implemented
+    - amended
+    - reversed
+    official:
+    - implemented
+    - amended
+    - reversed
+    implemented:
+    - amended
+    - reversed
+    amended:
+    - implemented
+    - amended
+    - reversed
+    reversed:
+    - amended
+    - reported
+  rules:
+    rumoured:
+    - \b(may|could|likely to|set to|plans to|considering|weighing|in talks|mulling)\b
+    - \b(sources said|people familiar|report(s|ed)? suggest|speculation)\b
+    - बातचीत
+    - संभावन
+    - विचार कर
+    anticipated:
+    - \b(ahead of the|awaits?|await(ing)?|braces? for|in focus ahead of|gears? up for|count(down|s) to)\b.{0,40}\b(decision|meeting|policy|verdict|announcement|outcome|data|print|release|hike|cut|review|vote)\b
+    - \b(decision|verdict|outcome|meeting|policy review)\s+(due|tonight|today|tomorrow|this week|on \w+day)\b
+    - \b(preview|what to expect|expectations? ahead|street expects|poll of economists|economists expect)\b
+    - \b(scheduled (for|on)|slated for)\b
+    reported:
+    - \b(announced|unveiled|proposed|approved by the (cabinet|board))\b
+    - मंजूरी दी
+    - घोषणा की
+    - शुभारंभ
+    - अनुमोदन
+    official:
+    - \b(notified|notification|gazette|circular|press release|official statement)\b
+    - \b(comes? into force|with effect from|w\.e\.f\.)\b
+    - \bRelease Order\b
+    - \bRecovery Certificate\s+No\.?[^.]{0,40}\bissued\b
+    - \bNotice of Demand under Recovery Certificate\b
+    - \bGeneral Remittance Order\b
+    - \bin exercise of the powers (?:conferred|vested)\b
+    - \bhereby (?:directs?|notifies|issues?|orders?)\b
+    - \bshall come into force\b
+    - \bMaster Direction\b
+    - अधिसूचित
+    - अधिसूचना
+    - राजपत्र
+    - लागू होगा
+    implemented:
+    - \b(implemented|rolled out|now in effect|took effect|came into effect)\b
+    amended:
+    # Replaces the bare keyword `\brevised\b`, which was graded at 18/33 = 55% precision
+    # on a blind sample of the 33 transitions it drove. The word is an ordinary adjective
+    # in Indian financial copy: analysts revise targets and outlooks, statistical agencies
+    # publish Revised Estimates, and a scheme can be called 'revised' as background. None of
+    # those is an official amendment. `revised` now fires only in an official-change
+    # construction, with the opinion and statistics constructions vetoed below.
+    # Holdout half of the graded sample: precision 1.000, recall 1.000 (n=16).
+    - "\\b(?:amend(?:ed|ment)s?|modified)\\b"
+    - "\\bextended\\s+till\\b"
+    - "\\bdeadline\\s+extended\\b"
+    - "\\brevised\\s+(?:(?:the|its|their|his|her|a|an)\\s+)?(?:[A-Z]{2,6}\\s+)?(?:dut(?:y|ies)|lev(?:y|ies)|tariff|norms?|rules?|regulations?|framework|directions?|guidelines?|polic(?:y|ies)|limits?|ceilings?|validity|threshold|time\\s+period|objectives?|payments?|size|structure)\\b"
+    - "\\b(?:revised|amended)\\s+vide\\b"
+    - "\\b(?:DGFT|RBI|SEBI|IRDAI|CBDT|CBIC|NHAI|TRAI|government|ministry|regulator)\\s+(?:has\\s+)?revised\\b"
+    - "\\bnorms?\\s+revised\\b"
+    - \bhereby extends?\b(?:[^.]{0,60}\b(?:period|directive|deadline|date)\b)?
+    - \bfor a further period of\b
+    - \bextends the Directive\b
+    reversed:
+    - \b(withdraw(n|s)?|rolled back|repealed|scrapped|struck down|stayed by)\b
+    - \bdispense with\b
+    - \bwith immediate effect\b[^.]{0,40}\b(?:dispense|discontinue|cease)\b
+    - \bdiscontinued?\b[^.]{0,30}\breporting requirement
+  # Document-level vetoes, applied BEFORE a state is accepted. Same distinction as the
+  # tagger's `exclude` vs `veto`: these identify the KIND of statement being made, not a
+  # phrase to mask. An analyst revising a price target is not an amendment however many
+  # amendment-shaped words surround it.
+  vetoes:
+    amended:
+    - "\\brevised\\s+(?:(?:the|its|their|his|her|a|an)\\s+)?(?:targets?|outlooks?|estimates?|forecasts?|guidance|ratings?|projections?)\\b"
+    - "\\b(?:upward|downward)ly\\s+revised\\b"
+    - "\\bRevised\\s+Estimate\\b"
+    - "\\bRE\\s*\\(\\s*Revised\\b"
+    - "\\bPartially\\s+Revised\\b"
+    - "\\brevised\\s+(?:performance-linked\\s+incentive|incentive\\s+PLI)\\b"
+    - "\\brevised\\s+(?:(?:the|its|their|his|her|a|an)\\s+)?UPI\\s+(?:fee|MDR)\\b"
+taxonomy:
+  version: tax-4
+  match_weights:
+    title: 2.0
+    summary: 1.0
+    body: 0.5
+  min_tag_score: 1.5
+  sectors:
+    banking:
+      keywords:
+      - bank
+      - banking
+      - credit growth
+      - deposit
+      - psu bank
+      - private bank
+      - bank credit
+      regex:
+      - \bHDFC Bank\b
+      - \bICICI Bank\b
+      - \bSBI\b
+      - \bAxis Bank\b
+      - '\bKotak(?: Mahindra)? Bank\b'
+      - \bIndusInd Bank\b
+      - \bRBL Bank\b
+      - \bIDFC First Bank\b
+      - \bFederal Bank\b
+      - \bBandhan Bank\b
+      - \bBank of Baroda\b
+      - \bCanara Bank\b
+      - \bYes Bank\b
+      exclude:
+      - bank of japan
+      - bank of england
+      - bank of america
+      - west bank
+      - blood bank
+      - world bank
+      - non-banking
+      - non banking
+      - nbfcs
+      - gold-loan nbfc
+      veto:
+      - foreign exchange reserves
+      - forex reserves
+    nbfc:
+      keywords:
+      - nbfc
+      - non-banking financial
+      - housing finance
+      - microfinance
+      - gold loan
+      regex:
+      - \bBajaj Finance\b
+      - \bShriram Finance\b
+      - \bMuthoot\b
+      - \bPNB Housing\b
+      - \bDewan Housing\b
+      - \bL&T Finance\b
+      exclude: []
+    it:
+      keywords:
+      - it services
+      - nifty it
+      - deal pipeline
+      - attrition
+      - offshoring
+      regex:
+      - \bInfosys\b
+      - \bTCS\b
+      - \bWipro\b
+      - \bHCL ?Tech\b
+      - \bTech Mahindra\b
+      - \bLTIMindtree\b
+      - \bMphasis\b
+      - \bCoforge\b
+      exclude:
+      - it department
+      - income tax
+      - it act
+    pharma:
+      keywords:
+      - pharma
+      - usfda
+      - us fda
+      - formulation
+      - clinical trial
+      - clinical-trial
+      - drug trial
+      - drug approval
+      regex:
+      - \bSun Pharma\b
+      - \bCipla\b
+      - \bDr\.? ?Reddy'?s?\b
+      - \bLupin\b
+      - \bBiocon\b
+      - \bGland Pharma\b
+      - \bNovartis( India)?\b
+      - \bZydus\b
+      - \bAurobindo Pharma\b
+      exclude:
+      - api facility
+      - dgft
+      - drug trafficking
+    auto:
+      keywords:
+      - auto
+      - automobile
+      - two-wheeler
+      - dispatches
+      - auto sales
+      - auto retail
+      - vehicle sales
+      regex:
+      - \bMaruti( Suzuki)?\b
+      - \bTata Motors\b
+      - \bMahindra\b
+      - \bBajaj Auto\b
+      - \bHero MotoCorp\b
+      - \bEicher Motors\b
+      - \bTVS Motor\b
+      - \bAshok Leyland\b
+      exclude:
+      - automate
+      - automated
+      - tech mahindra
+    fmcg:
+      keywords:
+      - fmcg
+      - staples
+      - premiumisation
+      regex:
+      - \bHUL\b
+      - \bHindustan Unilever\b
+      - \bITC\b
+      - \bNestle( India)?\b
+      - \bDabur\b
+      - \bBritannia\b
+      - \bTata Consumer\b
+      exclude: []
+    metals:
+      keywords:
+      - steel
+      - aluminium
+      - copper
+      - metal prices
+      regex:
+      - \bTata Steel\b
+      - \bJSW Steel\b
+      - \bHindalco\b
+      - \bVedanta\b
+      - \bSAIL\b
+      - \bJindal (Stainless|Steel)\b
+      - \bNMDC\b
+      - \bHindustan Zinc\b
+      - \bWelspun Corp\b
+      exclude: []
+    oil_gas:
+      keywords:
+      - crude
+      - refinery
+      - petrol
+      - diesel
+      - lpg
+      - gross refining margin
+      - windfall tax
+      regex:
+      - \bONGC\b
+      - \bIOC\b
+      - \bBPCL\b
+      - \bHPCL\b
+      - \bGAIL\b
+      - \bReliance Industries\b
+      - \bRIL\b
+      exclude:
+      - oil painting
+      - snake oil
+      veto:
+      - market outlook
+      - week ahead
+      - key triggers
+      - factors to watch
+    power:
+      keywords:
+      - power grid
+      - power plant
+      - power project
+      - power sector
+      - thermal power
+      - hydro power
+      - discom
+      - peak demand
+      regex:
+      - \bNTPC\b
+      - \bPower Grid\b
+      - \bTata Power\b
+      - \bAdani Power\b
+      - \bJSW Energy\b
+      - \bCESC\b
+      exclude:
+      - deal to power
+      - power india's
+      - power factories
+    realty:
+      keywords:
+      - real estate
+      - realty
+      - rera
+      - property prices
+      regex:
+      - \bDLF\b
+      - \bGodrej Properties\b
+      - \bOberoi Realty\b
+      - \bMacrotech\b
+      - \bBrigade Enterprises\b
+      - \bKnowledge Realty Trust\b
+      - \bPrestige (Estates|Group)\b
+      exclude:
+      - housing finance
+      - liquidity absorption
+    cement:
+      keywords:
+      - cement
+      - clinker
+      regex:
+      - \bUltraTech\b
+      - \bAmbuja\b
+      - \bACC\b
+      - \bShree Cement\b
+      - \bJK Cement\b
+      exclude:
+      - placement
+      - replacement
+    telecom:
+      keywords:
+      - telecom
+      - spectrum
+      - trai
+      - 5g slicing
+      - optical fibre
+      - optical fiber
+      - broadband
+      - digital connectivity
+      regex:
+      - \bBharti Airtel\b
+      - \bVodafone Idea\b
+      - \bJio Platforms\b
+      - \bReliance Jio\b
+      - \bSterlite Technologies\b
+      - \bTejas Networks\b
+      - \bHFCL\b
+      exclude:
+      - jio financial
+      veto:
+      - isro
+      - space agency
+      - satellite launch
+      - space sector
+    infra:
+      keywords:
+      - infrastructure
+      - nhai
+      - order book
+      - capex plan
+      regex:
+      - \bL&T\b
+      - \bLarsen ?& ?Toubro\b
+      - \bRVNL\b
+      - \bAdani Ports\b
+      - \bGMR\b
+      - \bIRB\b
+      exclude: []
+    agri:
+      keywords:
+      - agriculture
+      - kharif
+      - rabi
+      - msp
+      - sowing
+      - foodgrain
+      - fertiliser
+      regex:
+      - \bAPMC\b
+      - \bFCI\b
+      exclude:
+      - farm peace
+    sugar:
+      keywords:
+      - sugar
+      - ethanol
+      - sugarcane
+      - sugar mills
+      - sugar stock
+      regex:
+      - \bBalrampur Chini\b
+      - \bISMA\b
+      exclude: []
+    chemicals:
+      keywords:
+      - chemical
+      - specialty chemical
+      - agrochemical
+      regex:
+      - \bVishnu Chemicals\b
+      - \bTata Chemicals\b
+      - \bPrasol Chemicals\b
+      - \bAnupam Rasayan\b
+      - \bSRF\b
+      - \bPI Industries\b
+      - \bDeepak Nitrite\b
+      exclude: []
+    defence:
+      keywords:
+      - defence
+      - defense
+      - drdo
+      - procurement
+      - missile
+      - ammunition
+      regex:
+      - \bHAL\b
+      - \bBEL\b
+      - \bBharat Dynamics\b
+      - \bMazagon\b
+      - \bSolar Industries\b
+      - \bAstra Microwave\b
+      - \bData Patterns\b
+      - \bMIDHANI\b
+      exclude:
+      - self-defence
+    textiles:
+      keywords:
+      - textile
+      - garment
+      - apparel
+      regex:
+      - \bWelspun Living\b
+      - \bWelspun India\b
+      - \bVardhman Textiles\b
+      - \bTrident Ltd\b
+      - \bRaymond Lifestyle\b
+      - \bArvind Ltd\b
+      - \bKPR Mill\b
+      exclude: []
+    media:
+      keywords:
+      - broadcast
+      - box office
+      - ott
+      - news agency
+      - copyright
+      - broadcaster
+      regex:
+      - \bZee Entertainment\b
+      - \bPVR ?INOX\b
+      - \bSun TV\b
+      - \bNazara\b
+      exclude:
+      - social media
+      veto:
+      - in the matter of
+      - recovery certificate
+      - certificate of completion
+      - adjudication order
+    capital_goods:
+      keywords:
+      - capital goods
+      - order inflow
+      - industrial equipment
+      regex:
+      - \bBHEL\b
+      - \bGE Vernova\b
+      - \bSiemens\b
+      - \bABB\b
+      - \bThermax\b
+      - \bCummins\b
+      - \bCG Power\b
+      exclude: []
+    insurance:
+      keywords:
+      - insurance
+      - insurer
+      - irdai
+      - new business premium
+      - first-year premium
+      regex:
+      - \bLIC\b
+      - \bHDFC Life\b
+      - \bSBI Life\b
+      - \bICICI Lombard\b
+      - \bICICI Prudential\b
+      - \bNew India Assurance\b
+      - \bMax Financial\b
+      exclude:
+      - lic housing
+    aviation:
+      keywords:
+      - aviation
+      - airline
+      - dgca
+      regex:
+      - \bIndiGo\b
+      - \bSpiceJet\b
+      - \bAir India\b
+      exclude:
+      - petrol, diesel and atf
+    logistics:
+      keywords:
+      - logistics
+      - freight
+      - coastal shipping
+      - port operator
+      - cargo volume
+      - container terminal
+      - warehousing
+      regex:
+      - \bConcor\b
+      - \bBlue Dart\b
+      - \bDelhivery\b
+      - \bTCI\b
+      - \bAdani Ports\b
+      - \bJSW Infrastructure\b
+      - \bAllcargo\b
+      exclude:
+      - hormuz
+      - cargo plane
+      - cargo jet
+    renewables:
+      keywords:
+      - renewable
+      - solar
+      - wind order
+      - wind energy
+      - solar module
+      regex:
+      - \bSECI\b
+      - \bAdani Green\b
+      - \bSuzlon\b
+      - \bWaaree\b
+      - \bAyana Renewable\b
+      exclude: []
+    psu:
+      keywords:
+      - psu
+      - disinvestment
+      - maharatna
+      - navratna
+      - public sector
+      - state-owned
+      - state-run
+      - government-owned
+      regex:
+      - \bDIPAM\b
+      exclude: []
+  macro:
+    rates:
+      keywords:
+      - repo rate
+      - reverse repo
+      - vrrr
+      - policy rate
+      - mpc
+      - rate cut
+      - rate hike
+      - yield
+      - bond yield
+      - crr
+      - slr
+      - overnight rate
+      regex: []
+      exclude: []
+    inflation:
+      keywords:
+      - inflation
+      - cpi
+      - wpi
+      - price rise
+      - core inflation
+      - food inflation
+      - retail inflation
+      - deflation
+      regex: []
+      exclude: []
+    gdp:
+      keywords:
+      - gdp
+      - growth rate
+      - gva
+      - economic growth
+      - iip
+      - pmi
+      regex:
+      - \bQ[1-4]\s?FY\s?2?\d{2}\b
+      exclude: []
+    fiscal:
+      keywords:
+      - fiscal deficit
+      - government borrowing
+      - market borrowing programme
+      - budget
+      - expenditure
+      - subsidy
+      - revenue receipts
+      regex: []
+      exclude:
+      - corporate borrowing
+      - ecb, fccb
+      - external commercial borrowing
+      - big-budget
+      - budget committee
+    currency:
+      keywords:
+      - rupee
+      - forex
+      - dollar index
+      - exchange rate
+      - forex reserves
+      - foreign exchange reserves
+      - depreciation
+      regex:
+      - \bUSD/?INR\b
+      exclude:
+      - cash reserves
+      - capital reserves
+    trade:
+      keywords:
+      - exports
+      - imports
+      - trade deficit
+      - trade surplus
+      - trade deal
+      - trade pact
+      - trade talks
+      - current account
+      - current account deficit
+      - fta
+      - customs duty
+      regex: []
+      exclude:
+      - trading session
+      - carry trade
+    commodity:
+      keywords:
+      - commodity prices
+      - gold
+      - silver
+      - bullion
+      - base metals
+      - agri commodity
+      regex: []
+      exclude: []
+    global:
+      keywords:
+      - federal reserve
+      - ecb
+      - us treasury
+      - china stimulus
+      - global markets
+      - recession
+      regex: []
+      exclude:
+      - fccb
+      - external commercial borrowing
+      - ecb/fccb
+  event_families:
+    rbi:
+      keywords:
+      - rbi
+      - reserve bank of india
+      - monetary policy committee
+      - repo rate
+      - reverse repo
+      - vrrr
+      - cash reserve ratio
+      - statutory liquidity ratio
+      regex:
+      - \bRBI\b[^.]{0,40}\bGovernor\b
+      - \bGovernor\b[^.]{0,40}\bRBI\b
+      - \bSanjay Malhotra\b
+      - \bShaktikanta Das\b
+      - \bRaghuram Rajan\b
+      exclude: []
+    fed:
+      keywords:
+      - federal reserve
+      - fomc
+      - powell
+      - us fed
+      - fed chair
+      - fed governor
+      - fed hike
+      - fed rate
+      regex: []
+      exclude: []
+    govt_policy:
+      keywords:
+      - cabinet
+      - ministry
+      - scheme
+      - pli
+      - govt approves
+      - govt clears
+      - centre approves
+      - centre clears
+      - cabinet approves
+      - cabinet clears
+      - lok sabha
+      - rajya sabha
+      regex: []
+      exclude:
+      - scheme of arrangement
+      - scheme of amalgamation
+      - restructuring scheme
+      - open-ended scheme
+      - mutual fund scheme
+    budget:
+      keywords:
+      - union budget
+      - budget session
+      - finance bill
+      - budget estimate
+      - pre-budget
+      regex: []
+      exclude: []
+    gst:
+      keywords:
+      - gst
+      - gst council
+      - input tax credit
+      - e-way bill
+      - gst rate
+      regex: []
+      exclude: []
+    tariff_trade:
+      keywords:
+      - tariff
+      - anti-dumping
+      - export ban
+      - import curb
+      - export curbs
+      - dgft
+      - import quota
+      - export quota
+      - tariff-rate quota
+      regex: []
+      exclude:
+      - election duty
+      - investor quota
+      - retail quota
+      - qib quota
+      - nii quota
+      - reservation quota
+    commodity_shock:
+      keywords:
+      - supply shock
+      - stockpile
+      - export restriction
+      regex: []
+      exclude:
+      - data centre shortage
+      - housing shortage
+    crude:
+      keywords:
+      - crude oil
+      - brent
+      - wti
+      - opec
+      - oil price
+      - petroleum
+      - strait of hormuz
+      - hormuz
+      regex: []
+      exclude: []
+    monsoon_agri:
+      keywords:
+      - monsoon
+      - rainfall
+      - imd
+      - drought
+      - sowing
+      - kharif
+      - rabi
+      regex: []
+      exclude:
+      - waterlogging
+    earnings:
+      keywords:
+      - q1 results
+      - q2 results
+      - q3 results
+      - q4 results
+      - quarterly results
+      - net profit
+      - ebitda
+      - profit rises
+      - profit falls
+      - revenue rises
+      regex: []
+      exclude:
+      - order book
+    ma:
+      keywords:
+      - acquisition
+      - merger
+      - stake sale
+      - takeover
+      - open offer
+      - amalgamation
+      - demerger
+      - to acquire
+      regex: []
+      exclude:
+      - customer acquisition
+      - talent acquisition
+      - user acquisition
+      - takeover as chairman
+      - take over as
+    regulatory:
+      keywords:
+      - sebi
+      - cci
+      - nclt
+      - nclat
+      - show cause notice
+      - adjudication order
+      - competition commission
+      regex:
+      - \b(SEBI|CCI|NCLT|NCLAT|RBI|IRDAI)\b[^.]{0,80}\b(probe|investigation|inquiry|penalty|fine|order|show[-
+        ]cause|adjudicat\w*)\b
+      - \b(probe|investigation|inquiry|penalty|fine|order|show[- ]cause|adjudicat\w*)\b[^.]{0,80}\b(SEBI|CCI|NCLT|NCLAT|RBI|IRDAI)\b
+      exclude:
+      - order book
+      - purchase order
+      - work order
+      - stop-loss order
+    geopolitical:
+      keywords:
+      - sanctions
+      - border tension
+      - border dispute
+      - line of control
+      - conflict
+      - red sea
+      - geopolitical
+      regex: []
+      exclude:
+      - trade war
+      - border="0"
+    fii_dii:
+      keywords:
+      - foreign institutional investors
+      - domestic institutional investors
+      - foreign portfolio investors
+      - net buyers
+      - net sellers
+      regex:
+      - \bFIIs?\b
+      - \bDIIs?\b
+      - \bFPIs?\b
+      exclude:
+      - fcnr
+      - diaspora inflows
+    ipo:
+      keywords:
+      - ipo
+      - drhp
+      - rhp
+      - gmp
+      - allotment
+      - listing
+      - subscription
+      - anchor book
+      - offer for sale
+      regex: []
+      exclude:
+      - sanctions list
+      - subscription plan
+    order_win:
+      keywords:
+      - bags order
+      - wins order
+      - secures order
+      - order win
+      - contract win
+      - wins contract
+      - bags contract
+      - letter of award
+      - work order
+      - order inflow
+      - emerges lowest bidder
+      regex: []
+      exclude:
+      - order book value
+      - in order to
+    capital_raise:
+      keywords:
+      - ncd issue
+      - raises via bonds
+      - bond issue
+      - qip
+      - rights issue
+      - preferential allotment
+      - fund raise
+      - raise funds
+      - debenture
+      - foreign-currency debt
+      - commercial paper
+      regex: []
+      exclude:
+      - ipo
+    partnership:
+      keywords:
+      - partnership with
+      - ties up with
+      - joint venture
+      - signs mou
+      - strategic alliance
+      - collaboration with
+      - signs agreement with
+      regex: []
+      exclude: []
+  min_tag_score_by_type:
+    sector: 1.5
+    macro: 1.5
+    event_family: 1.0
+importance:
+  version: score-3
+  weights:
+    tier: 12.0
+    # corroboration counts DISTINCT PUBLISHERS and nothing else; prominence counts feeds
+    # and is a separate, weaker signal. Weight taken out of corroboration so the total is
+    # unchanged at 100 and the two are never summed into one field again.
+    corroboration: 22.0
+    prominence: 4.0
+    severity: 22.0
+    entity: 22.0
+    freshness: 18.0
+  tier_weights:
+    0: 1.0
+    1: 0.75
+    2: 0.5
+    3: 0.35
+  severity_keywords:
+  - ban
+  - hike
+  - cut
+  - notification
+  - mandate
+  - tariff
+  - emergency
+  - default
+  - downgrade
+  - resign
+  - raid
+  - probe
+  - penalty
+  - withdraw
+  - suspend
+  - recall
+  - strike
+  - shortage
+  severity_cap: 3
+  freshness_half_life_hours: 6.0
+  wire_copy_discount: 0.25
+  untrusted_freshness_value: 0.35
+  feed_prominence_weight: 0.15
+discovery:
+  timeout_sec: 15
+  min_items: 3
+  max_item_age_hours: 72
+  max_candidates: 40
+  common_paths:
+  - /rss
+  - /rss/
+  - /rss.xml
+  - /feed
+  - /feed/
+  - /feeds/
+  - /atom.xml
+  - /index.xml
+  - /rss/feed
+  - /feeds/rss.xml
+  sitemap_paths:
+  - /sitemap.xml
+  - /sitemap_index.xml
+entities:
+  nse_equity_list_url: https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv
+  min_alias_length: 3
+  ambiguous_aliases:
+  - ani
+  - apr
+  - aug
+  - bank
+  - board
+  - bse
+  - central bank
+  - china
+  - company
+  - corporation
+  - council
+  - cr
+  - crore
+  - dec
+  - feb
+  - finance
+  - force
+  - fri
+  - fy
+  - gas
+  - gmt
+  - goa
+  - group
+  - guar
+  - india
+  - industries
+  - inr
+  - ist
+  - jan
+  - jul
+  - jun
+  - lakh
+  - lead
+  - limited
+  - live
+  - london
+  - ltd
+  - mar
+  - market
+  - markets
+  - mon
+  - motors
+  - nifty
+  - nov
+  - nse
+  - oct
+  - oil
+  - pound
+  - power
+  - pti
+  - q1
+  - q2
+  - q3
+  - q4
+  - reserve bank
+  - sat
+  - sensex
+  - sep
+  - sept
+  - shares
+  - stock
+  - sun
+  - the fed
+  - thu
+  - tue
+  - usd
+  - utc
+  - washington
+  - wed
+  seed:
+    regulator:
+      Reserve Bank of India:
+      - RBI
+      - Reserve Bank
+      - central bank
+      Securities and Exchange Board of India:
+      - SEBI
+      Competition Commission of India:
+      - CCI
+      Insurance Regulatory and Development Authority:
+      - IRDAI
+      Telecom Regulatory Authority of India:
+      - TRAI
+      Directorate General of Foreign Trade:
+      - DGFT
+      National Company Law Tribunal:
+      - NCLT
+      Central Board of Direct Taxes:
+      - CBDT
+      Goods and Services Tax Council:
+      - GST Council
+      Federal Reserve:
+      - US Fed
+      - FOMC
+      - the Fed
+    ministry:
+      Ministry of Finance:
+      - Finance Ministry
+      Ministry of Commerce and Industry:
+      - Commerce Ministry
+      Ministry of Petroleum and Natural Gas:
+      - Petroleum Ministry
+      Ministry of Road Transport and Highways:
+      - MoRTH
+      Press Information Bureau:
+      - PIB
+      NITI Aayog: []
+      # Added for scheduled-release matching: India CPI and GDP are published by MoSPI/NSO, and
+      # with no entity for the publisher there was nothing to match a calendar entry against.
+      # The macro tags `inflation` (236 articles) and `gdp` (131) already exist, so institution
+      # + macro tag + date window needs no new event family.
+      Ministry of Statistics and Programme Implementation:
+      - MoSPI
+      - Statistics Ministry
+      - National Statistical Office
+      - NSO
+    index:
+      Nifty 50:
+      - Nifty
+      - Nifty50
+      BSE Sensex:
+      - Sensex
+      Bank Nifty:
+      - Nifty Bank
+    exchange:
+      National Stock Exchange:
+      - NSE
+      BSE Limited:
+      - BSE
+      - Bombay Stock Exchange
+    commodity:
+      Crude Oil:
+      - crude
+      - brent
+      - wti
+      - crude oil
+      Natural Gas:
+      - natural gas
+      - lng
+      - cng
+      Gold:
+      - gold
+      - bullion
+      Silver:
+      - silver
+      Copper:
+      - copper
+      Aluminium:
+      - aluminium
+      - aluminum
+      Zinc:
+      - zinc
+      Nickel:
+      - nickel
+      Lead:
+      - lead metal
+      Steel:
+      - steel
+      Coal:
+      - coal
+      Iron Ore:
+      - iron ore
+      Sugar:
+      - sugar
+      Ethanol:
+      - ethanol
+      Palm Oil:
+      - palm oil
+      Wheat:
+      - wheat
+      Rice:
+      - rice
+      Cotton:
+      - cotton
+      Onion:
+      - onion
+      Maize:
+      - maize
+      Tea:
+      - tea
+      Coffee:
+      - coffee
+      Urea:
+      - urea
+      Cement:
+      - cement
+      Petrol:
+      - petrol
+      Diesel:
+      - diesel
+      LPG:
+      - lpg
+    currency:
+      Indian Rupee:
+      - rupee
+      - inr
+      US Dollar:
+      - dollar
+      - usd
+      - us dollar
+      - dollar index
+      Euro:
+      - euro
+      Japanese Yen:
+      - yen
+      Chinese Yuan:
+      - yuan
+      - renminbi
+      British Pound:
+      - pound sterling
+      Swiss Franc:
+      - swiss franc
+    geography:
+      United States:
+      - united states
+      - usa
+      - america
+      China:
+      - china
+      - beijing
+      Russia:
+      - russia
+      - moscow
+      Iran:
+      - iran
+      - tehran
+      Israel:
+      - israel
+      United Kingdom:
+      - united kingdom
+      - britain
+      - london
+      Japan:
+      - japan
+      Saudi Arabia:
+      - saudi arabia
+      - riyadh
+      United Arab Emirates:
+      - uae
+      Bangladesh:
+      - bangladesh
+      Pakistan:
+      - pakistan
+      Ukraine:
+      - ukraine
+      Sri Lanka:
+      - sri lanka
+      Nepal:
+      - nepal
+      Myanmar:
+      - myanmar
+      Canada:
+      - canada
+      Germany:
+      - germany
+      France:
+      - france
+      Brazil:
+      - brazil
+      South Africa:
+      - south africa
+      Vietnam:
+      - vietnam
+      Indonesia:
+      - indonesia
+      Singapore:
+      - singapore
+      Taiwan:
+      - taiwan
+      South Korea:
+      - south korea
+      North Korea:
+      - north korea
+      Qatar:
+      - qatar
+      Kuwait:
+      - kuwait
+      Oman:
+      - oman
+      Nigeria:
+      - nigeria
+      Egypt:
+      - egypt
+      Turkey:
+      - turkey
+      Maharashtra:
+      - maharashtra
+      Gujarat:
+      - gujarat
+      Uttar Pradesh:
+      - uttar pradesh
+      Tamil Nadu:
+      - tamil nadu
+      Karnataka:
+      - karnataka
+      Telangana:
+      - telangana
+      Andhra Pradesh:
+      - andhra pradesh
+      West Bengal:
+      - west bengal
+      Rajasthan:
+      - rajasthan
+      Madhya Pradesh:
+      - madhya pradesh
+      Kerala:
+      - kerala
+      Punjab:
+      - punjab
+      Haryana:
+      - haryana
+      Bihar:
+      - bihar
+      Odisha:
+      - odisha
+      Assam:
+      - assam
+      Jharkhand:
+      - jharkhand
+      Chhattisgarh:
+      - chhattisgarh
+      Uttarakhand:
+      - uttarakhand
+      Himachal Pradesh:
+      - himachal pradesh
+      Goa:
+      - goa
+      Delhi:
+      - delhi
+      - new delhi
+      Jammu and Kashmir:
+      - jammu and kashmir
+      - jammu
+      - kashmir
+      Mumbai:
+      - mumbai
+      Bengaluru:
+      - bengaluru
+      - bangalore
+      Chennai:
+      - chennai
+      Kolkata:
+      - kolkata
+      Hyderabad:
+      - hyderabad
+      Pune:
+      - pune
+      Ahmedabad:
+      - ahmedabad
+      Noida:
+      - noida
+      Gurugram:
+      - gurugram
+      - gurgaon
+      Surat:
+      - surat
+      Nagpur:
+      - nagpur
+      OPEC:
+      - opec
+      - opec+
+      European Union:
+      - european union
+      ASEAN:
+      - asean
+      BRICS:
+      - brics
+      G20:
+      - g20
+      G7:
+      - g7
+      SAARC:
+      - saarc
+      IMF:
+      - imf
+      World Bank:
+      - world bank
+      WTO:
+      - wto
+    scheme:
+      Production Linked Incentive:
+      - pli
+      - pli scheme
+      - production linked incentive
+      Goods and Services Tax:
+      - gst
+      Unified Payments Interface:
+      - upi
+      Ethanol Blending Programme:
+      - ethanol blending
+      FAME Scheme:
+      - fame scheme
+      Jan Dhan Yojana:
+      - jan dhan
+      - jan dhan yojana
+      Ayushman Bharat:
+      - ayushman bharat
+      Minimum Support Price:
+      - msp
+      - minimum support price
+      PM-KISAN:
+      - pm-kisan
+      - pm kisan
+      Make in India:
+      - make in india
+      Digital India:
+      - digital india
+      RoDTEP:
+      - rodtep
+      Atmanirbhar Bharat:
+      - atmanirbhar bharat
+      Startup India:
+      - startup india
+      Skill India:
+      - skill india
+      Swachh Bharat:
+      - swachh bharat
+      Jal Jeevan Mission:
+      - jal jeevan
+      Pradhan Mantri Awas Yojana:
+      - pmay
+      - pradhan mantri awas yojana
+      PM Gati Shakti:
+      - gati shakti
+      Coal Gasification Mission:
+      - coal gasification scheme
+      - coal gasification
+  series_filter:
+  - EQ
+  min_initialism_length: 3
+  legal_suffixes:
+  - limited
+  - ltd
+  - ltd.
+  - pvt
+  - private
+  - corporation
+  - corp
+  - corp.
+  - company
+  - co
+  - co.
+  - llp
+  - inc
+  - incorporated
+  generic_head_words:
+  - gujarat
+  - bharat
+  - tata
+  - shree
+  - hindustan
+  - indian
+  - bajaj
+  - aditya
+  - asian
+  - orient
+  - indo
+  - jindal
+  - reliance
+  - adani
+  - india
+  - kirloskar
+  - mahindra
+  - mangalam
+  - vardhman
+  - welspun
+  - vedanta
+  - godrej
+  - icici
+  - jubilant
+  - kalyani
+  - kothari
+  - national
+  - united
+  - supreme
+  - century
+  english_collisions:
+  - aaron
+  - abb
+  - ace
+  - acme
+  - action
+  - adroit
+  - ads
+  - advance
+  - advanced
+  - advent
+  - aegis
+  - aeroplane
+  - aes
+  - affordable
+  - agarwal
+  - age
+  - ahluwalia
+  - aim
+  - airan
+  - ais
+  - albert
+  - alembic
+  - alfred
+  - alkali
+  - alkyl
+  - alkylamine
+  - allied
+  - alpine
+  - als
+  - aluminium
+  - aluminum
+  - amara
+  - amber
+  - america
+  - amines
+  - amir
+  - amp
+  - ams
+  - andhra
+  - andrew
+  - angel
+  - annapurna
+  - antarctica
+  - anthem
+  - anthropic
+  - antony
+  - anuras
+  - apar
+  - apex
+  - apollo
+  - ara
+  - archean
+  - archies
+  - artemis
+  - asa
+  - ase
+  - ash
+  - ass
+  - assam
+  - associated
+  - aster
+  - astral
+  - ate
+  - atlanta
+  - atlas
+  - aurum
+  - austin
+  - automobile
+  - automotive
+  - avanti
+  - avenue
+  - awl
+  - axis
+  - aye
+  - balu
+  - banco
+  - bang
+  - bank
+  - bas
+  - bel
+  - bella
+  - bengal
+  - berger
+  - bes
+  - best
+  - beta
+  - bhandari
+  - bis
+  - black
+  - blue
+  - bluestone
+  - bodhi
+  - bombay
+  - borana
+  - bosch
+  - brand
+  - brazil
+  - brent
+  - brigade
+  - bright
+  - britain
+  - britannia
+  - brooks
+  - bullion
+  - butterfly
+  - caliber
+  - campus
+  - cams
+  - canada
+  - capillary
+  - capital
+  - caplin
+  - capri
+  - captain
+  - carborundum
+  - care
+  - career
+  - celebrity
+  - cello
+  - cement
+  - central
+  - centrum
+  - centum
+  - ces
+  - chalet
+  - cheviot
+  - china
+  - choice
+  - city
+  - clean
+  - coal
+  - coastal
+  - cochin
+  - coffee
+  - comfort
+  - commercial
+  - competent
+  - computer
+  - concord
+  - confidence
+  - consolidated
+  - container
+  - control
+  - copper
+  - coral
+  - cordelia
+  - cords
+  - corona
+  - cotton
+  - country
+  - craftsman
+  - cram
+  - creative
+  - credo
+  - crest
+  - crown
+  - crude
+  - cub
+  - cummins
+  - cupid
+  - data
+  - deep
+  - delhi
+  - delta
+  - den
+  - diamines
+  - diesel
+  - diffusion
+  - diligent
+  - disa
+  - dish
+  - dit
+  - doe
+  - dollar
+  - dolphin
+  - doms
+  - dredging
+  - dynamic
+  - east
+  - easy
+  - edelweiss
+  - ees
+  - egypt
+  - ehs
+  - electronics
+  - electrosteel
+  - ellen
+  - embassy
+  - emil
+  - empire
+  - empower
+  - ems
+  - endurance
+  - energy
+  - engineers
+  - entertainment
+  - escorts
+  - ess
+  - essentia
+  - ester
+  - eternal
+  - ethanol
+  - ethos
+  - eureka
+  - excel
+  - fact
+  - faze
+  - federal
+  - fertilizers
+  - fine
+  - five
+  - flair
+  - foods
+  - force
+  - fortis
+  - frontier
+  - fusion
+  - future
+  - gabriel
+  - gael
+  - gail
+  - gala
+  - galaxy
+  - ganga
+  - ganges
+  - gar
+  - garden
+  - garuda
+  - gateway
+  - gayatri
+  - general
+  - generic
+  - genus
+  - ges
+  - gip
+  - gland
+  - global
+  - globe
+  - glottis
+  - goa
+  - godfrey
+  - gold
+  - goli
+  - goodyear
+  - gor
+  - grand
+  - granules
+  - graphite
+  - greaves
+  - gulf
+  - hal
+  - ham
+  - hap
+  - happiest
+  - happy
+  - heads
+  - health
+  - hei
+  - hemisphere
+  - hep
+  - heritage
+  - hero
+  - hester
+  - hexa
+  - hie
+  - highway
+  - hind
+  - hip
+  - hoe
+  - home
+  - honda
+  - horizon
+  - housing
+  - hud
+  - ida
+  - idea
+  - ife
+  - imi
+  - incredible
+  - indigo
+  - indus
+  - industrial
+  - insecticides
+  - insolation
+  - intellect
+  - intense
+  - interarch
+  - international
+  - iran
+  - iris
+  - israel
+  - ist
+  - its
+  - jain
+  - japan
+  - jayant
+  - jis
+  - john
+  - juniper
+  - jupiter
+  - just
+  - karma
+  - ket
+  - keynote
+  - keystone
+  - kims
+  - kiri
+  - knack
+  - knowledge
+  - krishna
+  - lakshmi
+  - lancer
+  - landmark
+  - lasa
+  - laser
+  - lat
+  - latent
+  - laurus
+  - lead
+  - leap
+  - lehi
+  - lei
+  - lemon
+  - lew
+  - liberty
+  - lif
+  - life
+  - lincoln
+  - lloyds
+  - lodha
+  - lords
+  - lotus
+  - lovable
+  - loyal
+  - madras
+  - magellanic
+  - magnum
+  - maha
+  - mahs
+  - maize
+  - makers
+  - mangal
+  - mankind
+  - maral
+  - marathon
+  - marine
+  - mask
+  - master
+  - matrimony
+  - media
+  - medico
+  - mercantile
+  - mercury
+  - met
+  - metropolis
+  - midwest
+  - milky
+  - mirza
+  - modern
+  - moil
+  - mold
+  - monarch
+  - monte
+  - morth
+  - moscow
+  - mrs
+  - mufti
+  - music
+  - naga
+  - nectar
+  - nepal
+  - nestle
+  - network
+  - next
+  - nib
+  - nickel
+  - nifty
+  - nile
+  - nimbus
+  - northern
+  - nucleus
+  - oam
+  - odyssey
+  - oil
+  - oman
+  - oms
+  - onion
+  - onward
+  - opt
+  - oracle
+  - orchid
+  - oriental
+  - ose
+  - pace
+  - pacific
+  - page
+  - panacea
+  - panama
+  - panorama
+  - paramount
+  - paras
+  - park
+  - patel
+  - paul
+  - pearl
+  - peninsula
+  - pep
+  - permanent
+  - persistent
+  - pes
+  - pet
+  - petrol
+  - phoenix
+  - pine
+  - pioneer
+  - pis
+  - platinum
+  - plaza
+  - poly
+  - pondy
+  - popular
+  - power
+  - prakash
+  - praxis
+  - precision
+  - premier
+  - prestige
+  - prime
+  - prince
+  - prism
+  - protean
+  - prozone
+  - prudent
+  - psi
+  - purple
+  - pyramid
+  - quadrant
+  - quality
+  - quick
+  - quint
+  - race
+  - radiant
+  - rail
+  - rain
+  - rainbow
+  - rama
+  - rana
+  - rane
+  - ravi
+  - raymond
+  - regency
+  - reliable
+  - reliance
+  - renaissance
+  - responsive
+  - restaurant
+  - retail
+  - rice
+  - rip
+  - rites
+  - robust
+  - roto
+  - route
+  - royal
+  - rubicon
+  - rupa
+  - rupee
+  - russia
+  - sab
+  - safari
+  - sai
+  - sail
+  - saint
+  - sapphire
+  - saps
+  - sas
+  - sat
+  - satin
+  - schneider
+  - ses
+  - set
+  - shah
+  - shai
+  - shakti
+  - shankar
+  - share
+  - shipping
+  - shiv
+  - shoppers
+  - shraddha
+  - shyam
+  - sib
+  - sie
+  - sigma
+  - signature
+  - signpost
+  - sika
+  - sil
+  - silly
+  - silver
+  - simplex
+  - singer
+  - sis
+  - skipper
+  - skyways
+  - solar
+  - soma
+  - sonata
+  - sot
+  - south
+  - southern
+  - southwest
+  - spa
+  - spar
+  - spencers
+  - ssi
+  - standard
+  - stanley
+  - star
+  - state
+  - steel
+  - sterling
+  - stove
+  - strides
+  - sugar
+  - sui
+  - sula
+  - summit
+  - sunil
+  - sunshine
+  - superior
+  - supreme
+  - surat
+  - surya
+  - suyog
+  - swan
+  - swaraj
+  - symphony
+  - synergy
+  - syrma
+  - taa
+  - taal
+  - take
+  - tamil
+  - tara
+  - tasty
+  - tea
+  - team
+  - tech
+  - tee
+  - tera
+  - thacker
+  - thea
+  - themis
+  - thomas
+  - tig
+  - tiger
+  - time
+  - tips
+  - titan
+  - torrent
+  - total
+  - touchwood
+  - tourism
+  - transformers
+  - transport
+  - travel
+  - tree
+  - trent
+  - tri
+  - trident
+  - trigyn
+  - triton
+  - tube
+  - turkey
+  - ubi
+  - uds
+  - uji
+  - ultramarine
+  - umes
+  - union
+  - universal
+  - urban
+  - urea
+  - uts
+  - valor
+  - vedanta
+  - venus
+  - veranda
+  - vesuvius
+  - vibrant
+  - vidya
+  - vijay
+  - vinny
+  - vintage
+  - vinyl
+  - virtuoso
+  - vis
+  - visa
+  - vishal
+  - vishnu
+  - vital
+  - vog
+  - voltas
+  - waterways
+  - wealth
+  - wes
+  - west
+  - western
+  - wheat
+  - wheels
+  - whirlpool
+  - wim
+  - windsor
+  - wonder
+  - worth
+  - yen
+  - yogi
+  - yuan
+  - zac
+  - zee
+  - zenith
+  - zinc
+  - zodiac
+  manual_aliases:
+    RELIANCE:
+    - RIL
+    LT:
+    - L&T
+    - Larsen & Toubro
+    - Larsen and Toubro
+    HDFCBANK:
+    - HDFC Bank
+    ICICIBANK:
+    - ICICI Bank
+    SBIN:
+    - SBI
+    - State Bank
+    BHARTIARTL:
+    - Airtel
+    - Bharti Airtel
+    MARUTI:
+    - Maruti Suzuki
+    M&M:
+    - Mahindra & Mahindra
+    HINDUNILVR:
+    - HUL
+    - Hindustan Unilever
+    ULTRACEMCO:
+    - UltraTech
+    KOTAKBANK:
+    - Kotak Mahindra Bank
+    - Kotak Bank
+    TATAMOTORS:
+    - Tata Motors
+    TATASTEEL:
+    - Tata Steel
+    JSWSTEEL:
+    - JSW Steel
+    POWERGRID:
+    - Power Grid
+    ONGC:
+    - Oil and Natural Gas Corporation
+  ipo_min_occurrences: 2
+  max_alias_document_frequency: 0.01
+  nse_industry_url: https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv
+  nse_bank_index_urls:
+  - https://nsearchives.nseindia.com/content/indices/ind_niftybanklist.csv
+  - https://nsearchives.nseindia.com/content/indices/ind_niftypsubanklist.csv
+  nse_industry_map:
+    Capital Goods: capital_goods
+    Healthcare: pharma
+    Automobile and Auto Components: auto
+    Fast Moving Consumer Goods: fmcg
+    Chemicals: chemicals
+    Information Technology: it
+    Metals & Mining: metals
+    Construction: infra
+    Power: power
+    Oil Gas & Consumable Fuels: oil_gas
+    Telecommunication: telecom
+    Realty: realty
+    Media Entertainment & Publication: media
+    Textiles: textiles
+    Construction Materials: cement
+  company_sector_weight: 1.0
+  roundup_company_ceiling: 4
+display:
+  timezone: Asia/Kolkata
+  max_title_width: 96
+  colour: auto
+sources:
+- key: pib_all
+  name: Press Information Bureau (all releases)
+  tier: 0
+  feed_url: https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3
+- key: pib_english
+  name: Press Information Bureau (English)
+  tier: 0
+  feed_url: https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3
+  discovered: 'verified: reg parameter is required or the server silently redirects to Hindi'
+- key: rbi_press
+  name: RBI Press Releases
+  tier: 0
+  feed_url: https://www.rbi.org.in/pressreleases_rss.xml
+- key: rbi_notifications
+  name: RBI Notifications
+  tier: 0
+  feed_url: https://www.rbi.org.in/notifications_rss.xml
+- key: sebi_all
+  name: SEBI (orders, circulars, press releases)
+  tier: 0
+  feed_url: https://www.sebi.gov.in/sebirss.xml
+- key: et_markets
+  name: Economic Times - Markets
+  tier: 2
+  feed_url: https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
+- key: livemint_markets
+  name: LiveMint - Markets
+  tier: 2
+  feed_url: https://www.livemint.com/rss/markets
+- key: moneycontrol_business
+  name: Moneycontrol Business (KNOWN DEAD - control case)
+  tier: 2
+  feed_url: https://www.moneycontrol.com/rss/business.xml
+  enabled: false
+- key: bs_latest
+  name: Business Standard - Latest
+  tier: 2
+  feed_url: https://www.business-standard.com/rss/latest.rss
+  discovered: sources discover, verified live
+- key: bs_markets
+  name: Business Standard - Markets
+  tier: 2
+  feed_url: https://www.business-standard.com/rss/markets-106.rss
+  discovered: sources discover, verified live
+- key: bs_industry
+  name: Business Standard - Industry
+  tier: 2
+  feed_url: https://www.business-standard.com/rss/industry-217.rss
+  discovered: sources discover, verified live
+- key: bs_top_stories
+  name: Business Standard - Top Stories
+  tier: 2
+  feed_url: https://www.business-standard.com/rss/home_page_top_stories.rss
+  discovered: sources discover, verified live
+- key: cnbc18_market  # gitleaks:allow -- a feed key, not a credential
+  name: CNBC-TV18 - Market
+  tier: 2
+  feed_url: https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml
+  discovered: sources discover, verified live
+- key: cnbc18_business
+  name: CNBC-TV18 - Business
+  tier: 2
+  feed_url: https://www.cnbctv18.com/commonfeeds/v1/cne/rss/business.xml
+  discovered: sources discover, verified live
+- key: cnbc18_economy
+  name: CNBC-TV18 - Economy
+  tier: 2
+  feed_url: https://www.cnbctv18.com/commonfeeds/v1/cne/rss/economy.xml
+  discovered: sources discover, verified live
+- key: cnbc18_latest
+  name: CNBC-TV18 - Latest
+  tier: 2
+  feed_url: https://www.cnbctv18.com/commonfeeds/v1/cne/rss/latest.xml
+  discovered: sources discover, verified live
+- key: hbl_main
+  name: BusinessLine - Main
+  tier: 2
+  feed_url: https://www.thehindubusinessline.com/feeder/default.rss
+  discovered: sources discover, verified live
+- key: hbl_markets
+  name: BusinessLine - Markets
+  tier: 2
+  feed_url: https://www.thehindubusinessline.com/markets/feeder/default.rss
+  discovered: sources discover, verified live
+- key: hbl_stocks
+  name: BusinessLine - Stock Markets
+  tier: 2
+  feed_url: https://www.thehindubusinessline.com/markets/stock-markets/feeder/default.rss
+  discovered: sources discover, verified live
+- key: hbl_companies
+  name: BusinessLine - Companies
+  tier: 2
+  feed_url: https://www.thehindubusinessline.com/companies/feeder/default.rss
+  discovered: sources discover, verified live
+- key: bt_all
+  name: Business Today - All
+  tier: 2
+  feed_url: https://www.businesstoday.in/rss.xml
+  discovered: sources discover, verified live
+- key: mint_companies
+  name: LiveMint - Companies
+  tier: 2
+  feed_url: https://www.livemint.com/rss/companies
+  discovered: sources discover, verified live
+- key: mint_industry
+  name: LiveMint - Industry
+  tier: 2
+  feed_url: https://www.livemint.com/rss/industry
+  discovered: sources discover, verified live
+- key: mint_money
+  name: LiveMint - Money
+  tier: 2
+  feed_url: https://www.livemint.com/rss/money
+  discovered: sources discover, verified live
+- key: mint_news
+  name: LiveMint - News
+  tier: 2
+  feed_url: https://www.livemint.com/rss/news
+  discovered: sources discover, verified live
+# ---------------------------------------------------------------------------------------------
+# Coverage expansion approved 2026-10-10. Tier 0 and tier 2 only; tier 3 (Google News query
+# feeds, BoE, BoJ, BEA) and the NSE announcements firehose are NOT approved.
+#
+# Every URL below was verified by live fetch-and-parse, and re-verified as reachable FROM THE VM
+# (a cloud IP is treated differently from a home one -- BLS and IMF return 403 to both).
+#
+# NSE timestamps carry no timezone ("08-Oct-2026 12:41"), so the existing
+# timestamps.assume_ist_when_naive rule applies and they land as trust=inferred. That is already
+# the configured behaviour; no per-source setting is needed.
+- key: fed_press_all
+  name: Federal Reserve - all press releases
+  tier: 0
+  feed_url: https://www.federalreserve.gov/feeds/press_all.xml
+  discovered: 'verified live; ETag and Last-Modified both give 304; 0.57 items/day'
+- key: fed_monetary
+  name: Federal Reserve - FOMC statements and monetary policy
+  tier: 0
+  feed_url: https://www.federalreserve.gov/feeds/press_monetary.xml
+  discovered: 'verified live; 304 on both validators; 0.09 items/day, highest impact per item'
+- key: ecb_press
+  name: European Central Bank - press releases
+  tier: 0
+  feed_url: https://www.ecb.europa.eu/rss/press.html
+  # The feed mixes press releases, speeches and interviews; only /press/pr/ items are press
+  # releases. Dropped at ingest so the corpus holds nothing we did not intend to collect.
+  url_include: '/press/pr/'
+  discovered: 'verified live; ETag gives 304, no Last-Modified; 1.64 items/day mixed'
+- key: nse_financial_results
+  name: NSE - financial results filings
+  tier: 2
+  feed_url: https://nsearchives.nseindia.com/content/RSS/Financial_Results.xml
+  discovered: 'verified live; 304 with If-Modified-Since (ETag is weak and returns 200)'
+  # Disabled 2026-10-27 (L106): stale AT THE SOURCE. Last-Modified 24 Aug 2026, the same 4 items
+  # since; every poll from Oct 11 to Oct 21 was a correct 304. Stored rows are kept.
+  enabled: false
+- key: nse_corporate_action
+  name: NSE - corporate actions
+  tier: 2
+  feed_url: https://nsearchives.nseindia.com/content/RSS/Corporate_action.xml
+  discovered: 'verified live; 304 via If-Modified-Since'
+  # Items carry no guid and ONE shared link, and NSE rewrites <pubDate> on every regeneration, so
+  # fetch identity alone re-ingested every item (475 rows for 55 real items; disabled 2026-10-27,
+  # L106). Re-enabled 2026-11-04 with a content identity (migration 034, L107): same key and same
+  # content is a regeneration and is not stored; same key with changed content is a revision.
+  identity: nse_corporate_action
+- key: nse_integrated_filing
+  name: NSE - integrated filing, financials
+  tier: 2
+  feed_url: https://nsearchives.nseindia.com/content/RSS/Integrated_Filing_Financials.xml
+  discovered: 'verified live; 304 via If-Modified-Since'
+- key: nse_sast_reg29
+  name: NSE - SAST regulation 29 disclosures
+  tier: 2
+  feed_url: https://nsearchives.nseindia.com/content/RSS/Sast_Regulation29.xml
+  discovered: 'verified live; 304 via If-Modified-Since'
+- key: nse_sast_reg31
+  name: NSE - SAST regulation 31 disclosures
+  tier: 2
+  feed_url: https://nsearchives.nseindia.com/content/RSS/Sast_Regulation31.xml
+  discovered: 'verified live; 6.63 items/day; 304 via If-Modified-Since'
+- key: nse_buyback
+  name: NSE - daily buyback
+  tier: 2
+  feed_url: https://nsearchives.nseindia.com/content/RSS/Daily_Buyback.xml
+  discovered: 'verified live; 6.27 items/day; 304 via If-Modified-Since'
+- key: nse_offer_documents
+  name: NSE - offer documents
+  tier: 2
+  feed_url: https://nsearchives.nseindia.com/content/RSS/Offer_Documents.xml
+  discovered: 'verified live; 2.12 items/day; dates are date-only (00:00:00)'
+- key: nse_voting_results
+  name: NSE - voting results
+  tier: 2
+  feed_url: https://nsearchives.nseindia.com/content/RSS/Voting_Results.xml
+  discovered: 'verified live; 0.26 items/day; 304 via If-Modified-Since'
+- key: bloomberg_markets
+  name: Bloomberg - markets
+  tier: 2
+  feed_url: https://feeds.bloomberg.com/markets/news.rss
+  discovered: 'verified live; 20.64 items/day; 304 on If-None-Match'
+- key: bloomberg_economics
+  name: Bloomberg - economics
+  tier: 2
+  feed_url: https://feeds.bloomberg.com/economics/news.rss
+  discovered: 'verified live; 14.15 items/day; 304 on If-None-Match'
+- key: marketwatch_top
+  name: MarketWatch - top stories
+  tier: 2
+  feed_url: https://feeds.content.dowjones.io/public/rss/mw_topstories
+  discovered: 'verified live; 73.85 items/day; 304 on If-None-Match'
+- key: investing_commodities
+  name: Investing.com - commodities news
+  tier: 2
+  feed_url: https://www.investing.com/rss/news_11.rss
+  discovered: 'verified live; 42.89 items/day; 304 on both validators'
+- key: investing_economy
+  name: Investing.com - economy news
+  tier: 2
+  feed_url: https://www.investing.com/rss/news_14.rss
+  discovered: 'verified live; 35.88 items/day; 304 on both validators'
+- key: eia_today_in_energy
+  name: EIA - Today in Energy
+  tier: 2
+  feed_url: https://www.eia.gov/rss/todayinenergy.xml
+  discovered: 'verified live; 0.39 items/day; one item had a year-less pubDate -- watch trust'
+- key: eia_press
+  name: EIA - press releases
+  tier: 2
+  feed_url: https://www.eia.gov/rss/press_rss.xml
+  discovered: 'verified live; 0.05 items/day; 304 via If-Modified-Since'
+# Tier 3, approved 2026-10-27 (L106): fixed polling.tier3_interval_sec. Neither host sends ETag or
+# Last-Modified, so every poll is a full body; 900s keeps that to ~96 fetches/day each.
+- key: boe_publications
+  name: Bank of England - publications
+  tier: 3
+  feed_url: https://www.bankofengland.co.uk/rss/publications
+  discovered: 'verified live from the VM 2026-10-27 and 10-28; 50 items, 22 KB; pubDate zone written as bare Z -- watch trust'
+- key: boj_whatsnew
+  name: Bank of Japan - what's new
+  tier: 3
+  feed_url: https://www.boj.or.jp/en/rss/whatsnew.xml
+  discovered: 'verified live from the VM 2026-10-27 and 10-28; 45 items, 14 KB; +0900 pubDates'
+
+# Google News query feeds, tier 3 (L107). Aggregators: each item is credited to the outlet its
+# <source> names (attribution: item_source, enforced by the loader for news.google.*), so a Google
+# copy of an ET story is ET, not a second publisher. Queries chosen by the user 2026-10-27.
+- key: gnews_rbi_policy
+  name: 'Google News - RBI monetary policy'
+  tier: 3
+  feed_url: https://news.google.com/rss/search?q=RBI+monetary+policy+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en
+  attribution: item_source
+  discovered: 'fetched from the Mac 2026-11-01; every item carried <source>'
+- key: gnews_sensex_nifty
+  name: 'Google News - Sensex OR Nifty'
+  tier: 3
+  feed_url: https://news.google.com/rss/search?q=Sensex+OR+Nifty+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en
+  attribution: item_source
+  discovered: 'fetched from the Mac 2026-11-01; every item carried <source>'
+  # Disabled 2026-11-12 (L112): about half the Google articles and 162 of the 163 market-wrap stories
+  # in the Nov 1-4 report. Stored rows are kept.
+  enabled: false
+- key: gnews_sebi
+  name: 'Google News - SEBI order OR circular'
+  tier: 3
+  feed_url: https://news.google.com/rss/search?q=SEBI+order+OR+circular+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en
+  attribution: item_source
+  discovered: 'fetched from the Mac 2026-11-01; every item carried <source>'
+- key: gnews_india_macro
+  name: 'Google News - India inflation OR GDP OR CPI'
+  tier: 3
+  feed_url: https://news.google.com/rss/search?q=India+inflation+OR+GDP+OR+CPI+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en
+  attribution: item_source
+  discovered: 'fetched from the Mac 2026-11-01; every item carried <source>'
+- key: gnews_rupee_fx
+  name: 'Google News - rupee forex reserves'
+  tier: 3
+  feed_url: https://news.google.com/rss/search?q=rupee+forex+reserves+when%3A7d&hl=en-IN&gl=IN&ceid=IN:en
+  attribution: item_source
+  discovered: 'fetched from the Mac 2026-11-01; every item carried <source>'
+
+# Not read by any code: the query feeds are explicit sources above.
+google_news:
+  enabled: true
+  template: https://news.google.com/rss/search?q={query}&hl=en-IN&gl=IN&ceid=IN:en
+  queries: []
+publishers:
+  multi_label_suffixes:
+  - co.in
+  - org.in
+  - net.in
+  - gov.in
+  - ac.in
+  - res.in
+  - nic.in
+  - edu.in
+  - gen.in
+  - ind.in
+  - firm.in
+  - co.uk
+  - com.au
+  - co.jp
+  overrides:
+    economictimes.indiatimes.com: economictimes.com
+    timesofindia.indiatimes.com: timesofindia.com
+  names:
+    economictimes.com: Economic Times
+    livemint.com: LiveMint
+    business-standard.com: Business Standard
+    cnbctv18.com: CNBC-TV18
+    thehindubusinessline.com: BusinessLine
+    businesstoday.in: Business Today
+    moneycontrol.com: Moneycontrol
+    pib.gov.in: Press Information Bureau
+    rbi.org.in: Reserve Bank of India
+    sebi.gov.in: SEBI
+monitoring:
+  # A global silence of this length is unambiguously an outage: Tier 0 polls every 60s and the
+  # clean poll-to-poll gap over 35 days was p50 6s, p99 38s, p99.9 467s. 900s is ~2x the p99.9.
+  # The first value tried was 7200s, which dismissed 85h of real blind time as normal spacing.
+  outage_threshold_sec: 900
+  # Recorded on the daemon's housekeeping cadence. backfill() scans history, so an outage is
+  # recorded on the first pass AFTER it ends -- which is the only time the daemon can record it.
+  outage_backfill: true
+  # How often the daemon writes its in-memory source state (last_success_at, last_attempt_at,
+  # status, consecutive_failures, poll_interval_sec) back to the sources table. These were written
+  # only by the graceful-shutdown path, so while the daemon ran they stayed frozen at its start
+  # time -- and v_source_health, v_ingestion_health and v_story_t0_corrected all read them. 300s
+  # keeps the health views no more than five minutes stale while costing one 25-row UPDATE pass.
+  state_flush_sec: 300
+
+backup:
+  directory: backups
+  interval_sec: 3600
+  on_start: true
+  # A verified backup at shutdown took longer than systemd's stop timeout on the VM (~860 MB copy +
+  # integrity_check at 1/8 OCPU), so the process was SIGKILLed before its state save (L106).
+  # Hourly and on-start backups bracket every stop.
+  on_stop: false
+  # VM retention: 12 uncompressed hourly for instant restore, 7 gzipped dailies as near archive.
+  # gzip measured 2.02x on a real 405 MB snapshot, so the dailies cost ~half what they did.
+  keep: 12
+  keep_daily: 7
+  gzip_daily: true
+  # Hourlies compressed too. 12 raw hourlies were 73% of the disk bill; gzipping them moves VM
+  # exhaustion from roughly 9 months to roughly 17. The single newest copy stays raw so a panic
+  # restore is still instant, and it is replaced within the hour regardless.
+  gzip_hourly: true
+  # No offsite mirror FROM the ingestion host. The Mac pulls the daily copy instead and holds the
+  # long archive (30 dailies + one per month, indefinitely), so the corpus never lives in one
+  # place and the ingestion host never spends its disk on deep history. Pointing this at a sync
+  # folder is what broke the Mac; pointing it anywhere on the VM just duplicates local copies.
+  offsite_directory: null
+  offsite_keep: 0
+daemon:
+  pidfile: run/newsfeed.pid
+
+outages:
+  # 15 minutes of GLOBAL silence -- no source polled at all. Tier 0 polls every 60s, so this
+  # cannot be ordinary cadence. The first value was 7200s, which hid 85 hours of blind time
+  # across 219 gaps; 8 of the 8 that fell inside macOS's pmset retention window were confirmed
+  # by an independent source as host sleeps ('Clamshell Sleep', lid closed).
+  global_silence_threshold_sec: 900
+  # Per-source staleness is deliberately NOT set here. It needs a per-source cadence baseline
+  # (L11), because one absolute number cannot serve a feed publishing every 10 minutes and one
+  # publishing every 10,000. Not yet built, and not approximated.
+  per_source_staleness: null

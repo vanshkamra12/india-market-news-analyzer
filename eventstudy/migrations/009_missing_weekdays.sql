@@ -1,0 +1,13 @@
+-- Distinguish a long holiday weekend from a hole in the archive.
+--
+-- The first rule flagged any gap over 4 calendar days, which caught the 8 genuine archive runs but
+-- ALSO four legitimate holiday bridges: 2016-03-23 -> 2016-03-28 (Holi and Good Friday),
+-- 2018-03-28 -> 2018-04-02, 2022-04-13 -> 2022-04-18 (Ambedkar Jayanti and Good Friday) and
+-- 2016-04-13 -> 2016-04-18. Each has only TWO missing weekdays in between.
+--
+-- Treating those as gaps would invalidate every event window touching an Indian long weekend, which
+-- would silently drop real events for no reason -- a false exclusion is as damaging to a sample as a
+-- false inclusion, and quieter. NSE has never closed for more than three consecutive weekdays, so
+-- the number of missing WEEKDAYS separates the two cases cleanly: the holiday bridges have 2, the
+-- archive runs have 5 or more.
+ALTER TABLE returns ADD COLUMN missing_weekdays INTEGER;

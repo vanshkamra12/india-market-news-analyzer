@@ -1,0 +1,18 @@
+# Scratch target for testing the disaster-recovery runbook.
+# Sized to mirror the Oracle VM.Standard.E2.1.Micro: 1 GB RAM, 2 vCPU.
+# Disk is deliberately 20 GiB, which is BELOW the runbook's 60 GB floor, so the preflight
+# warning has to fire -- a preflight that never warns has not been shown to work.
+vmType: vz
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: "aarch64"
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-amd64.img"
+    arch: "x86_64"
+cpus: 2
+memory: "1GiB"
+disk: "20GiB"
+mountType: virtiofs
+mounts: []
+containerd:
+  system: false
+  user: false
