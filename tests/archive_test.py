@@ -297,6 +297,29 @@ def main() -> int:
         check("with no hash on record the live count is used, and the post-pull publisher "
               "then reads as a mismatch (the fallback is stated, not hidden)", rc == 2, f"rc={rc}")
         vm7.close()
+
+        print("\n== 8. a scheduled slot skips a dark (background) wake, and only that ==")
+        import subprocess as _sp
+
+        def fake_pmset(text, exc=None):
+            def run(*a, **k):
+                if exc:
+                    raise exc
+                return _sp.CompletedProcess(a, 0, stdout=text, stderr="")
+            return run
+        full = "Current System Capabilities are: CPU Graphics Audio Network \nCurrent Power State: 4\n"
+        dark = "Current System Capabilities are: CPU Network \nCurrent Power State: 4\n"
+        caps_full = pa.wake_capabilities(fake_pmset(full))
+        caps_dark = pa.wake_capabilities(fake_pmset(dark))
+        check("a full wake parses to CPU Graphics Audio Network",
+              caps_full == ["CPU", "Graphics", "Audio", "Network"], str(caps_full))
+        check("a full wake pulls", pa.dark_wake_skip(caps_full) is None)
+        check("a dark wake (no Graphics) skips the slot", pa.dark_wake_skip(caps_dark) is not None,
+              str(caps_dark))
+        check("pmset missing (not macOS) -> unknown -> pulls, never a silent stop",
+              pa.dark_wake_skip(pa.wake_capabilities(fake_pmset("", FileNotFoundError()))) is None)
+        check("unparseable pmset output -> unknown -> pulls",
+              pa.dark_wake_skip(pa.wake_capabilities(fake_pmset("garbage\n"))) is None)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

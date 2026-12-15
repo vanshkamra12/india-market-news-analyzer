@@ -315,6 +315,37 @@ MAX_CHUNKS_PER_RUN = 40         # a guard, not a limit: 40 x 20k rows is far mor
 AUTO_SKIP_HOURS = 20
 
 
+def wake_capabilities(run=subprocess.run) -> list[str] | None:
+    """The Mac's current system capabilities from `pmset -g systemstate`, or None if unreadable."""
+    try:
+        out = run(["pmset", "-g", "systemstate"], capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for line in out.splitlines():
+        if "Capabilities are:" in line:
+            return line.split("Capabilities are:", 1)[1].split()
+    return None
+
+
+def dark_wake_skip(caps: list[str] | None) -> str | None:
+    """Why a scheduled slot should not run now, or None.
+
+    launchd runs a missed slot on the next wake -- including a DarkWake (Power Nap / maintenance),
+    after which the Mac sleeps again within 2-6 s with the ssh session still open. That is what every
+    `Connection reset by peer` in archive-pull.err.log was (L113): the VM finished the export, the Mac
+    was asleep, and the session died 16-17 min later, stranding one orphan export per failure.
+
+    A dark wake has no Graphics capability (pmset's own log tags DarkWake [CDNP] and full wake
+    [CDNVA]: V is video). Skipping is safe because the pull catches up from marks, not from the
+    calendar: the next slot in a full wake fetches everything owed. Capabilities that cannot be read
+    (not macOS, pmset failed) never skip -- an unknown state must not silently stop the pulls.
+    """
+    if caps is None or "Graphics" in caps:
+        return None
+    return (f"the Mac is in a dark (background) wake ({' '.join(caps) or 'no capabilities'}); "
+            "it will sleep again within seconds, so this slot is left to a later one")
+
+
 def auto_should_skip(marks: dict, now: dt.datetime) -> str | None:
     """Why a scheduled run should do nothing, or None if it should pull."""
     last = marks.get("_last_pull_ok")
@@ -616,6 +647,10 @@ def main() -> int:
             if why:
                 print(f"== nothing to retry: {why} ==")
                 return 0
+            dark = dark_wake_skip(wake_capabilities())
+            if dark:
+                print(f"== skipped: {dark} ==")
+                return 0
         print("== deltas ==")
         pull_deltas()
         # Reached only if every chunk transferred and verified; a failure raises before this, so
@@ -660,4 +695,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        # archive-pull.err.log had tracebacks with no time on them, so in L113 failures could only
+        # be paired with runs by order. Stamp every failure.
+        print(f"== FAILED at {dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')} ==",
+              file=sys.stderr)
+        raise
