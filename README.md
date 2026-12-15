@@ -22,7 +22,7 @@
 
 ## Why I built this
 
-I started with one question: when news breaks, can you trace how it reaches stock prices? My example was ethanol: raise the blending target, more sugarcane goes into ethanol, less sugar reaches the market, and sugar companies feel it. Building this taught me that the hard part isn't calling a headline bullish or bearish; any model can do that. The hard part is knowing exactly when news became public, and how markets actually reacted in the past. The results surprised me. Indian indices showed no reliable direction on RBI or Fed days, the one promising effect (India VIX falling on those days) is too weak to prove yet, and only about 15% of the "events" my system flagged automatically turned out to be real. So instead of claiming an edge, I pre-registered a forward test and am letting future events decide.
+I started with one question: when news breaks, can you trace how it reaches stock prices? My example was ethanol: raise the blending target, more sugarcane goes into ethanol, less sugar reaches the market, and sugar companies feel it. Building this taught me that the hard part isn't calling a headline bullish or bearish; any model can do that. The hard part is knowing exactly when news became public, and how markets actually reacted in the past. The results surprised me. Indian indices showed no reliable direction on RBI or Fed days, the one promising effect (India VIX falling on those days) is too weak to prove yet, and only about 15% of the "events" my system flagged automatically were real events of the kind it said they were. So instead of claiming an edge, I pre-registered a forward test and am letting future events decide.
 
 ## What it is
 
