@@ -46,8 +46,13 @@ def raises(fn, exc) -> bool:
 
 
 def main() -> int:
+    from tests import _skip
     pa = load("pull_archive")
-    v2 = load("v2_progress")
+    try:
+        v2 = load("v2_progress")
+    except ModuleNotFoundError as exc:      # eventstudy/ is Mac-only; deploy_vm.sh never ships it
+        v2 = None
+        missing = exc.name
 
     print("== 1. the verified chain is a proved prefix, or nothing ==")
     base = "/a/base-20261007T121925Z.db.gz"
@@ -72,6 +77,10 @@ def main() -> int:
     check("a verify of the base alone -> the empty chain", pa.verified_chain(rec0, base, d) == [])
 
     print("\n== 2. choose_snapshot: the pull is best-effort, verification is not ==")
+    if v2 is None:
+        _skip.skip("choose_snapshot (v2_progress)", f"module {missing} is not on this host (Mac only)")
+        print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
+        return _skip.exit_code(FAIL)
 
     def run(pull_rc, verify_rc):
         calls = []
@@ -108,7 +117,7 @@ def main() -> int:
           raises(lambda: v2.choose_snapshot(lambda: 1, lambda: 1, no_record), LookupError))
 
     print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
-    return 1 if FAIL else 0
+    return _skip.exit_code(FAIL)
 
 
 if __name__ == "__main__":
