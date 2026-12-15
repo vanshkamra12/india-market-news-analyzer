@@ -140,6 +140,56 @@ def deltas() -> list[str]:
     return sorted(glob.glob(os.path.join(LOCAL, "delta-*.ndjson.gz")))
 
 
+# ------------------------------------------------------------------------- the verified chain
+#
+# A verify proves one specific thing: THIS base plus EXACTLY THIS delta chain reproduces the VM.
+# Deltas pulled afterwards are transferred and decompressed but not yet proved, so "the latest
+# verified archive" is the chain as it stood at the last green verify, a prefix of today's chain.
+# Recording it lets a consumer (the weekly v2 count) rebuild from a proved archive when the VM
+# cannot be reached, instead of either failing outright or silently counting an unproved chain.
+
+def _chain_digest(names: list[str]) -> str:
+    import hashlib
+    return hashlib.sha256("\n".join(names).encode()).hexdigest()
+
+
+def verified_record(base: str, chain: list[str], at: str) -> dict:
+    names = [os.path.basename(p) for p in chain]
+    return {"base": os.path.basename(base), "deltas": len(names),
+            "last_delta": names[-1] if names else None,
+            "chain_sha256": _chain_digest(names), "at": at}
+
+
+def verified_chain(record: dict | None, base: str | None, chain: list[str]) -> list[str]:
+    """The prefix of `chain` that the recorded verify proved. Raises LookupError, never guesses."""
+    if not record:
+        raise LookupError("no verified chain on record; run scripts/pull_archive.py --verify once "
+                          "with the VM reachable")
+    if not base or os.path.basename(base) != record["base"]:
+        raise LookupError(f"the base was replaced since the last verify (verified "
+                          f"{record['base']}, now {os.path.basename(base) if base else 'none'})")
+    n = int(record["deltas"])
+    names = [os.path.basename(p) for p in chain]
+    if n > len(names) or _chain_digest(names[:n]) != record["chain_sha256"]:
+        raise LookupError(f"the delta chain no longer starts with the {n} verified deltas "
+                          f"(last {record['last_delta']}): one is missing, renamed or inserted")
+    return chain[:n]
+
+
+def rebuild_verified(out_path: str) -> dict:
+    """Rebuild `out_path` from the latest VERIFIED chain only. Needs no VM."""
+    from newsfeed import archive
+    record = load_marks().get("_verified_chain")
+    base = base_path()
+    chain = verified_chain(record, base, deltas())
+    print(f"  rebuilding the last VERIFIED archive ({record['at']}): base {record['base']} + "
+          f"{len(chain)} delta(s); {len(deltas()) - len(chain)} newer delta(s) not yet verified, "
+          f"left out")
+    res = archive.rebuild(base, out_path, chain)
+    print(f"    {res['total']} rows applied, {res['fk_violations']} fk violations")
+    return {**record, "rows": res["total"]}
+
+
 # --------------------------------------------------------------------------------- pull the base
 
 def pull_base() -> str:
@@ -397,7 +447,9 @@ def verify(keep: bool = False, drop_last_delta: bool = False, migrate: bool = Tr
             return 1
         dropped = chain.pop()
         print(f"  !! deliberately DROPPING {os.path.basename(dropped)} so the check MUST fail")
-    marks = {k: v for k, v in load_marks().items() if not k.startswith("_")}
+    stored = load_marks()
+    marks = {k: v for k, v in stored.items() if not k.startswith("_")}
+    pulled_hashes = stored.get("_full_hashes") or {}
 
     work = os.path.join(LOCAL, "verify-rebuild.db")
     if not migrate:
@@ -466,16 +518,31 @@ def verify(keep: bool = False, drop_last_delta: bool = False, migrate: bool = Tr
     conn.close()
 
     same_digest = local_digest == remote["identity_digest"]
+    # Whole tables (publishers, sources, ...) have no high-water mark, so counting them on the VM
+    # compares the chain with the VM as it is NOW: one publisher first seen after the last pull made
+    # a correct archive read RESTORE FAILED (2026-12-15: 530 rebuilt vs 533, ids 531-533 all created
+    # after the pull). They are compared instead with the content hash the VM itself reported when
+    # the chain was pulled -- the same "as of the chain" rule the append-only marks follow, and
+    # content rather than a count. Only with no hash on record (just after a new base) is the live
+    # count used, and then a table changed since the pull still reads as a mismatch.
+    as_of = {t for t in archive.WHOLE_TABLES if t in pulled_hashes}
+    conn = sqlite3.connect(work)
+    conn.row_factory = sqlite3.Row
+    hash_bad = {t: ("content differs", "hash at pull") for t in sorted(as_of)
+                if archive.content_hash(conn, t) != pulled_hashes[t]}
+    conn.close()
     bad = {t: (local_counts.get(t), remote["counts"].get(t))
            for t in archive.NON_DERIVABLE
-           if local_counts.get(t) != remote["counts"].get(t)}
+           if t not in as_of and local_counts.get(t) != remote["counts"].get(t)}
+    bad.update(hash_bad)
 
     print(f"\n  fetch_identity digest  rebuilt {local_digest[:16]}")
     print(f"                         VM      {remote['identity_digest'][:16]}")
     print(f"  digests equal        : {same_digest}")
     print(f"  articles compared    : {local_counts.get('articles')} (bounded at mark "
           f"{marks.get('articles')})")
-    print(f"  tables with unequal counts: {len(bad)} of {len(archive.NON_DERIVABLE)}")
+    print(f"  tables unequal       : {len(bad)} of {len(archive.NON_DERIVABLE)} "
+          f"({len(as_of)} whole tables by content hash as of the pull, the rest by count)")
     for t, (lo, ro) in sorted(bad.items()):
         print(f"      {t:30s} rebuilt {str(lo):>9}  VM {str(ro):>9}")
 
@@ -487,6 +554,14 @@ def verify(keep: bool = False, drop_last_delta: bool = False, migrate: bool = Tr
 
     ok = same_digest and not bad and schema["ok"]
     print(f"\n  VERDICT: {'RESTORE VERIFIED' if ok else 'RESTORE FAILED'}")
+    # Record exactly what was proved -- only for a real verify of the whole chain. The two prove-*
+    # modes break the rebuild on purpose; a record from them would name a chain nobody verified.
+    if ok and not drop_last_delta and migrate:
+        marks_now = load_marks()
+        marks_now["_verified_chain"] = verified_record(
+            base, chain, dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+        save_marks(marks_now)
+        print(f"  recorded as the latest verified archive: base + {len(chain)} delta(s)")
     if not keep:
         for suffix in ("", "-wal", "-shm"):
             if os.path.exists(work + suffix):

@@ -16,9 +16,10 @@ Grading needs an agent, which launchd cannot run, so the weekly job counts and r
 main-test events await grading; grading them is the weekly session check in HANDOFF.md.
 
 The count needs a current EVENT layer, and the VM's is frozen (heavy work never runs there), so a
-plain run rebuilds one on the Mac: pull deltas, restore base + deltas (pull_archive --verify --keep,
-which also proves the archive), copy, recompute every derived stage, dedup --rebuild, events link
---rebuild. About 45 minutes. The copy is deleted afterwards unless --keep-snapshot.
+plain run rebuilds one on the Mac: pull deltas (best-effort), restore a VERIFIED archive (see
+choose_snapshot: verified now, or the last verified chain if the VM is unreachable; never one that
+failed verification), copy, recompute every derived stage, dedup --rebuild, events link --rebuild.
+About 45 minutes. The copy is deleted afterwards unless --keep-snapshot.
 
 This script COUNTS and GRADES. It never computes an event return.
 """
@@ -58,9 +59,54 @@ def _run(*args: str) -> None:
     subprocess.run(args, cwd=ROOT, check=True)
 
 
-def rebuild() -> str:
-    _run(PY, "scripts/pull_archive.py")
-    _run(PY, "scripts/pull_archive.py", "--verify", "--keep")
+VERIFY_FAILED = 2                                  # pull_archive.verify(): the rebuild != the VM
+
+
+class ArchiveRejected(SystemExit):
+    """The archive was compared with the VM and did NOT match. Nothing is counted from it."""
+
+
+def choose_snapshot(pull, verify_now, rebuild_verified) -> str:
+    """Leave a rebuilt archive at REBUILT and say where it came from.
+
+    The count used to need a successful pull: one `Connection reset by peer` aborted the whole weekly
+    run, and the count went three weeks without a row (Nov 30, Dec 7, Dec 14). The pull is now
+    best-effort. What the count needs is a VERIFIED archive, in this order:
+
+      1. verify the current chain against the VM now (exit 0) -> count from it;
+      2. verify ran and found a MISMATCH (exit 2) -> refuse; a wrong archive must not make a number;
+      3. verify could not complete (VM unreachable, exit 1 or a crash) -> rebuild the chain as it
+         stood at the last green verify, which needs no VM.
+    """
+    rc = pull()
+    if rc != 0:
+        print(f"  !! archive pull failed (exit {rc}); counting from the archive already held")
+    rc = verify_now()
+    if rc == 0:
+        return "archive verified against the VM in this run"
+    if rc == VERIFY_FAILED:
+        raise ArchiveRejected("the archive FAILED verification against the VM; refusing to count "
+                              "from it. Investigate with scripts/pull_archive.py --verify.")
+    print(f"  !! verify could not complete (exit {rc}); falling back to the last verified archive")
+    info = rebuild_verified()
+    return (f"VM unreachable; last verified archive ({info['at'][:16]}Z, base + "
+            f"{info['deltas']} deltas)")
+
+
+def _load_puller():
+    spec = importlib.util.spec_from_file_location("pull_archive",
+                                                  os.path.join(HERE, "pull_archive.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def rebuild() -> tuple[str, str]:
+    script = os.path.join(ROOT, "scripts", "pull_archive.py")
+    call = lambda *a: subprocess.run([PY, script, *a], cwd=ROOT).returncode
+    provenance = choose_snapshot(lambda: call(), lambda: call("--verify", "--keep"),
+                                 lambda: _load_puller().rebuild_verified(REBUILT))
+    print(f"  snapshot: {provenance}")
     if os.path.exists(WORK):
         shutil.rmtree(WORK)
     os.makedirs(WORK)
@@ -86,7 +132,7 @@ def rebuild() -> str:
          f"cfg=load({cfg_path!r}); c=db.connect(cfg); print(anchors.reprocess(c, cfg)); c.commit()")
     _run(*cli, "dedup", "--rebuild")
     _run(*cli, "events", "link", "--rebuild")
-    return work_db
+    return work_db, provenance
 
 
 def _packet_body(c: dict) -> list[dict]:
@@ -241,7 +287,12 @@ def main() -> int:
         import_labels(args.import_labels, args.grader, labels, conn)
         return 0
 
-    news_db = args.db or rebuild()
+    try:
+        news_db, provenance = (args.db, f"given snapshot {args.db}") if args.db else rebuild()
+    except ArchiveRejected as exc:
+        if not args.no_push:
+            push("newsfeed v2 count REFUSED", str(exc))
+        raise
     cands, meta = candidates(news_db)
     if args.export_ungraded:
         export_ungraded(cands, conn, args.export_ungraded)
@@ -253,7 +304,7 @@ def main() -> int:
     status(conn)
     line = (f"v2: {res['clean_observations']}/{TRIGGER} clean observations on {res['clean_days']} days; "
             f"{res['main_ungraded_events']} main-test events await grading "
-            f"(mechanical {res['main_observations']} obs)")
+            f"(mechanical {res['main_observations']} obs; {provenance})")
     if first:
         line = f"TRIGGER REACHED. {line}. Run the registered v2 study ONCE (HYPOTHESES.md)."
     print(" ", line)

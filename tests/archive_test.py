@@ -225,6 +225,78 @@ def main() -> int:
               pa.auto_should_skip({"_last_pull_ok": iso(26)}, now) is None)
         check("a recent VERIFY does not count as a pull",
               pa.auto_should_skip({"_last_verify": iso(1)}, now) is None)
+
+        print("\n== 7. verify() end to end: whole tables are compared AS OF the pull ==")
+        # 2026-12-15: a correct archive read RESTORE FAILED because publishers -- a whole table,
+        # no high-water mark -- was counted on the live VM, which had 3 publishers first seen
+        # after the last pull. verify() is driven here for real; only ssh is replaced, by running
+        # the very script it would send to the VM against a local "VM" database.
+        import subprocess
+        remote = tmp / "remote"
+        (remote / "data").mkdir(parents=True)
+        local = tmp / "archive"
+        local.mkdir()
+        vm7 = fresh(tmp, "vm7")
+
+        def publish() -> None:                       # the "VM" database file the script reads
+            vm7.commit()
+            dst = sqlite3.connect(str(remote / "data" / "newsfeed.db"))
+            vm7.backup(dst)
+            dst.close()
+
+        def fake_ssh(script: str, timeout: int = 0) -> str:
+            body = script.split("<<'PY'\n", 1)[1].rsplit("PY\n", 1)[0]
+            r = subprocess.run([sys.executable, "-"], input=body, cwd=remote, text=True,
+                               capture_output=True,
+                               env={**os.environ, "PYTHONPATH": str(Path.cwd())})
+            if r.returncode:
+                raise RuntimeError(r.stderr[-600:])
+            return r.stdout
+
+        basegen = fresh(tmp, "base7")
+        base_file = basegen.execute("PRAGMA database_list").fetchone()[2]
+        basegen.close()
+        with open(base_file, "rb") as src, gzip.open(local / "base-20260101T000000Z.db.gz", "wb") as dst:
+            shutil.copyfileobj(src, dst)
+        add_publisher(vm7, "p1")
+        add_publisher(vm7, "p2")
+        pulled = archive.export(vm7, str(local))       # "the pull": delta + marks + hashes
+        pa.LOCAL, pa.MARKS, pa.ssh = str(local), str(local / "marks.json"), fake_ssh
+        pa.save_marks({**pulled["marks"], "_full_hashes": pulled["hashes"]})
+        add_publisher(vm7, "after_the_pull")           # ordinary ingestion since the pull
+        publish()
+
+        rc = pa.verify()
+        check("a correct chain verifies although the VM gained a publisher since the pull "
+              "(the old live count read this as RESTORE FAILED)", rc == 0, f"rc={rc}")
+        rec = pa.load_marks().get("_verified_chain")
+        check("a green verify records the chain it proved",
+              bool(rec) and rec["deltas"] == 1 and rec["base"] == "base-20260101T000000Z.db.gz",
+              str(rec))
+
+        m = pa.load_marks()
+        m["_full_hashes"] = {**m["_full_hashes"], "publishers": "0" * 64}
+        pa.save_marks(m)
+        rc = pa.verify()
+        check("a whole table that does not match the pull's hash -> RESTORE FAILED",
+              rc == 2, f"rc={rc}")
+        check("and a red verify leaves the recorded chain untouched",
+              pa.load_marks().get("_verified_chain") == rec)
+
+        m["_full_hashes"] = pulled["hashes"]
+        pa.save_marks(m)
+        rc = pa.verify(drop_last_delta=True)
+        check("dropping the only delta -> RESTORE FAILED (the fixture can go red)", rc == 2,
+              f"rc={rc}")
+        check("and --prove-verify-fails never records a chain",
+              pa.load_marks().get("_verified_chain") == rec)
+
+        m.pop("_full_hashes")
+        pa.save_marks(m)
+        rc = pa.verify()
+        check("with no hash on record the live count is used, and the post-pull publisher "
+              "then reads as a mismatch (the fallback is stated, not hidden)", rc == 2, f"rc={rc}")
+        vm7.close()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
