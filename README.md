@@ -200,10 +200,6 @@ ACCEPTANCE.md    acceptance criteria and their status
 RECOVERY.md      bare-VM-to-ingesting runbook (measured at 2 min 52 s)
 ```
 
-## How it was built
-
-I built this with Claude Code as the coding agent. I came up with the idea and set the goals and constraints (measurement first, no AI inside the product, no trade signals), made the design decisions, set up and run the cloud server, backups and alerts, and directed and reviewed the testing. Most of the code was written by the agent under that direction.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
