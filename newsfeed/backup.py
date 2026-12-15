@@ -63,90 +63,118 @@ def _interrupt_when(cancel: threading.Event, conn: sqlite3.Connection, done: thr
             conn.interrupt()
 
 
+@dataclass
+class Snapshot:
+    """A finished copy, not yet verified. Produced under the write lock; verified outside it."""
+    target: Path
+    target_dir: Path
+    source_articles: int
+    started: float
+
+
+def _discard(target: Path) -> None:
+    for suffix in ("", "-journal", "-wal", "-shm"):
+        Path(str(target) + suffix).unlink(missing_ok=True)
+
+
 def make_backup(cfg, label: str | None = None,
                 cancel: threading.Event | None = None) -> BackupResult:
     """Consistent snapshot, then verify it opens and passes integrity_check.
 
-    `cancel` makes it abandonable. On the VM a backup is a ~22s copy plus ~2.5 min of
-    integrity_check, all under the daemon's write lock, so a stop that landed inside one waited it
-    out and was SIGKILLed at systemd's 90s (L106). Both phases are interruptible: the copy through
-    its progress callback, the check through sqlite3_interrupt from a watcher thread. A cancelled
-    backup leaves no file behind: a half-written copy must never be mistaken for a backup.
+    `cancel` makes it abandonable. Both phases are interruptible: the copy through its progress
+    callback, the check through sqlite3_interrupt from a watcher thread. A cancelled backup leaves
+    no file behind: a half-written copy must never be mistaken for a backup.
+
+    The two phases are also exposed separately, because only the first needs the daemon's write
+    lock (L114). copy_snapshot() must exclude writers: SQLite restarts backup() whenever another
+    connection writes the source. finish_backup() reads only the copy and the backup directory --
+    integrity_check, counts, verdict, prune (which gzips the previous 2 GB hourly) and the offsite
+    mirror -- so it runs with the lock released. Held across both, it stalled ingestion writes for
+    5-19 minutes every hour.
     """
-    target_holder: list[Path] = []
-    try:
-        return _make_backup(cfg, label, cancel, target_holder)
-    except BackupCancelled:
-        for t in target_holder:
-            for suffix in ("", "-journal", "-wal", "-shm"):
-                Path(str(t) + suffix).unlink(missing_ok=True)
-        raise
+    snap = copy_snapshot(cfg, label, cancel)
+    return finish_backup(cfg, snap, cancel)
 
 
-def _make_backup(cfg, label, cancel, target_holder) -> BackupResult:
+def copy_snapshot(cfg, label: str | None = None,
+                  cancel: threading.Event | None = None) -> Snapshot:
+    """Phase 1, under the write lock: count, checkpoint, copy. Removes its partial file if cancelled."""
     started = time.perf_counter()
     source_path = cfg.db_path
     target_dir = (source_path.parent.parent / cfg.get("backup.directory")).resolve()
     target_dir.mkdir(parents=True, exist_ok=True)
     stamp = (label or utcnow().replace(":", "").replace("-", "")[:15])
     target = target_dir / f"newsfeed-{stamp}.db"
-    target_holder.append(target)
-
-    source = sqlite3.connect(f"file:{source_path}?mode=ro", uri=True)
     try:
-        source_articles = source.execute("SELECT COUNT(*) FROM articles").fetchone()[0]
-        # Flush the WAL into the main database first so the snapshot is not merely
-        # consistent but also self-contained.
+        source = sqlite3.connect(f"file:{source_path}?mode=ro", uri=True)
         try:
-            sqlite3.connect(source_path).execute("PRAGMA wal_checkpoint(FULL)")
-        except sqlite3.OperationalError:
-            pass                                    # a busy writer is fine; backup() copes
-        destination = sqlite3.connect(target)
+            source_articles = source.execute("SELECT COUNT(*) FROM articles").fetchone()[0]
+            # Flush the WAL into the main database first so the snapshot is not merely
+            # consistent but also self-contained.
+            try:
+                sqlite3.connect(source_path).execute("PRAGMA wal_checkpoint(FULL)")
+            except sqlite3.OperationalError:
+                pass                                # a busy writer is fine; backup() copes
+            destination = sqlite3.connect(target)
 
-        def _progress(status, remaining, total):
-            if cancel is not None and cancel.is_set():
-                raise BackupCancelled("stop requested during the copy")
-        try:
-            source.backup(destination, pages=4096, progress=_progress)
-            # The copy inherits WAL mode from the source, so opening it spawns -wal and
-            # -shm sidecars that linger beside every backup and are not covered by the
-            # prune glob. Switching the copy to rollback journalling makes each backup a
-            # single self-contained file, which is also what you want if one is ever
-            # moved or restored by hand.
-            destination.execute("PRAGMA journal_mode=DELETE")
+            def _progress(status, remaining, total):
+                if cancel is not None and cancel.is_set():
+                    raise BackupCancelled("stop requested during the copy")
+            try:
+                source.backup(destination, pages=4096, progress=_progress)
+                # The copy inherits WAL mode from the source, so opening it spawns -wal and
+                # -shm sidecars that linger beside every backup and are not covered by the
+                # prune glob. Switching the copy to rollback journalling makes each backup a
+                # single self-contained file, which is also what you want if one is ever
+                # moved or restored by hand.
+                destination.execute("PRAGMA journal_mode=DELETE")
+            finally:
+                destination.close()
         finally:
-            destination.close()
-    finally:
-        source.close()
-
-    # An untested backup is not a backup. Open it and count what matters.
-    check = sqlite3.connect(f"file:{target}?mode=ro", uri=True, check_same_thread=False)
-    done = threading.Event()
-    if cancel is not None:
-        threading.Thread(target=_interrupt_when, args=(cancel, check, done), daemon=True).start()
-    try:
-        if cancel is not None and cancel.is_set():
-            raise BackupCancelled("stop requested before verification")
-        integrity = check.execute("PRAGMA integrity_check").fetchone()[0]
-        articles = check.execute("SELECT COUNT(*) FROM articles").fetchone()[0]
-        payloads = check.execute("SELECT COUNT(*) FROM raw_payloads").fetchone()[0]
-    except sqlite3.OperationalError as exc:
-        if cancel is not None and cancel.is_set():
-            raise BackupCancelled(f"stop requested during verification ({exc})") from None
+            source.close()
+    except BackupCancelled:
+        _discard(target)
         raise
-    finally:
-        done.set()
-        check.close()
+    return Snapshot(target=target, target_dir=target_dir, source_articles=source_articles,
+                    started=started)
 
-    verified, reason = backup_verdict(integrity, articles, source_articles)
+
+def finish_backup(cfg, snap: Snapshot, cancel: threading.Event | None = None) -> BackupResult:
+    """Phase 2, no lock needed: verify the copy, then rename it CORRUPT or prune and mirror."""
+    target = snap.target
+    try:
+        # An untested backup is not a backup. Open it and count what matters.
+        check = sqlite3.connect(f"file:{target}?mode=ro", uri=True, check_same_thread=False)
+        done = threading.Event()
+        if cancel is not None:
+            threading.Thread(target=_interrupt_when, args=(cancel, check, done),
+                             daemon=True).start()
+        try:
+            if cancel is not None and cancel.is_set():
+                raise BackupCancelled("stop requested before verification")
+            integrity = check.execute("PRAGMA integrity_check").fetchone()[0]
+            articles = check.execute("SELECT COUNT(*) FROM articles").fetchone()[0]
+            payloads = check.execute("SELECT COUNT(*) FROM raw_payloads").fetchone()[0]
+        except sqlite3.OperationalError as exc:
+            if cancel is not None and cancel.is_set():
+                raise BackupCancelled(f"stop requested during verification ({exc})") from None
+            raise
+        finally:
+            done.set()
+            check.close()
+    except BackupCancelled:
+        _discard(target)
+        raise
+
+    verified, reason = backup_verdict(integrity, articles, snap.source_articles)
     result = BackupResult(
         path=target, bytes=target.stat().st_size, articles=articles,
         raw_payloads=payloads, integrity=integrity, verified=verified,
-        elapsed_ms=(time.perf_counter() - started) * 1000.0, reason=reason)
+        elapsed_ms=(time.perf_counter() - snap.started) * 1000.0, reason=reason)
     if not result.verified:
         target.rename(target.with_suffix(".db.CORRUPT"))
     else:
-        prune(target_dir, int(cfg.get("backup.keep")),
+        prune(snap.target_dir, int(cfg.get("backup.keep")),
               int(cfg.get("backup.keep_daily")),
               gzip_daily=bool(cfg.get("backup.gzip_daily", False)),
               gzip_hourly=bool(cfg.get("backup.gzip_hourly", False)))

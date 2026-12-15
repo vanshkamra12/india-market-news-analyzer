@@ -358,7 +358,11 @@ def outage_recorder_is_wired_section() -> None:
     import sqlite3
     from newsfeed.daemon import Daemon
 
-    conn = sqlite3.connect(":memory:")
+    import tempfile
+    from pathlib import Path
+    # A FILE, not :memory: -- the daemon now scans on its own read-only connection (L114).
+    outage_db = Path(tempfile.mkdtemp(prefix="instr_outage_")) / "t.db"
+    conn = sqlite3.connect(outage_db)
     conn.executescript("""
         CREATE TABLE fetch_log (id INTEGER PRIMARY KEY, started_at TEXT);
         CREATE TABLE ingestion_outages (
@@ -375,16 +379,24 @@ def outage_recorder_is_wired_section() -> None:
     for i in range(5):
         conn.execute("INSERT INTO fetch_log(started_at) VALUES (?)",
                      (iso(resume + dt.timedelta(seconds=60 * i)),))
+    conn.commit()                      # the scan reads on its own connection: rows must be visible
 
     emitted: list[str] = []
 
+    import threading
+
     class Stub:
-        """Only the four attributes _record_outages touches."""
+        """Only what _record_outages touches; the scan is the daemon's own method, bound here."""
+        _scan_silences = Daemon._scan_silences
+
         def __init__(self, enabled: bool) -> None:
             self.conn = conn
             self.write_lock = asyncio.Lock()
             self._enabled = enabled
             self.cfg = self
+            self.db_path = outage_db
+            self.stop = asyncio.Event()
+            self._backup_cancel = threading.Event()
         def get(self, key: str):
             return {"monitoring.outage_backfill": self._enabled,
                     "monitoring.outage_threshold_sec": 900}[key]

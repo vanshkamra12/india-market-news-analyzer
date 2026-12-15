@@ -33,7 +33,27 @@ def find_global_silences(conn: sqlite3.Connection,
 
     Derived from poll rows rather than from articles: the absence of a poll is direct evidence
     that nothing was looking, whereas an absence of articles could equally be a quiet market.
+
+    Computed in SQL with LAG() rather than in Python. The Python pass parsed two timestamps per row
+    and took 1-3.7 min on the VM at 1.28M rows, holding the event loop and the write lock: the first
+    part of every hourly backup stall (L113/L114). In SQL it runs in C, releases the GIL, and returns
+    only the gaps. Identical output to the Python pass, checked on the full corpus at 60/300/900 s.
+    Deltas are whole seconds over the first 19 characters, exactly as before.
     """
+    return [(a, b, float(round(d))) for a, b, d in conn.execute(_SILENCES_SQL, (threshold_sec,))]
+
+
+_SILENCES_SQL = """
+SELECT a, b, (julianday(substr(b, 1, 19)) - julianday(substr(a, 1, 19))) * 86400.0
+FROM (SELECT LAG(started_at) OVER (ORDER BY started_at) AS a, started_at AS b FROM fetch_log)
+WHERE a IS NOT NULL
+  AND ROUND((julianday(substr(b, 1, 19)) - julianday(substr(a, 1, 19))) * 86400.0) >= ?
+"""
+
+
+def find_global_silences_py(conn: sqlite3.Connection,
+                            threshold_sec: float) -> list[tuple[str, str, float]]:
+    """The original Python pass, kept only as the reference the SQL version is tested against."""
     rows = [r[0] for r in conn.execute(
         "SELECT started_at FROM fetch_log ORDER BY started_at")]
     out = []
@@ -45,10 +65,14 @@ def find_global_silences(conn: sqlite3.Connection,
 
 
 def backfill(conn: sqlite3.Connection, threshold_sec: float,
-             causes: dict | None = None) -> dict:
-    """Record every global silence at `threshold_sec`. Idempotent on (started_at, scope)."""
+             causes: dict | None = None, found: list | None = None) -> dict:
+    """Record every global silence at `threshold_sec`. Idempotent on (started_at, scope).
+
+    `found` lets the caller run the scan elsewhere (the daemon scans in a thread on its own
+    read-only connection) and hold the write lock only for these few inserts."""
     now = utcnow()
-    found = find_global_silences(conn, threshold_sec)
+    if found is None:
+        found = find_global_silences(conn, threshold_sec)
     before = conn.execute("SELECT COUNT(*) FROM ingestion_outages").fetchone()[0]
     for start, end, dur in found:
         cause = "unclassified global silence (no source polled)"

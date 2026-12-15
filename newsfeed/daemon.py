@@ -12,6 +12,7 @@ lock rather than pretending the connection is concurrent.
 from __future__ import annotations
 
 import asyncio
+import sqlite3
 import logging
 import signal
 import sys
@@ -319,26 +320,50 @@ class Daemon:
             return
         try:
             threshold = float(self.cfg.get("monitoring.outage_threshold_sec"))
-            # Deliberately NOT asyncio.to_thread: this is the daemon's own connection, and a
-            # SQLite connection used from another thread raises ProgrammingError. The scan is a
-            # single ordered pass over fetch_log -- ~100 ms at 124k rows, once an hour -- so
-            # holding the loop for it is cheaper than owning a second connection.
+            # The scan runs in a thread on its OWN read-only connection (the daemon's connection
+            # cannot cross threads: ProgrammingError), and the write lock is held only for the few
+            # inserts. It used to run on the loop under the lock, sized for "~100 ms at 124k rows";
+            # at 1.28M rows it took 1-3.7 min on the VM and froze the daemon before every backup
+            # (L113/L114). A WAL reader sees committed rows only, which is all a scan of ended
+            # silences needs.
+            found = await asyncio.to_thread(self._scan_silences, threshold)
             async with self.write_lock:
-                result = outages.backfill(self.conn, threshold)
+                result = outages.backfill(self.conn, threshold, found=found)
                 self.conn.commit()
             if result["rows_added"]:
                 self._emit(f"[yellow]outage recorded[/yellow]: {result['rows_added']} new "
                            f"global silence(s) at {threshold:.0f}s, "
                            f"{result['blind_sec']/3600:.1f}h blind in total")
         except Exception as exc:
+            if self.stop.is_set():
+                return                       # interrupted by a stop: the next start rescans
             self._emit(f"[red]outage backfill error[/red]: {type(exc).__name__}: {exc}")
+
+    def _scan_silences(self, threshold: float) -> list:
+        """Runs in a worker thread. Interruptible by a stop, like the backup it precedes."""
+        conn = sqlite3.connect(f"file:{self.cfg.db_path}?mode=ro", uri=True, timeout=30,
+                               check_same_thread=False)
+        done = threading.Event()
+        threading.Thread(target=backup._interrupt_when, args=(self._backup_cancel, conn, done),
+                         daemon=True).start()
+        try:
+            return outages.find_global_silences(conn, threshold)
+        finally:
+            done.set()
+            conn.close()
 
     async def _take_backup(self) -> None:
         await self._record_outages()
         try:
+            # Only the copy excludes writers (SQLite restarts backup() if another connection
+            # writes the source). Verify, prune/gzip and the offsite mirror read the copy and the
+            # backup directory, so they run with the lock released: held across them, every
+            # hourly backup stalled ingestion writes for 5-19 minutes (L113/L114).
             async with self.write_lock:
-                result = await asyncio.to_thread(backup.make_backup, self.cfg, None,
-                                                 self._backup_cancel)
+                snap = await asyncio.to_thread(backup.copy_snapshot, self.cfg, None,
+                                               self._backup_cancel)
+            result = await asyncio.to_thread(backup.finish_backup, self.cfg, snap,
+                                             self._backup_cancel)
             if result.verified:
                 self._emit(f"[dim]backup {result.path.name}: {result.articles} articles, "
                            f"{result.bytes/1e6:.1f} MB, verified[/dim]")
