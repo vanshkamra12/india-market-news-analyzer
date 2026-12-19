@@ -23,6 +23,7 @@ from pathlib import Path
 import yaml
 
 from tests import _skip
+from tests import _summary
 
 PASS, FAIL = [], []
 SIGTERM_AT = ""
@@ -182,4 +183,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

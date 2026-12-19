@@ -27,6 +27,7 @@ import tempfile
 from pathlib import Path
 
 from tests import _skip
+from tests import _summary
 
 _ES_DB = "eventstudy/data/eventstudy.db"
 _NEWS = os.environ.get("NEWS_SNAPSHOT", "archive/verify-rebuild.db")
@@ -167,4 +168,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

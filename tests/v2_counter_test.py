@@ -17,6 +17,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import sys
+from tests import _summary
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PASS: list[str] = []
@@ -121,4 +122,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

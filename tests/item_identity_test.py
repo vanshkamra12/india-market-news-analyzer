@@ -31,6 +31,7 @@ import yaml
 
 from newsfeed import db, ingest, item_identity
 from newsfeed.config import ConfigError, load
+from tests import _summary
 
 PASS, FAIL = [], []
 FEED = "https://nsearchives.nseindia.com/content/RSS/Corporate_action.xml"
@@ -222,4 +223,4 @@ def _rejects(conn, sql) -> bool:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

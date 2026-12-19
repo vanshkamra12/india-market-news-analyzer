@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from tests import _summary
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -89,4 +90,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

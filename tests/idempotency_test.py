@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from newsfeed import config, db                                # noqa: E402
 from tests import _skip                                        # noqa: E402
+from tests import _summary
 
 PASS: list[str] = []
 FAIL: list[str] = []
@@ -195,4 +196,4 @@ def _open(path: Path) -> sqlite3.Connection:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

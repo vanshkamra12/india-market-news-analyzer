@@ -17,6 +17,7 @@ import time
 from newsfeed.config import load
 from newsfeed.hostpolicy import HostPolicy, host_of, jitter
 from newsfeed.scheduler import Scheduler, SourceState
+from tests import _summary
 
 PASS, FAIL = [], []
 
@@ -173,4 +174,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

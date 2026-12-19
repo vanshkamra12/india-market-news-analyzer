@@ -11,6 +11,7 @@ import sys
 
 from newsfeed.config import load
 from newsfeed.tagging import Tagger
+from tests import _summary
 
 PASS, FAIL = [], []
 
@@ -112,5 +113,5 @@ def reprocess_removal_section():
 reprocess_removal_section()
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))
 

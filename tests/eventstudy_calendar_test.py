@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from eventstudy.tradingcal import IST, map_to_day0, session_position   # noqa: E402
+from tests import _summary
 
 PASS: list[str] = []
 FAIL: list[str] = []
@@ -110,4 +111,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

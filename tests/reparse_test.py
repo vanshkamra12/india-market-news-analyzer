@@ -25,6 +25,7 @@ import yaml
 
 from newsfeed import db, reparse
 from newsfeed.config import load
+from tests import _summary
 
 PASS, FAIL = [], []
 
@@ -211,4 +212,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

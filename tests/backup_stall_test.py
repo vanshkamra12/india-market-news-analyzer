@@ -31,6 +31,7 @@ import yaml
 
 from newsfeed import backup, config, db, outages
 from newsfeed.daemon import Daemon
+from tests import _summary
 
 PASS: list[str] = []
 FAIL: list[str] = []
@@ -178,4 +179,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

@@ -26,6 +26,7 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+from tests import _summary
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("alerts", ROOT / "scripts" / "alerts.py")
@@ -256,4 +257,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

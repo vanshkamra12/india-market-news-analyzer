@@ -31,6 +31,7 @@ import yaml
 
 from newsfeed import db, ingest, publishers
 from newsfeed.config import ConfigError, load
+from tests import _summary
 
 PASS, FAIL = [], []
 NOW = datetime(2026, 10, 30, 12, 0, tzinfo=timezone.utc)
@@ -374,4 +375,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

@@ -15,6 +15,7 @@ import yaml
 
 from newsfeed import db, normalize, similarity
 from newsfeed.config import load
+from tests import _summary
 
 PASS, FAIL = [], []
 
@@ -231,5 +232,5 @@ span_cap_section()
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))
 

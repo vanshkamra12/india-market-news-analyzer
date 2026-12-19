@@ -21,6 +21,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from newsfeed import decisions                            # noqa: E402
 from tests import _skip                                    # noqa: E402
+from tests import _summary
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PASS: list[str] = []
@@ -79,4 +80,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

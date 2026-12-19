@@ -34,6 +34,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from newsfeed import backup as backup_mod               # noqa: E402
 from newsfeed.backup import _gz_ok, _stamp_of, prune    # noqa: E402
+from tests import _summary
 
 PASS: list[str] = []
 FAIL: list[str] = []
@@ -321,4 +322,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))

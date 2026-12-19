@@ -24,6 +24,7 @@ import yaml
 
 from newsfeed import db, maintenance
 from newsfeed.config import load
+from tests import _summary
 
 PASS, FAIL = [], []
 
@@ -565,7 +566,7 @@ def source_state_flush_section() -> None:
 if __name__ == "__main__":
 
 
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))
 
 
 

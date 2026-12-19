@@ -18,6 +18,7 @@ import yaml
 
 from newsfeed import db, entities
 from tests import _skip
+from tests import _summary
 from newsfeed.config import load
 
 PASS, FAIL = [], []
@@ -175,4 +176,4 @@ def matcher_non_matches() -> None:
     conn.close()
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_summary.run(main, PASS, FAIL))
