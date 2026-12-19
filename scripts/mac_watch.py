@@ -15,7 +15,11 @@ Two checks:
   vm_reachable -- ssh answers at all.
   vm_polling   -- the VM's database received a clean poll within 15 min, which is the same
                   criterion scripts/alerts.py uses, so the two observers agree by construction.
-Plus a local disk report, since the Mac now holds the long archive.
+Plus two local ones, since the Mac now holds the long archive:
+  mac_disk       -- the disk the archive lives on.
+  archive_stale  -- the last successful archive pull (`_last_pull_ok` in archive/marks.json, written
+                    only after every chunk transferred and verified) is older than 48 h. Nothing else
+                    notices a pull that keeps not happening: skipped slots and failures are silent.
 """
 from __future__ import annotations
 
@@ -48,6 +52,32 @@ REMOTE = vm_target.remote_root()
 STATE = os.path.join(ROOT, "run", "mac_watch_state.json")
 LIVENESS_SEC = alerts.LIVENESS_SEC
 MAC_DISK_PCT = 92          # the Mac already sits near 85%; alarm only on a real squeeze
+ARCHIVE_MARKS = os.path.join(ROOT, "archive", "marks.json")
+# Measured 2026-12-19 over 78 gaps between successful pulls, Oct 7 - Dec 18 (from delta names):
+# median 23.9 h, p90 36.0 h, p95 54.1 h. Four exceeded 48 h (54, 67, 108, 111 h) and each was a real
+# outage -- e.g. Nov 26-30, the Mac off its network (L113). Normal operation, including three
+# dark-wake skips in a row (40 h, Dec 16-17, L114), stays under it.
+ARCHIVE_STALE_SEC = 48 * 3600
+
+
+def archive_check(marks_path: str, now: dt.datetime) -> tuple[bool, str]:
+    """(firing, text) for the age of the last successful archive pull.
+
+    A missing or unreadable marker fires: "no pull on record" is not a reason for silence.
+    """
+    try:
+        with open(marks_path) as fh:
+            stamp = json.load(fh).get("_last_pull_ok")
+        last = dt.datetime.fromisoformat(stamp)
+        if last.tzinfo is None:
+            last = last.replace(tzinfo=dt.timezone.utc)
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        return True, f"no successful archive pull on record ({type(exc).__name__}: {marks_path})"
+    age_h = (now - last).total_seconds() / 3600
+    if age_h * 3600 > ARCHIVE_STALE_SEC:
+        return True, (f"archive is stale: last successful pull {age_h:.0f} h ago ({stamp}), "
+                      f"limit {ARCHIVE_STALE_SEC // 3600} h")
+    return False, f"archive fresh: last successful pull {age_h:.1f} h ago ({stamp})"
 
 
 def probe() -> tuple[bool, float | None, str]:
@@ -103,6 +133,7 @@ def main() -> int:
     pct = du.used / du.total * 100
     checks.append(("mac_disk", pct > MAC_DISK_PCT,
                    f"Mac disk {pct:.0f}% used, {du.free/2**30:.0f} GiB free (archive lives here)"))
+    checks.append(("archive_stale", *archive_check(ARCHIVE_MARKS, dt.datetime.now(dt.timezone.utc))))
 
     sent = 0
     for name, firing, text in checks:
