@@ -21,6 +21,9 @@ from dataclasses import dataclass, field
 from .hostpolicy import jitter
 
 
+DRIFT_WINDOW = 4096
+
+
 @dataclass
 class SourceState:
     source_id: int
@@ -67,7 +70,10 @@ class SourceState:
     bytes_downloaded: int = 0
     bytes_avoided: int = 0
     new_articles: int = 0
-    drifts: list[float] = field(default_factory=list)
+    # Bounded: one float per poll for the daemon's life is an unbounded leak on a 1 GB host
+    # (~17k polls/day fleet-wide). The only reader is the end-of-run drift report, which
+    # wants percentiles; the most recent DRIFT_WINDOW polls per source are plenty for those.
+    drifts: deque[float] = field(default_factory=lambda: deque(maxlen=DRIFT_WINDOW))
 
     def note_drift(self, now: float) -> None:
         """How late this poll fired against its scheduled instant."""
@@ -149,7 +155,13 @@ class Scheduler:
         )
         if self.honour_retry_after and retry_after:
             try:
-                delay = max(delay, float(int(retry_after.strip())))
+                # Capped at backoff_max (config polling.backoff.max_sec): that is already
+                # the longest we will ever wait out a failure on our own schedule, so a
+                # server or proxy sending Retry-After: 99999999 must not be able to park a
+                # source (Tier 0 above all, whose ceiling is 60s) for longer than our own
+                # worst case. A genuine longer throttle just earns another 429 and another
+                # capped wait.
+                delay = max(delay, min(float(int(retry_after.strip())), self.backoff_max))
             except (TypeError, ValueError):
                 pass                       # HTTP-date form: fall back to exponential
         state.backoff_until = now + delay

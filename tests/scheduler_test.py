@@ -16,7 +16,7 @@ import time
 
 from newsfeed.config import load
 from newsfeed.hostpolicy import HostPolicy, host_of, jitter
-from newsfeed.scheduler import Scheduler, SourceState
+from newsfeed.scheduler import DRIFT_WINDOW, Scheduler, SourceState
 from tests import _summary
 
 PASS, FAIL = [], []
@@ -90,6 +90,28 @@ def main() -> int:
     b.consecutive_failures = 1
     check("an HTTP-date Retry-After falls back to exponential rather than crashing",
           sched.apply_backoff(b, now, "Wed, 21 Oct 2026 07:28:00 GMT") > 0)
+
+    b.consecutive_failures = 1
+    d_huge = sched.apply_backoff(b, now, "99999999")
+    check("a huge Retry-After is capped at backoff max_sec", d_huge == sched.backoff_max,
+          str(d_huge))
+    check("the capped delay is what next_due reflects", b.next_due == now + sched.backoff_max)
+    b.consecutive_failures = 1
+    check("a Retry-After under the cap is still honoured exactly",
+          sched.apply_backoff(b, now, "300") == 300.0)
+
+    print("\n== drift history is bounded ==")
+    dr = state(2)
+    dr.next_due = 10.0
+    for i in range(DRIFT_WINDOW * 3):
+        dr.note_drift(10.5 + i)
+    check("drifts never exceeds DRIFT_WINDOW", len(dr.drifts) == DRIFT_WINDOW, str(len(dr.drifts)))
+    check("drifts keeps the most recent polls", dr.drifts[-1] == 0.5 + DRIFT_WINDOW * 3 - 1)
+    sh = state(2)
+    sh.next_due = 10.0
+    for i in range(10):
+        sh.note_drift(10.0 + i)
+    check("a short run keeps every sample, in order", list(sh.drifts) == [float(i) for i in range(10)])
 
     c = state(0)
     c.consecutive_failures = int(cfg.get("health.degraded_after_failures"))
