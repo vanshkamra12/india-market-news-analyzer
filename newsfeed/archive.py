@@ -220,6 +220,23 @@ def export(conn: sqlite3.Connection, out_dir: str, since: dict | None = None,
     EMPTY changes its hash while contributing no rows, which would otherwise look like
     "nothing happened".
     """
+    # ONE read snapshot around hashing and streaming. Each statement used to be its own implicit
+    # read transaction, so a daemon write between the hash pass and the row stream (sources is
+    # flushed every 300 s) made the recorded hash describe different content from the delta, and
+    # verify() read RESTORE FAILED on a correct archive; later tables could also be newer than
+    # earlier ones. Opened only when the caller is not already inside a transaction; in WAL the
+    # snapshot pins the WAL for the export's duration, and is released (rolled back) at the end.
+    own_txn = not conn.in_transaction
+    if own_txn:
+        conn.execute("BEGIN")
+    try:
+        return _export(conn, out_dir, since, max_rows_per_table, since_hashes)
+    finally:
+        if own_txn and conn.in_transaction:
+            conn.rollback()
+
+
+def _export(conn, out_dir, since, max_rows_per_table, since_hashes) -> dict:
     conn.row_factory = sqlite3.Row
     os.makedirs(out_dir, exist_ok=True)
     since = dict(since or {})

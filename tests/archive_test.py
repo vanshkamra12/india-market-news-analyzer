@@ -364,6 +364,38 @@ def main() -> int:
               == [Path(remote_name).name], str(pa.deltas()))
         check("...and no .part is left behind", not (local9 / (Path(remote_name).name + ".part")).exists())
         check("...and the marks advanced", pa.load_marks().get("articles") == 2)
+        print("\n== 10. export reads ONE snapshot: a write between hash and stream is not half-seen ==")
+        vs = fresh(tmp, "snap")
+        add_publisher(vs, "before")
+        dbfile = vs.execute("PRAGMA database_list").fetchone()[2]
+        check("the fixture is a WAL database",
+              vs.execute("PRAGMA journal_mode").fetchone()[0].lower() == "wal")
+        real_hashes = archive.content_hashes
+
+        def hashes_then_write(conn):
+            h = real_hashes(conn)             # hashes computed; now a daemon write lands
+            w = sqlite3.connect(dbfile)
+            add_publisher(w, "late")
+            w.close()
+            return h
+        archive.content_hashes = hashes_then_write
+        try:
+            ds = archive.export(vs, str(tmp / "snapdeltas"))
+        finally:
+            archive.content_hashes = real_hashes
+        rs = fresh(tmp, "snaprestore")
+        archive.import_deltas(rs, [ds["path"]])
+        check("the exported rows hash to the recorded hash (one snapshot)",
+              archive.content_hash(rs, "publishers") == ds["hashes"]["publishers"])
+        check("the write that landed mid-export is in neither hash nor delta",
+              "late" not in keys(rs) and "before" in keys(rs), str(sorted(keys(rs))))
+        check("the export released its snapshot", not vs.in_transaction)
+        check("the next export sees the late write", "late" in
+              {r[0] for r in vs.execute("SELECT key FROM publishers")})
+        vs.execute("BEGIN")
+        archive.export(vs, str(tmp / "snapdeltas2"))
+        check("a caller's own transaction is left open", vs.in_transaction)
+        vs.rollback()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
