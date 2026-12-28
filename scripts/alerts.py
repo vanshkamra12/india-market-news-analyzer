@@ -194,10 +194,13 @@ def checks() -> list[tuple[str, bool, str]]:
     now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
     out: list[tuple[str, bool, str]] = []
     errors: set[str] = set()
+    ran: set[str] = set()                  # checks that evaluated cleanly THIS run
 
     def run(name: str, fn):
         try:
-            return fn()
+            result = fn()
+            ran.add(name)
+            return result
         except Exception as exc:
             errors.add(name)
             out.append((f"check_error:{name}", True,
@@ -230,7 +233,9 @@ def checks() -> list[tuple[str, bool, str]]:
             out.append(r)
 
     for name, entry in sorted(load_state().items()):
-        if name.startswith("check_error:") and entry.get("firing") and name[12:] not in errors:
+        # Only a check that actually ran cleanly can recover. barren and sources are skipped while
+        # liveness itself cannot be evaluated; "not run" is not "evaluates again without error".
+        if name.startswith("check_error:") and entry.get("firing") and name[12:] in ran:
             out.append((name, False, f"check '{name[12:]}' evaluates again without error"))
     return out
 

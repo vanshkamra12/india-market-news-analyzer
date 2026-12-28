@@ -355,6 +355,21 @@ def check_error_section() -> None:
         alerts.main()
         check(f"still failing: no repeat push ({len(SENT) - n})", len(SENT) == n)
 
+        # barren still broken AND liveness now unevaluable: barren is SKIPPED, not re-run, so its
+        # check_error must not "recover" (a false RECOVERED, then a repeat alarm next time).
+        c = sqlite3.connect(alerts.DB)
+        saved_polls = c.execute("select started_at, error_class from fetch_log "
+                                "where error_class is null").fetchall()
+        c.execute("delete from fetch_log where error_class is null"); c.commit(); c.close()
+        n = len(SENT)
+        alerts.main()
+        check(f"a SKIPPED check does not recover ({[t for t, _ in SENT[n:]]})",
+              not any("check_error:barren RECOVERED" in t for t, _ in SENT[n:])
+              and alerts.load_state()["check_error:barren"]["firing"] is True)
+        c = sqlite3.connect(alerts.DB)
+        c.executemany("insert into fetch_log (started_at, error_class) values (?, ?)", saved_polls)
+        c.commit(); c.close()
+
         # recovery: the table comes back
         c = sqlite3.connect(alerts.DB); c.execute("alter table articles_x rename to articles")
         c.commit(); c.close()
