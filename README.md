@@ -15,7 +15,7 @@
   (measured early in the project).
 - **No LLM or ML in the pipeline.** Every tagger, matcher and linker is a keyword, a regular
   expression or arithmetic, so a rerun gives the same output.
-- **30 test suites**, run in CI with no data. A check that needs the private corpus prints
+- **36 test suites**, run in CI with no data. A check that needs the private corpus prints
   `[SKIP]` with its reason; it never passes silently.
 - **A pre-registered forward test** (registered 2026-10-08, rules frozen, entries write-once)
   stands at 3 of the 25 events needed for its first look. It has no conclusion yet.
@@ -193,7 +193,7 @@ and date invented (`tests/fixtures/make_nse_ca_synthetic.py`).
 ```
 newsfeed/        daemon, fetch, ingest, dedup (STORY), eventlink (EVENT), tagging, migrations
 eventstudy/      calendar, prices, returns, study, report, forward-test support
-tests/           30 suites + run_all.py; fixtures are synthetic
+tests/           36 suites + run_all.py; fixtures are synthetic
 scripts/         deploy, archive pull/verify, alerts, Mac-side watcher, disaster recovery
 deploy/          systemd units and sshd hardening for the ingestion host
 docs/            FINDINGS.md
