@@ -321,6 +321,49 @@ def main() -> int:
               pa.dark_wake_skip(pa.wake_capabilities(fake_pmset("", FileNotFoundError()))) is None)
         check("unparseable pmset output -> unknown -> pulls",
               pa.dark_wake_skip(pa.wake_capabilities(fake_pmset("garbage\n"))) is None)
+        print("\n== 9. a failed transfer never leaves a fragment where the chain is listed ==")
+        local9 = tmp / "local9"
+        local9.mkdir()
+        pa.LOCAL, pa.MARKS = str(local9), str(local9 / "marks.json")
+        pa.save_marks({"articles": 1})
+        full = local9 / "src.ndjson.gz"
+        with gzip.open(full, "wt", encoding="utf-8") as fh:
+            fh.write("".join(f'{{"n": {i}}}\n' for i in range(5000)))
+        whole = full.read_bytes()
+        remote_name = "/remote/exports/delta-20261229T000000000000Z.ndjson.gz"
+        res = {"path": remote_name, "bytes": len(whole), "rows": 5000, "marks": {"articles": 2},
+               "hashes": {}, "by_table": {"articles": 5000}, "more_available": False}
+
+        def fake_ssh9(script: str, timeout: int = 0) -> str:
+            return "RESULT " + json.dumps(res) if "archive.export" in script else ""
+
+        def scp_dies(remote, local, **kw):            # retries exhausted: fragment kept, then raise
+            Path(local).write_bytes(whole[: len(whole) // 3])
+            raise RuntimeError("rsync failed after 8 attempts")
+
+        real_scp = pa.scp_from
+        pa.ssh, pa.scp_from = fake_ssh9, scp_dies
+        try:
+            pa.pull_deltas()
+            raised = False
+        except RuntimeError:
+            raised = True
+        check("an exhausted transfer raises", raised)
+        check("the fragment is NOT listed as a delta (deltas() is empty)", pa.deltas() == [],
+              str(pa.deltas()))
+        check("the fragment is kept, outside the chain, under the .part name",
+              (local9 / (Path(remote_name).name + ".part")).exists())
+        check("marks did not advance", pa.load_marks().get("articles") == 1)
+
+        def scp_ok(remote, local, **kw):
+            Path(local).write_bytes(whole)
+        pa.scp_from = scp_ok
+        pa.pull_deltas()
+        pa.scp_from = real_scp
+        check("a whole transfer is renamed into the chain", [Path(p).name for p in pa.deltas()]
+              == [Path(remote_name).name], str(pa.deltas()))
+        check("...and no .part is left behind", not (local9 / (Path(remote_name).name + ".part")).exists())
+        check("...and the marks advanced", pa.load_marks().get("articles") == 2)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

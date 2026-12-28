@@ -82,8 +82,10 @@ def scp_from(remote_path: str, local_path: str, timeout: int = 7200,
     The partial is KEPT when the retries are exhausted. Deleting it meant every run restarted from
     zero: two consecutive nightly runs each got to ~4.3 MB of a growing delta and threw it away, so
     the archive fell two days behind while the work was being redone and discarded. A fragment is
-    only dangerous if something can mistake it for a complete file, and nothing can here -- the
-    caller checks the transferred size against the remote size and then gunzips it.
+    only dangerous if something can mistake it for a complete file. The callers therefore transfer to
+    partial_name(), which neither base_path() nor deltas() lists, and rename only a proved file: a
+    fragment kept at the FINAL name was listed by deltas() on every later run (the next run exports
+    under a new name, so nothing resumed or removed it) and broke every rebuild and verify.
 
     The caller still checks the transferred size against the remote size, then gunzips it, then
     runs integrity_check, so a bad resume cannot pass as a base.
@@ -134,6 +136,11 @@ def save_marks(marks: dict) -> None:
 def base_path() -> str | None:
     found = sorted(glob.glob(os.path.join(LOCAL, "base-*.db.gz")))
     return found[-1] if found else None
+
+
+def partial_name(final: str) -> str:
+    """Where a transfer lands until it is proved whole: never matched by base_path() or deltas()."""
+    return final + ".part"
 
 
 def deltas() -> list[str]:
@@ -233,17 +240,21 @@ def pull_base() -> str:
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     dest = os.path.join(LOCAL, f"base-{stamp}.db.gz")
 
+    # Built under a name outside the base-*.db.gz glob and renamed only after integrity_check.
+    # base_path() takes the NEWEST base-*, so a fragment left at dest by exhausted retries would
+    # have become the base of every later rebuild.
+    part = partial_name(dest)
     if name.endswith(".gz"):
         print("  checking its gzip integrity on the VM before transferring ...")
         ssh(f"gzip -t {name} && echo GZOK")
-        scp_from(name, dest)
-        got = os.path.getsize(dest)
+        scp_from(name, part)
+        got = os.path.getsize(part)
         if got != remote_size:
-            os.remove(dest)
+            os.remove(part)
             raise RuntimeError(f"base transfer truncated: {got} vs {remote_size} bytes")
         work = os.path.join(LOCAL, "base-marks-scratch.db")
         print("  decompressing locally to read its high-water marks and prove it opens ...")
-        with gzip.open(dest, "rb") as src, open(work, "wb") as dst:
+        with gzip.open(part, "rb") as src, open(work, "wb") as dst:
             shutil.copyfileobj(src, dst, 1 << 20)
     else:
         # Transfer raw and compress HERE. gzipping 410 MB on 1/8 OCPU takes ~10 minutes beside the
@@ -255,9 +266,9 @@ def pull_base() -> str:
         if got_raw != remote_size:
             os.remove(work)
             raise RuntimeError(f"base transfer truncated: {got_raw} vs {remote_size} bytes")
-        with open(work, "rb") as src, gzip.open(dest, "wb", compresslevel=6) as dst:
+        with open(work, "rb") as src, gzip.open(part, "wb", compresslevel=6) as dst:
             shutil.copyfileobj(src, dst, 1 << 20)
-        got = os.path.getsize(dest)
+        got = os.path.getsize(part)
         print(f"  compressed {got_raw/1e6:.0f} MB -> {got/1e6:.0f} MB ({got_raw/got:.2f}x)")
 
     # Marks from the base itself, decompressed locally -- zero extra VM work, correct by
@@ -270,8 +281,9 @@ def pull_base() -> str:
     conn.close()
     os.remove(work)
     if integrity != "ok":
-        os.remove(dest)
+        os.remove(part)
         raise RuntimeError(f"the transferred base fails integrity_check: {integrity}")
+    os.replace(part, dest)
     print(f"  base verified: integrity ok, {articles} articles, {len(marks)} marks")
 
     # One base only. Anything called base-* that is not this one is superseded; a snapshot from the
@@ -410,14 +422,20 @@ def pull_deltas() -> dict:
 
         remote_path = res["path"]
         local = os.path.join(LOCAL, os.path.basename(remote_path))
-        scp_from(remote_path, local)
-        got = os.path.getsize(local)
+        # Transferred under a name OUTSIDE the delta-*.ndjson.gz glob, and renamed only once it is
+        # proved whole. scp_from keeps a fragment when its retries run out, and the next run exports
+        # under a new name, so a fragment at the final name was never resumed or removed: deltas()
+        # listed it and every later rebuild and verify died on a truncated gzip.
+        part = partial_name(local)
+        scp_from(remote_path, part)
+        got = os.path.getsize(part)
         if got != res["bytes"]:
             raise RuntimeError(
                 f"delta transfer size mismatch: {got} local vs {res['bytes']} remote "
-                f"(partial kept at {local} to resume from)")
-        with gzip.open(local, "rt", encoding="utf-8") as fh:   # proves it decompresses end to end
+                f"(partial kept at {part}, outside the chain)")
+        with gzip.open(part, "rt", encoding="utf-8") as fh:    # proves it decompresses end to end
             n = sum(1 for _ in fh)
+        os.replace(part, local)
         ssh(f"rm -f {remote_path}")
         # Only after a verified transfer. MERGED into what is stored: replacing the file with the
         # table marks alone erased _last_verify on every pull, so the 7-day verify ran every day
