@@ -2,8 +2,10 @@
 
 ## Highlights
 
-- **222,168 articles from 47 public feeds** (regulators, exchanges, central banks, financial
-  press), ingested from 2 Sep to 14 Dec 2026 by a daemon on a 1 GB cloud VM.
+- **253,396 articles from 49 public feeds** (regulators, exchanges, central banks, financial
+  press), ingested from 2 Sep to 28 Dec 2026 by a daemon on a 1 GB cloud VM. Of 50 configured
+  feeds, 45 were enabled on 28 Dec; the other five are switched off in config or were disabled
+  by the circuit breaker (both EIA feeds, since 18 Dec, after HTTP 403).
 - **New items on official feeds are stored within about one poll cycle.** The tier-0 feeds
   (government, RBI, SEBI, Fed, ECB) are polled about every 60 s. The median time from our
   previous poll of a feed to storing a new item is 61 s (7,485 items, 91% of them from PIB; two
@@ -13,7 +15,7 @@
   (measured early in the project).
 - **No LLM or ML in the pipeline.** Every tagger, matcher and linker is a keyword, a regular
   expression or arithmetic, so a rerun gives the same output.
-- **23 test suites**, run in CI with no data. A check that needs the private corpus prints
+- **30 test suites**, run in CI with no data. A check that needs the private corpus prints
   `[SKIP]` with its reason; it never passes silently.
 - **A pre-registered forward test** (registered 2026-10-08, rules frozen, entries write-once)
   stands at 3 of the 25 events needed for its first look. It has no conclusion yet.
@@ -28,7 +30,7 @@ I started with one question: when news breaks, can you trace how it reaches stoc
 
 A personal research project with two parts:
 
-1. **`newsfeed/`** is a terminal-only daemon that polls about 47 public RSS/Atom feeds: Indian
+1. **`newsfeed/`** is a terminal-only daemon that polls about 45 public RSS/Atom feeds: Indian
    and global regulators, exchanges, central banks, and the financial press. It stores every
    item immutably, deduplicates items into stories, and links stories into real-world events.
    There is no LLM, no ML and no model inference anywhere in it. Every tagger, matcher, linker
@@ -47,7 +49,7 @@ It produces **no trading signals, predictions or advice**, and no sentiment scor
 ```mermaid
 flowchart LR
     subgraph VM["Ingestion host (cloud VM, 1 GB RAM, systemd)"]
-        F["~47 public feeds"] -->|poll, per-source cadence| D["daemon"]
+        F["~45 public feeds"] -->|poll, per-source cadence| D["daemon"]
         D --> A[("ARTICLE<br/>raw bytes, immutable,<br/>append-only")]
         A --> S[("STORY<br/>dedup: text similarity,<br/>hours-scale window")]
         S --> E[("EVENT<br/>entity + supergroup +<br/>continuity, never text")]
@@ -176,7 +178,7 @@ None of the data is in this repository:
 
 | Not included | Why | How to get it yourself |
 |---|---|---|
-| The article corpus, raw payloads, snapshots and archives (~220k articles) | Publisher content is copyrighted, and feed terms allow reading, not redistribution | Run the daemon. It polls the public feeds listed in `config.yaml`. Check each publisher's terms for your use. |
+| The article corpus, raw payloads, snapshots and archives (~250k articles as of 28 Dec 2026) | Publisher content is copyrighted, and feed terms allow reading, not redistribution | Run the daemon. It polls the public feeds listed in `config.yaml`. Check each publisher's terms for your use. |
 | Index and India VIX prices | NSE Indices data is subject to its terms of use | `eventstudy/prices.py` downloads the public daily snapshot files (`niftyindices.com/Daily_Snapshot/ind_close_all_DDMMYYYY.csv`) |
 | Macro calendar evidence (RBI and FOMC release times, outcomes) | Derived from official pages and kept with per-row provenance in the local database | `eventstudy/calendar.py`, `eventstudy/verify_rbi.py`, from the RBI and Federal Reserve sites |
 | Blind grading samples and labels (`eval/`) | They contain article text, and publishing them would end their usefulness as blind holdouts | Not reproducible by design; build your own holdout |
@@ -191,7 +193,7 @@ and date invented (`tests/fixtures/make_nse_ca_synthetic.py`).
 ```
 newsfeed/        daemon, fetch, ingest, dedup (STORY), eventlink (EVENT), tagging, migrations
 eventstudy/      calendar, prices, returns, study, report, forward-test support
-tests/           23 suites + run_all.py; fixtures are synthetic
+tests/           30 suites + run_all.py; fixtures are synthetic
 scripts/         deploy, archive pull/verify, alerts, Mac-side watcher, disaster recovery
 deploy/          systemd units and sshd hardening for the ingestion host
 docs/            FINDINGS.md

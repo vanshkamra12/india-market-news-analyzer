@@ -10,9 +10,12 @@ changed and why; nothing is quietly restated to make it easier to pass.
 unhandled exceptions. A continuous 60-minute run has not yet been done.
 
 ### 2. At least 25 distinct feeds configured and verified live by `sources check`
-**Status: not met, and not yet attempted.** 6 feeds are configured, every one of them
-fetched and parsed by hand. Source discovery is Step 6; no URL is written to config
-unverified.
+**Status: met on count (as of 2026-12-28).** 50 feeds are configured and 45 are enabled, all 45
+with `status = 'active'` in the `sources` table; the other five are switched off in config or
+were disabled by the circuit breaker (both EIA feeds, since 2026-12-18, after HTTP 403).
+`./newsfeed.sh sources check` prints the health table, and `sources discover <url>` finds and
+validates feeds. No URL is written to config unverified. "Active" is the daemon's own health
+state, not an independent probe of each feed.
 
 ### 3. Detection latency — AMENDED
 **Original:** "Median detection latency for Tier 0 sources is under 120 seconds."
