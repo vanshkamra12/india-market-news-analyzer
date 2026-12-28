@@ -166,7 +166,12 @@ def parse_feed(body: bytes, fetched_at: datetime, cfg) -> tuple[ParseReport, lis
             )
             continue
 
-        canonical = normalize.canonical_url(link)
+        try:
+            canonical = normalize.canonical_url(link)
+        except ValueError as exc:            # urlsplit: "Invalid IPv6 URL" etc. One bad item must
+            report.items_rejected += 1       # not abort the whole feed's batch.
+            report.rejections.append(f"unparseable url {link!r}: {exc}")
+            continue
         if not canonical:
             report.items_rejected += 1
             report.rejections.append(f"uncanonicalisable url: {link!r}")
