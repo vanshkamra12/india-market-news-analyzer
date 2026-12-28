@@ -23,6 +23,14 @@ from .hostpolicy import jitter
 
 DRIFT_WINDOW = 4096
 
+# The longest Retry-After honoured. It bounds only a pathological value (Retry-After: 99999999 used
+# to park a source, Tier 0 included, indefinitely). It is deliberately ABOVE polling.backoff.max_sec:
+# each throttled retry counts toward the sticky circuit breaker (health.disabled_after_failures), so
+# capping a polite 2 h Retry-After at 30 min would disable a feed after ~5 h instead of ~20 h.
+# Measured: none of the 409 throttle events on record (Sep-Dec 2026, nearly all Google News 429s)
+# carried a Retry-After at all, so no observed value is affected.
+RETRY_AFTER_CAP_SEC = 6 * 3600.0
+
 
 @dataclass
 class SourceState:
@@ -155,13 +163,10 @@ class Scheduler:
         )
         if self.honour_retry_after and retry_after:
             try:
-                # Capped at backoff_max (config polling.backoff.max_sec): that is already
-                # the longest we will ever wait out a failure on our own schedule, so a
-                # server or proxy sending Retry-After: 99999999 must not be able to park a
-                # source (Tier 0 above all, whose ceiling is 60s) for longer than our own
-                # worst case. A genuine longer throttle just earns another 429 and another
-                # capped wait.
-                delay = max(delay, min(float(int(retry_after.strip())), self.backoff_max))
+                # Capped at RETRY_AFTER_CAP_SEC (see its comment): a server or proxy sending
+                # Retry-After: 99999999 must not park a source indefinitely, while any
+                # plausible polite throttle is still honoured in full.
+                delay = max(delay, min(float(int(retry_after.strip())), RETRY_AFTER_CAP_SEC))
             except (TypeError, ValueError):
                 pass                       # HTTP-date form: fall back to exponential
         state.backoff_until = now + delay

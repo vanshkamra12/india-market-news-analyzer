@@ -16,7 +16,7 @@ import time
 
 from newsfeed.config import load
 from newsfeed.hostpolicy import HostPolicy, host_of, jitter
-from newsfeed.scheduler import DRIFT_WINDOW, Scheduler, SourceState
+from newsfeed.scheduler import DRIFT_WINDOW, RETRY_AFTER_CAP_SEC, Scheduler, SourceState
 from tests import _summary
 
 PASS, FAIL = [], []
@@ -93,9 +93,12 @@ def main() -> int:
 
     b.consecutive_failures = 1
     d_huge = sched.apply_backoff(b, now, "99999999")
-    check("a huge Retry-After is capped at backoff max_sec", d_huge == sched.backoff_max,
-          str(d_huge))
-    check("the capped delay is what next_due reflects", b.next_due == now + sched.backoff_max)
+    check("a huge Retry-After is capped", d_huge == RETRY_AFTER_CAP_SEC, str(d_huge))
+    check("the capped delay is what next_due reflects", b.next_due == now + RETRY_AFTER_CAP_SEC)
+    b.consecutive_failures = 1
+    check("a polite 2 h Retry-After above backoff max_sec is honoured in full (not cut to 30 min, "
+          "which would trip the sticky breaker ~4x sooner)",
+          sched.apply_backoff(b, now, "7200") == 7200.0 and RETRY_AFTER_CAP_SEC > sched.backoff_max)
     b.consecutive_failures = 1
     check("a Retry-After under the cap is still honoured exactly",
           sched.apply_backoff(b, now, "300") == 300.0)
