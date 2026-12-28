@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from newsfeed import cli  # noqa: E402
-from tests import _summary  # noqa: E402
+from tests import _skip, _summary  # noqa: E402
 
 PASS: list[str] = []
 FAIL: list[str] = []
@@ -130,14 +130,19 @@ def main() -> int:
     check("subcommand group without a subcommand exits 2", p.returncode == 2, str(p.returncode))
 
     print("\n== every documented README command parses ==")
-    readme = (ROOT / "README.md").read_text()
+    # README.md is not deployed to the VM (deploy_vm.sh names its files), so there this section is
+    # a stated skip, not a crash -- found by running the suite on the VM, 2026-12-29.
+    readme = (ROOT / "README.md").read_text() if _skip.have(ROOT / "README.md") else None
+    if readme is None:
+        _skip.skip("every documented README command parses", "README.md is not present on this host")
     documented = []
-    for line in readme.splitlines():
+    for line in (readme or "").splitlines():
         m = re.match(r"\s*\./newsfeed\.sh\s+(.*?)(?:\s+#.*)?$", line)
         if m:
             documented.append(shlex.split(m.group(1)))
-    check("README documents at least 4 newsfeed.sh commands", len(documented) >= 4,
-          str(documented))
+    if readme is not None:
+        check("README documents at least 4 newsfeed.sh commands", len(documented) >= 4,
+              str(documented))
     for argv in documented:
         words = [w for w in argv if not w.startswith("-")]
         # --help on the longest prefix that is a real command node
@@ -219,8 +224,8 @@ def main() -> int:
 
     import shutil
     shutil.rmtree(tmp, ignore_errors=True)
-    print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
-    return 1 if FAIL else 0
+    print(f"\n{len(PASS)} passed, {len(FAIL)} failed, {len(_skip.SKIPPED)} skipped")
+    return _skip.exit_code(FAIL)
 
 
 if __name__ == "__main__":
