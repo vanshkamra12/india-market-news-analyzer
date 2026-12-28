@@ -135,16 +135,25 @@ def main() -> int:
                    f"Mac disk {pct:.0f}% used, {du.free/2**30:.0f} GiB free (archive lives here)"))
     checks.append(("archive_stale", *archive_check(ARCHIVE_MARKS, dt.datetime.now(dt.timezone.utc))))
 
+    # As in alerts.main(): the stored state is what the user was last TOLD. An edge whose push
+    # failed (no DNS in a dark wake, ntfy HTTP 429 -- both in vmwatch.err.log, 2026-12) leaves the
+    # state unchanged, so the next run retries it instead of the alert being lost for good.
     sent = 0
     for name, firing, text in checks:
         was = state.get(name, {}).get("firing", False)
         print(f"  {name:13s} {'FIRING ' if firing else 'ok     '} {text}")
-        if firing and not was:
-            sent += alerts.push(f"newsfeed {name.upper()} (seen from the Mac)", text,
-                                "urgent", "rotating_light")
-        elif was and not firing:
-            sent += alerts.push(f"newsfeed {name} RECOVERED (seen from the Mac)", text,
-                                "default", "white_check_mark")
+        if firing != was:
+            if firing:
+                ok = alerts.push(f"newsfeed {name.upper()} (seen from the Mac)", text,
+                                 "urgent", "rotating_light")
+            else:
+                ok = alerts.push(f"newsfeed {name} RECOVERED (seen from the Mac)", text,
+                                 "default", "white_check_mark")
+            if not ok:
+                print(f"  {name:13s} notice NOT delivered; the next run retries it")
+                state.setdefault(name, {"firing": was})["undelivered"] = text
+                continue
+            sent += 1
         state[name] = {"firing": firing, "detail": text,
                        "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
 

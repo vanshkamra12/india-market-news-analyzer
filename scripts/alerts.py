@@ -232,24 +232,36 @@ def sample_process_memory(pid: int | None, path: Path | None = None) -> str:
 
 
 def main() -> int:
+    # state[name]["firing"] records what the USER WAS LAST TOLD, not what the check saw. An edge
+    # moves it only once its notice was delivered; a failed push leaves it where it was, so the next
+    # run sees the same edge and pushes again. Recording the new state regardless is how a failed
+    # push lost an alert for good: nothing retried it and "no repeat while firing" kept it silent
+    # (the Mac's twin of this loop logged ntfy DNS failures and HTTP 429s, 2026-12).
     state = load_state()
+    seen: dict[str, bool] = {}               # what the checks actually saw this run
     sent = 0
     for name, firing, detail in checks():
+        seen[name] = firing
         was = state.get(name, {}).get("firing", False)
         print(f"  {name:9s} {'FIRING ' if firing else 'ok     '} {detail}")
-        if firing and not was:
-            ok = push(f"newsfeed {name.upper()} on {HOST}", detail, "urgent" if name == "liveness" else "high",
-                      "rotating_light")
-            sent += ok
-        elif was and not firing:
-            ok = push(f"newsfeed {name} RECOVERED on {HOST}", detail, "default", "white_check_mark")
-            sent += ok
+        if firing != was:
+            if firing:
+                ok = push(f"newsfeed {name.upper()} on {HOST}", detail,
+                          "urgent" if name == "liveness" else "high", "rotating_light")
+            else:
+                ok = push(f"newsfeed {name} RECOVERED on {HOST}", detail, "default", "white_check_mark")
+            if not ok:
+                print(f"  {name:9s} notice NOT delivered; the next run retries it")
+                state.setdefault(name, {"firing": was})["undelivered"] = detail
+                continue
+            sent += 1
         state[name] = {"firing": firing, "detail": detail,
                        "since": state.get(name, {}).get("since") if firing == was
                        else dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
     # The dead-man is pinged only when liveness is green, so the external watcher also fires if
-    # the daemon dies or this script stops running at all.
-    liveness_ok = not state.get("liveness", {}).get("firing", False)
+    # the daemon dies or this script stops running at all. It follows what the check SAW, not the
+    # stored state: an undelivered liveness notice must not let the dead-man report healthy.
+    liveness_ok = not seen.get("liveness", False)
     print(f"  deadman   {ping_deadman(liveness_ok)}")
     try:
         print(f"  procmem   {sample_process_memory(daemon_pid())}")

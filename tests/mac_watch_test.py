@@ -113,6 +113,37 @@ def main() -> int:
     check("the other checks did not push during any of this",
           all("ARCHIVE" in t.upper() for t, _, _ in pushes), str([t for t, _, _ in pushes]))
 
+    print("\n== 3. a push that FAILS is retried next run, not recorded as told ==")
+    pulled(0.1)
+    run()                                    # settle: fresh and delivered
+    fail = [1]
+
+    def flaky(title, text, prio, tag):
+        pushes.append((title, text, prio))
+        if fail[0]:
+            fail[0] -= 1
+            return False
+        return True
+
+    mw.alerts.push = flaky
+    pulled(60)
+    got = run()
+    check("stale, push FAILED: one attempt", len(got) == 1, str(got))
+    check("...and the state still says not told", stale_state() is False)
+    got = run()
+    check("next run retries the same ARCHIVE_STALE notice",
+          len(got) == 1 and "ARCHIVE_STALE" in got[0][0], str(got))
+    check("delivered: now recorded as firing", stale_state() is True)
+    got = run()
+    check("delivered and still stale: no further push", got == [], str(got))
+    fail[0] = 1
+    pulled(0.1)
+    run()
+    check("recovered, RECOVERED push FAILED: still recorded as firing", stale_state() is True)
+    got = run()
+    check("the RECOVERED notice is retried and delivered",
+          len(got) == 1 and "RECOVERED" in got[0][0] and stale_state() is False, str(got))
+
     print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
     return 1 if FAIL else 0
 

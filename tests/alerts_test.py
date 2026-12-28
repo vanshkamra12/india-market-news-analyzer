@@ -15,6 +15,8 @@ section ends by reintroducing the bug and showing the check goes red.
   3. THRESHOLDS -- each alarm fires above its limit and is silent below it.
   4. BARREN/LIVENESS EXCLUSIVITY -- a dead daemon must raise liveness only. Two alarms for one
                    cause is how a channel gets muted.
+  5. UNDELIVERED -- a push that fails must be retried next run, not recorded as told; and the
+                   dead-man follows what the check saw, not whether the notice got through.
 """
 from __future__ import annotations
 
@@ -180,6 +182,62 @@ def edges_section() -> None:
         shutil.rmtree(d)
 
 
+def undelivered_section() -> None:
+    print("\n5. UNDELIVERED -- a failed push is retried, never recorded as told")
+    attempts: list[str] = []
+    fail_next = [0]
+
+    def flaky_push(title, body, priority, tags):
+        attempts.append(title)
+        if fail_next[0]:
+            fail_next[0] -= 1
+            return False
+        return True
+
+    pinged: list[bool] = []
+    real_push, real_ping = alerts.push, alerts.ping_deadman
+    alerts.push = flaky_push
+    alerts.ping_deadman = lambda ok: pinged.append(ok) or "stub"
+    d = synth(poll=600, art=1, backup=1)
+    try:
+      with _PinnedDisk(50):
+        fail_next[0] = 1
+        alerts.main()
+        st = alerts.load_state().get("liveness", {})
+        check(f"rising edge, push FAILED: state still says the user was not told ({st.get('firing')})",
+              st.get("firing") is False and "undelivered" in st)
+        check(f"the dead-man is withheld anyway: it follows the check, not the notice ({pinged[-1:]})",
+              pinged[-1:] == [False])
+        alerts.main()
+        check(f"next run retries the same edge ({len(attempts)} attempts)", len(attempts) == 2)
+        st = alerts.load_state().get("liveness", {})
+        check("delivered on retry: now recorded as firing, marker cleared",
+              st.get("firing") is True and "undelivered" not in st)
+        alerts.main()
+        check(f"delivered and still firing: no further push ({len(attempts)})", len(attempts) == 2)
+
+        c = sqlite3.connect(alerts.DB)
+        now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+        c.execute("update fetch_log set started_at=? where error_class is null",
+                  (now.strftime("%Y-%m-%dT%H:%M:%S.000Z"),))
+        c.commit(); c.close()
+        fail_next[0] = 1
+        alerts.main()
+        check("falling edge, push FAILED: still recorded as firing",
+              alerts.load_state()["liveness"]["firing"] is True)
+        check(f"...but the dead-man is pinged as healthy: liveness really is green ({pinged[-1:]})",
+              pinged[-1:] == [True])
+        alerts.main()
+        check(f"the RECOVERED notice is retried and delivered ({attempts[-1]!r})",
+              "RECOVERED" in attempts[-1] and alerts.load_state()["liveness"]["firing"] is False)
+        n = len(attempts)
+        alerts.main()
+        check(f"recovered and quiet afterwards ({len(attempts) - n} pushes)", len(attempts) == n)
+    finally:
+        alerts.push, alerts.ping_deadman = real_push, real_ping
+        shutil.rmtree(d)
+
+
 def falsifiability_section() -> None:
     print("\nFALSIFIABILITY -- reintroduce each bug and show the check goes red")
     SENT.clear()
@@ -247,6 +305,7 @@ def main() -> int:
     alerts.daemon_pid = lambda: None
     procmem_section()
     edges_section()
+    undelivered_section()
     thresholds_section()
     exclusivity_section()
     falsifiability_section()
