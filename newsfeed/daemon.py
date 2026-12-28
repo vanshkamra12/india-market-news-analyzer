@@ -18,7 +18,7 @@ import signal
 import sys
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import aiohttp
 
@@ -37,6 +37,23 @@ log = logging.getLogger("newsfeed.daemon")
 # than monitoring.state_flush_sec -- the VM after every reboot, a fresh CI runner -- 0.0 made the
 # first flush wait until that many seconds after boot. Found by the first CI run.
 INITIAL_STATE_FLUSH = float("-inf")
+
+
+# Startup history, run once per source before the first poll. Both used to read EVERY row the
+# source ever had and sort it (EXPLAIN: "USE TEMP B-TREE FOR ORDER BY"): fetch_log has ~126k rows per
+# source, and on the VM one source took 18-30 s, so polling began ~4 min after every restart (deploy
+# 2026-12-28: start 21:19:15Z, first poll 21:23:31Z). Now each walks an index and stops early:
+#  - cadence: only rows inside the cadence window can be used (the caller drops older ones), so
+#    the window bound is added and the unary + leaves idx_articles_fetched as the only usable index.
+#  - last body size: idx_fetch_log_source_time orders by started_at within the source. It feeds a
+#    report counter only; on the 2026-12-28 snapshot it picks the same row as ORDER BY id for all
+#    50 sources (19 rows corpus-wide have a started_at that steps back against id).
+SEED_CADENCE_SQL = (
+    "SELECT fetched_at FROM articles WHERE +source_id=? AND +revision_of IS NULL "
+    "AND fetched_at >= ? ORDER BY fetched_at DESC LIMIT ?")
+SEED_BYTES_SQL = (
+    "SELECT bytes FROM fetch_log WHERE source_id=? AND http_status=200 AND bytes>0 "
+    "ORDER BY started_at DESC, id DESC LIMIT 1")
 
 
 class Daemon:
@@ -151,10 +168,8 @@ class Daemon:
         window_sec = float(self.cfg.get("polling.cadence_window_hours")) * 3600.0
         limit = int(self.cfg.get("polling.cadence_window_items"))
 
-        rows = self.conn.execute(
-            "SELECT fetched_at FROM articles WHERE source_id=? AND revision_of IS NULL "
-            "ORDER BY fetched_at DESC LIMIT ?", (state.source_id, limit),
-        ).fetchall()
+        cutoff = (now_wall - timedelta(seconds=window_sec)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        rows = self.conn.execute(SEED_CADENCE_SQL, (state.source_id, cutoff, limit)).fetchall()
         events: list[float] = []
         for row in reversed(rows):
             try:
@@ -166,9 +181,7 @@ class Daemon:
                 events.append(now_mono - age)
         state.item_events.extend(events)
 
-        size = self.conn.execute(
-            "SELECT bytes FROM fetch_log WHERE source_id=? AND http_status=200 AND bytes>0 "
-            "ORDER BY id DESC LIMIT 1", (state.source_id,)).fetchone()
+        size = self.conn.execute(SEED_BYTES_SQL, (state.source_id,)).fetchone()
         if size:
             # So an all-304 run can still report what conditional GET actually saved.
             state.__dict__["_last_body_bytes"] = size["bytes"]
