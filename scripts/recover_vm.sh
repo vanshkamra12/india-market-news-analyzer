@@ -130,6 +130,15 @@ SIDECARS=$("${SSH[@]}" "$TARGET" "find $REMOTE_ROOT -name '._*' | wc -l" | tr -d
 [ "$SIDECARS" = "0" ] || { echo "  !! $SIDECARS AppleDouble sidecars reached the target"; exit 1; }
 [ -f .ntfy_topic ] && { scp -i "$KEY" -q .ntfy_topic "$TARGET:$REMOTE_ROOT/.ntfy_topic"; \
   "${SSH[@]}" "$TARGET" "chmod 600 $REMOTE_ROOT/.ntfy_topic"; echo "  alert topic installed"; }
+# The external dead-man is the only observer of "the VM vanished". alerts.py reads its ping URL from
+# this file; without it a rebuilt host reports the dead-man "unconfigured" and nobody is told.
+if [ -f .healthchecks_url ]; then
+  scp -i "$KEY" -q .healthchecks_url "$TARGET:$REMOTE_ROOT/.healthchecks_url"
+  "${SSH[@]}" "$TARGET" "chmod 600 $REMOTE_ROOT/.healthchecks_url"
+  echo "  dead-man ping url installed"
+else
+  echo "  !! no .healthchecks_url here: the external dead-man is UNCONFIGURED on the new host"
+fi
 
 phase "3. bootstrap the host (packages, swap, security, python, systemd)"
 "${SSH[@]}" "$TARGET" "NEWSFEED_ROOT=$REMOTE_ROOT bash $REMOTE_ROOT/scripts/bootstrap_vm.sh"
