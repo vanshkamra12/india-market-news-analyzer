@@ -84,6 +84,11 @@ def synth(poll: float, art: float, backup: float) -> pathlib.Path:
     c.executescript("""
         create table fetch_log (id integer primary key, started_at text, error_class text);
         create table articles  (id integer primary key, fetched_at text);
+        create table sources   (id integer primary key, key text, enabled int, status text,
+                                consecutive_failures int, last_success_at text);
+        insert into sources (key, enabled, status, consecutive_failures, last_success_at) values
+            ('healthy_feed', 1, 'active', 0, '2026-12-28T15:00:00Z'),
+            ('retired_on_purpose', 0, 'active', 0, '2026-11-12T07:44:00Z');
     """)
     c.execute("insert into fetch_log (started_at, error_class) values (?, null)", (iso(poll),))
     # an errored poll more recent than the clean one must not count as liveness
@@ -257,6 +262,60 @@ def corrupt_backup_section() -> None:
         shutil.rmtree(d)
 
 
+def source_section() -> None:
+    print("\n7. SOURCES -- one alarm per breaker-disabled feed; silent while polling is dead")
+    SENT.clear()
+    real, alerts.push = alerts.push, fake_push
+    real_ping, alerts.ping_deadman = alerts.ping_deadman, (lambda ok: "stub")
+    d = synth(poll=1, art=1, backup=1)
+
+    def set_status(key, status, fails):
+        c = sqlite3.connect(alerts.DB)
+        n = c.execute("update sources set status=?, enabled=?, consecutive_failures=? where key=?",
+                      (status, 0 if status == "disabled" else 1, fails, key)).rowcount
+        if not n:
+            c.execute("insert into sources (key, enabled, status, consecutive_failures, "
+                      "last_success_at) values (?, 0, ?, ?, '2026-12-18T20:50:00Z')",
+                      (key, status, fails))
+        c.commit(); c.close()
+    try:
+      with _PinnedDisk(50):
+        alerts.main()
+        check(f"healthy + retired-on-purpose sources: nothing fires ({len(SENT)})", len(SENT) == 0)
+        set_status("eia_press", "disabled", 473)
+        alerts.main()
+        check(f"a breaker-disabled feed fires once ({[t for t, _ in SENT]})",
+              len(SENT) == 1 and "SOURCE:EIA_PRESS" in SENT[0][0] and "473" in SENT[0][1])
+        alerts.main()
+        check(f"still disabled: no repeat ({len(SENT)})", len(SENT) == 1)
+        set_status("healthy_feed", "disabled", 10)
+        alerts.main()
+        check(f"a SECOND feed dying is announced although the first is still down ({len(SENT)})",
+              len(SENT) == 2 and "SOURCE:HEALTHY_FEED" in SENT[1][0])
+        set_status("healthy_feed", "active", 0)
+        alerts.main()
+        check(f"it recovers: one RECOVERED notice for it ({SENT[-1][0]!r})",
+              len(SENT) == 3 and "source:healthy_feed RECOVERED" in SENT[-1][0])
+        alerts.main()
+        check(f"recovered and quiet ({len(SENT)})", len(SENT) == 3)
+
+        # every source trips the breaker in an outage -- liveness reports that, alone
+        c = sqlite3.connect(alerts.DB)
+        old = (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(minutes=600))
+        c.execute("update fetch_log set started_at=? where error_class is null",
+                  (old.strftime("%Y-%m-%dT%H:%M:%S.000Z"),))
+        c.execute("update sources set status='disabled', enabled=0, consecutive_failures=10")
+        c.commit(); c.close()
+        n = len(SENT)
+        alerts.main()
+        new = [t for t, _ in SENT[n:]]
+        check(f"polling dead + every source disabled -> liveness only ({new})",
+              new == [f"newsfeed LIVENESS on {alerts.HOST}"])
+    finally:
+        alerts.push, alerts.ping_deadman = real, real_ping
+        shutil.rmtree(d)
+
+
 def falsifiability_section() -> None:
     print("\nFALSIFIABILITY -- reintroduce each bug and show the check goes red")
     SENT.clear()
@@ -326,6 +385,7 @@ def main() -> int:
     edges_section()
     undelivered_section()
     corrupt_backup_section()
+    source_section()
     thresholds_section()
     exclusivity_section()
     falsifiability_section()

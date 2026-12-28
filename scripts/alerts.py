@@ -165,6 +165,7 @@ def checks() -> list[tuple[str, bool, str]]:
         out.append(("barren", polling and art_age > BARREN_MIN,
                     f"no new article for {art_age:.0f} min while polling (limit {BARREN_MIN} min, "
                     f"35-day healthy max 70 min)"))
+        out.extend(source_checks(conn, polling))
     finally:
         conn.close()
 
@@ -187,6 +188,33 @@ def checks() -> list[tuple[str, bool, str]]:
     else:
         out.append(("backup", True, "no timestamped backup present at all"))
 
+    return out
+
+
+def source_checks(conn: sqlite3.Connection, polling: bool) -> list[tuple[str, bool, str]]:
+    """One alarm per source the circuit breaker has disabled ("source:<key>").
+
+    No threshold of our own: the daemon's breaker already applies health.disabled_after_failures
+    (10 consecutive failures) and marks the row status='disabled'. A source switched off on purpose
+    keeps status 'active' with enabled=0, so it never fires here. Both EIA feeds were disabled this
+    way on 2026-12-18 (HTTP 403, 473 failures each by 12-28) and no alarm said so.
+
+    Per source, so a second feed dying is announced although the first is still down. A source that
+    was firing and has since recovered is still emitted once, not firing, so the edge loop sends its
+    RECOVERED notice. Silent while polling is dead: every source trips its breaker in an outage, and
+    liveness already reports that -- forty-five notices for one cause is how a channel gets muted.
+    """
+    if not polling:
+        return []
+    rows = conn.execute("select key, consecutive_failures, last_success_at from sources "
+                        "where status = 'disabled' order by key").fetchall()
+    out = [(f"source:{key}", True,
+            f"{key} disabled by the circuit breaker after {fails} consecutive failures "
+            f"(last success {(last or 'never')[:16]})") for key, fails, last in rows]
+    down = {name for name, _, _ in out}
+    for name, entry in sorted(load_state().items()):
+        if name.startswith("source:") and entry.get("firing") and name not in down:
+            out.append((name, False, f"{name[7:]} polling again (no longer disabled)"))
     return out
 
 
