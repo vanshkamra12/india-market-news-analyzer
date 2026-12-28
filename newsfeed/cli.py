@@ -852,14 +852,14 @@ def cmd_stories(args: argparse.Namespace) -> int:
     conn = db.connect(cfg, readonly=True)
     try:
         table = Table(title="stories")
-        for col in ("id", "src", "arts", "t0 (IST)", "trust", "canonical title"):
+        for col in ("id", "pubs", "arts", "t0 (IST)", "trust", "canonical title"):
             table.add_column(col, overflow="fold")
         for row in conn.execute(
-            "SELECT st.id, st.corroboration_count c, st.member_count m, st.first_seen_at, "
+            "SELECT st.id, st.corroboration_publishers c, st.member_count m, st.first_seen_at, "
             "st.first_seen_trust, a.title_raw FROM stories st "
             "JOIN articles a ON a.id=st.canonical_article_id "
-            "WHERE st.corroboration_count >= ? "
-            "ORDER BY st.corroboration_count DESC, st.first_seen_at DESC LIMIT ?",
+            "WHERE st.corroboration_publishers >= ? "
+            "ORDER BY st.corroboration_publishers DESC, st.first_seen_at DESC LIMIT ?",
             (args.min_corroboration, args.limit),
         ):
             table.add_row(str(row["id"]), str(row["c"]), str(row["m"]),
