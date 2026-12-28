@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import math
 import sqlite3
+from functools import lru_cache
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -38,6 +39,7 @@ from .determinism import round_float, sha256_text, stable_json
 TS = "%Y-%m-%dT%H:%M:%S.%f"
 
 
+@lru_cache(maxsize=1 << 16)
 def _parse(ts: str) -> datetime:
     return datetime.strptime(ts.rstrip("Z"), TS).replace(tzinfo=timezone.utc)
 
@@ -139,6 +141,23 @@ class EventLinker:
         self.allowed = cfg.get("event_states.allowed_transitions")
         self.initial_state = cfg.get("event_states.initial_state")
 
+    def _build_state_tables(self) -> None:
+        """Derived lazily from `state_rules` / `state_vetoes`, so anything that sets those two
+        (including the detector-only stub in tests/state_test.py) gets the fast path too."""
+        self._state_order = list(self.cfg.get("event_states.states"))
+        # One alternation per state: "any pattern matches" is exactly "the alternation matches",
+        # and one scan of a long body beats N. Every pattern is wrapped as (?:...) so a
+        # top-level `|` inside one cannot leak into its neighbour.
+        self._state_rule_any = {st: self._any_of(ps) for st, ps in self.state_rules.items() if ps}
+        self._state_veto_any = {st: self._any_of(ps) for st, ps in self.state_vetoes.items() if ps}
+
+    @staticmethod
+    def _any_of(patterns):
+        import re
+        if len(patterns) == 1:
+            return patterns[0]
+        return re.compile("|".join(f"(?:{p.pattern})" for p in patterns), re.I)
+
     # ------------------------------------------------------------- features
 
     def features(self, story: sqlite3.Row) -> StoryFeatures:
@@ -196,22 +215,30 @@ class EventLinker:
             anchors=anchors, state=self.detect_state(text), multi_subject=multi)
 
     def detect_state(self, text: str) -> str:
-        """Most advanced state whose rule matches. Deterministic, rule-based, no model."""
-        order = list(self.cfg.get("event_states.states"))
-        best = self.initial_state
-        for state in order:
+        """Most advanced state whose rule matches. Deterministic, rule-based, no model.
+
+        States are scanned from the most advanced down and the first one that is not vetoed
+        and has a matching rule wins. That is the same answer as scanning forward and keeping
+        the last match (the result is "the last state in order that qualifies"), but it stops
+        at the first hit instead of testing every state's patterns against the full body text.
+        """
+        if "_state_rule_any" not in self.__dict__:
+            self._build_state_tables()
+        for state in reversed(self._state_order):
             # A veto suppresses the whole state for this document, exactly as the tagger's
             # `veto` differs from `exclude`: it identifies the KIND of statement being made
             # rather than masking one phrase. An analyst revising a price target is not an
             # amendment however many amendment-shaped words surround it, and masking the word
             # would not help because the sentence is the problem.
-            if any(v.search(text) for v in self.state_vetoes.get(state, ())):
+            rule = self._state_rule_any.get(state)
+            if rule is None:
                 continue
-            for pattern in self.state_rules.get(state, ()):
-                if pattern.search(text):
-                    best = state
-                    break
-        return best
+            if rule.search(text):
+                veto = self._state_veto_any.get(state)
+                if veto is not None and veto.search(text):
+                    continue
+                return state
+        return self.initial_state
 
     def _gate_passes(self, shared: set[int]) -> bool:
         """At least one SPECIFIC shared entity, or several topical ones together.
@@ -364,7 +391,85 @@ class EventLinker:
         cache_ent: dict[int, dict[int, float]] = defaultdict(dict)
         cache_anc: dict[int, set[str]] = defaultdict(set)
 
+        # The connection is in autocommit mode, so without an explicit transaction every INSERT
+        # and UPDATE below is its own commit -- 20 of the 56 seconds of a 22k-story rebuild
+        # were spent committing 327k one-row gate_rejections inserts. Writes are grouped into
+        # transactions of COMMIT_EVERY stories: the result is identical, and the writer lock is
+        # never held for more than a few seconds, so a live database is not starved.
+        self._load_event_window()
+        # The per-story lookups (members, body text, tags, entities) are random reads over a
+        # database far larger than SQLite's 2 MB default page cache. 64 MB, restored afterwards.
+        prev_cache = self.conn.execute("PRAGMA cache_size").fetchone()[0]
+        self.conn.execute(f"PRAGMA cache_size = {-self.CACHE_KIB}")
+        try:
+            return self._run_stories(stories, report, cache_ent, cache_anc)
+        finally:
+            self.conn.execute(f"PRAGMA cache_size = {prev_cache}")
+
+    CACHE_KIB = 65536
+
+    def _run_stories(self, stories, report, cache_ent, cache_anc) -> EventReport:
+        own_txn = not self.conn.in_transaction
+        if own_txn:
+            self.conn.execute("BEGIN")
+        try:
+            self._link_stories(stories, report, cache_ent, cache_anc, own_txn)
+            self._flush_rejections()
+            if self._must_link:
+                self.apply_must_links(report)
+        except BaseException:
+            if own_txn and self.conn.in_transaction:
+                self.conn.execute("ROLLBACK")
+            raise
+        if own_txn:
+            self.conn.execute("COMMIT")
+        return report
+
+    COMMIT_EVERY = 500
+
+    # ---------------------------------------------------- in-memory event window
+    #
+    # The candidate query used to be `SELECT * FROM events WHERE supergroup=? AND superseded_by
+    # IS NULL AND julianday(?) - julianday(last_activity_at) <= ?`, which SQLite answers with a
+    # full scan of `events` for every story (no index covers it). The linker is the only writer
+    # of the three columns that matter while it runs -- a new event is inserted by
+    # `_create_event` and `last_activity_at` moves only in `_link` -- so the run keeps them in
+    # memory and applies the same two writes there. The julianday values come from SQLite
+    # itself (memoised), so the window test is the same double subtraction, bit for bit.
+
+    def _jd(self, ts: str | None) -> float | None:
+        if ts not in self._jd_memo:
+            self._jd_memo[ts] = self.conn.execute("SELECT julianday(?)", (ts,)).fetchone()[0]
+        return self._jd_memo[ts]
+
+    def _load_event_window(self) -> None:
+        self._jd_memo: dict = {}
+        self._events_by_sg: dict[str, list[dict]] = defaultdict(list)
+        for r in self.conn.execute(
+                "SELECT id, supergroup, primary_family, last_activity_at FROM events "
+                "WHERE superseded_by IS NULL ORDER BY id"):
+            self._events_by_sg[r["supergroup"]].append(self._event_entry(
+                r["id"], r["primary_family"], r["last_activity_at"]))
+        self._event_entry_by_id = {e["id"]: e for v in self._events_by_sg.values() for e in v}
+
+    def _event_entry(self, event_id: int, family: str | None, last_activity_at: str) -> dict:
+        return {"id": event_id, "primary_family": family,
+                "last_activity_at": last_activity_at, "_jd": self._jd(last_activity_at)}
+
+    def _candidate_events(self, supergroup: str, first_seen_at: str) -> list[dict]:
+        jd_now = self._jd(first_seen_at)
+        if jd_now is None:
+            return []
+        gap = self.max_gap
+        return [e for e in self._events_by_sg.get(supergroup, ())
+                if e["_jd"] is not None and jd_now - e["_jd"] <= gap]
+
+    def _link_stories(self, stories, report, cache_ent, cache_anc, own_txn: bool) -> None:
         for story in stories:
+            if own_txn and report.stories_seen and report.stories_seen % self.COMMIT_EVERY == 0:
+                self._flush_rejections()
+                self.conn.execute("COMMIT")
+                self.conn.execute("BEGIN")
             report.stories_seen += 1
             f = self.features(story)
             if not f.supergroup or len(f.entities) < self.min_shared:
@@ -378,10 +483,7 @@ class EventLinker:
                 continue
             now = _parse(f.first_seen_at)
 
-            candidates = self.conn.execute(
-                "SELECT * FROM events WHERE supergroup=? AND superseded_by IS NULL "
-                "AND julianday(?) - julianday(last_activity_at) <= ? ORDER BY id",
-                (f.supergroup, f.first_seen_at, self.max_gap)).fetchall()
+            candidates = self._candidate_events(f.supergroup, f.first_seen_at)
 
             scored: list[Scored] = []
             for event in candidates:
@@ -442,10 +544,6 @@ class EventLinker:
 
             cache_ent[event_id].update(f.entities)
             cache_anc[event_id] |= f.anchors
-        self._flush_rejections()
-        if self._must_link:
-            self.apply_must_links(report)
-        return report
 
     def _supervised_rebuild(self) -> None:
         maintenance.clear_event_layer(self.conn)
@@ -699,6 +797,9 @@ class EventLinker:
             (key, f.title[:200], f.supergroup, f.family, f.state, f.first_seen_at,
              f.first_seen_trust, f.canonical_article_id, f.first_seen_at,
              self.version, utcnow())).lastrowid
+        entry = self._event_entry(event_id, f.family, f.first_seen_at)
+        self._events_by_sg[f.supergroup].append(entry)
+        self._event_entry_by_id[event_id] = entry
         self.conn.execute(
             "INSERT INTO story_event_links(story_id,event_id,confidence,method,components,"
             "anchors_present,linker_version,created_at,df_share_snapshot_id) "
@@ -731,6 +832,10 @@ class EventLinker:
         self.conn.execute(
             "UPDATE events SET last_activity_at=? WHERE id=? AND last_activity_at < ?",
             (f.first_seen_at, s.event_id, f.first_seen_at))
+        entry = self._event_entry_by_id[s.event_id]
+        if entry["last_activity_at"] < f.first_seen_at:
+            entry["last_activity_at"] = f.first_seen_at
+            entry["_jd"] = self._jd(f.first_seen_at)
         self._maybe_transition(f, s.event_id, report)
 
     def _note_merge_candidates(self, f: StoryFeatures, winners: list[Scored],
