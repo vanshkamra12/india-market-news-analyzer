@@ -17,6 +17,7 @@ order, and candidate lists are sorted before selection.
 
 from __future__ import annotations
 
+import heapq
 import re
 import sqlite3
 from dataclasses import dataclass, field
@@ -130,11 +131,25 @@ class Deduper:
         self._rows: dict[int, sqlite3.Row] = {}
         self._story_of: dict[int, int] = {}
         self._index: dict[str, set[int]] = {}      # term -> article ids, for candidates
+        # Performance indexes over the same window; they never decide anything the dicts above
+        # did not already decide. Parsed timestamps are cached (strptime dominated the run),
+        # eviction pops a min-heap instead of scanning the whole window, and passes 1-2 look up
+        # a hash bucket instead of scanning every row.
+        self._ts: dict[int, datetime] = {}
+        self._heap: list[tuple[datetime, int]] = []
+        self._by_url: dict[object, set[int]] = {}
+        self._by_title: dict[object, set[int]] = {}
+        self._vec_memo: tuple[int, object, object] | None = None
 
     # ------------------------------------------------------------ similarity
 
     def vectorise(self, row: sqlite3.Row):
-        return self.metric.vectorise(*story_text(row))
+        memo = self._vec_memo
+        if memo is not None and memo[0] == row["id"] and memo[2] is row:
+            return memo[1]
+        vec = self.metric.vectorise(*story_text(row))
+        self._vec_memo = (row["id"], vec, row)
+        return vec
 
     # ---------------------------------------------------------- canonical rule
 
@@ -274,8 +289,19 @@ class Deduper:
     def _evict(self, now: datetime) -> None:
         """Drop anything outside the comparison window. Dedup is an hours-scale question."""
         cutoff = now - self.window
-        for article_id in [i for i, r in self._rows.items() if _parse(r["published_at"]) < cutoff]:
-            self._rows.pop(article_id, None)
+        heap = self._heap
+        while heap and heap[0][0] < cutoff:
+            _, article_id = heapq.heappop(heap)
+            gone = self._rows.pop(article_id, None)
+            self._ts.pop(article_id, None)
+            if gone is not None:
+                for index, key in ((self._by_url, gone["url_hash"]),
+                                   (self._by_title, gone["title_hash"])):
+                    ids = index.get(key)
+                    if ids is not None:
+                        ids.discard(article_id)
+                        if not ids:
+                            del index[key]
             vec = self._vec.pop(article_id, None)
             self._story_of.pop(article_id, None)
             if vec is not None:
@@ -294,6 +320,11 @@ class Deduper:
         vec = self.vectorise(row)
         self._rows[row["id"]] = row
         self._vec[row["id"]] = vec
+        ts = _parse(row["published_at"])
+        self._ts[row["id"]] = ts
+        heapq.heappush(self._heap, (ts, row["id"]))
+        self._by_url.setdefault(row["url_hash"], set()).add(row["id"])
+        self._by_title.setdefault(row["title_hash"], set()).add(row["id"])
         member = self.conn.execute(
             "SELECT story_id FROM story_members WHERE article_id=?", (row["id"],)).fetchone()
         if member:
@@ -347,21 +378,23 @@ class Deduper:
         published = _parse(row["published_at"])
 
         # Pass 1 -- identical canonical URL from any source.
-        for other_id in sorted(self._rows):
+        hits = self._by_url.get(row["url_hash"])
+        if hits:
+            other_id = min(hits)
             other = self._rows[other_id]
-            if other["url_hash"] == row["url_hash"]:
-                return Candidate(other_id, 1.0, 1.0, 1.0, "url", 
-                                 other["source_id"] == row["source_id"],
-                                 abs((published - _parse(other["published_at"])).total_seconds()) / 3600.0), []
+            return Candidate(other_id, 1.0, 1.0, 1.0, "url",
+                             other["source_id"] == row["source_id"],
+                             abs((published - self._ts[other_id]).total_seconds()) / 3600.0), []
 
         # Pass 2 -- identical normalised title hash.
-        for other_id in sorted(self._rows):
+        hits = self._by_title.get(row["title_hash"])
+        if hits:
+            other_id = min(hits)
             other = self._rows[other_id]
-            if other["title_hash"] == row["title_hash"]:
-                s = self.metric.score(vec, self._vec[other_id])
-                return Candidate(other_id, 1.0, s.title_component, s.full_component, "title_hash",
-                                 other["source_id"] == row["source_id"],
-                                 abs((published - _parse(other["published_at"])).total_seconds()) / 3600.0), []
+            s = self.metric.score(vec, self._vec[other_id])
+            return Candidate(other_id, 1.0, s.title_component, s.full_component, "title_hash",
+                             other["source_id"] == row["source_id"],
+                             abs((published - self._ts[other_id]).total_seconds()) / 3600.0), []
 
         # Pass 3 -- MinHash near-duplicate. LSH narrows, exact signature comparison decides.
         candidates: set[int] = set()
@@ -393,7 +426,7 @@ class Deduper:
             scored.append(Candidate(
                 other_id, s.similarity, s.title_component, s.full_component, "near_dup",
                 same_source,
-                round_float(abs((published - _parse(other["published_at"])).total_seconds()) / 3600.0),
+                round_float(abs((published - self._ts[other_id]).total_seconds()) / 3600.0),
             ))
 
         scored.sort(key=lambda c: (-c.similarity, c.article_id))
