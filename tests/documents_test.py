@@ -55,6 +55,54 @@ def main() -> int:
           r.recovered_at is None and r.rules_tried == [])
     check("extract_text drops script/style", D.extract_text(b"<p>a</p><script>var x=1</script><b>b</b>", cfg) == "a b")
 
+    # fetch_document streams up to documents.max_bytes; it must never buffer a huge body whole.
+    import asyncio
+
+    class Stream:
+        def __init__(self, data):
+            self.data, self.pos, self.pulled = data, 0, 0
+
+        async def read(self, n=-1):
+            n = len(self.data) - self.pos if n is None or n < 0 else n
+            piece = self.data[self.pos:self.pos + n]
+            self.pos += len(piece)
+            self.pulled += len(piece)
+            return piece
+
+    class Resp:
+        def __init__(self, data):
+            self.status, self.headers, self.content = 200, {"Content-Type": "text/html"}, Stream(data)
+
+        async def read(self):                      # what the old code called: the whole body
+            return await self.content.read(-1)
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+    class Session:
+        def __init__(self, data):
+            self.resp = Resp(data)
+
+        def get(self, url, **kw):
+            return self.resp
+
+    class Cfg2:
+        def get(self, key):
+            return {"documents.max_bytes": 2097152, "documents.timeout_sec": 20}[key]
+    huge = bytes(range(256)) * (20 * 1024 * 1024 // 256)          # 20 MiB
+    sess = Session(huge)
+    r = asyncio.run(D.fetch_document(sess, "https://pib.gov.in/x", Cfg2()))
+    check("a 20 MiB page keeps exactly its first max_bytes (2 MiB)",
+          r.body == huge[:2097152], len(r.body or b""))
+    check(f"...and never pulls more than max_bytes from the stream ({sess.resp.content.pulled})",
+          sess.resp.content.pulled <= 2097152)
+    small = b"<p>short page</p>"
+    r = asyncio.run(D.fetch_document(Session(small), "https://pib.gov.in/x", Cfg2()))
+    check("a small page is kept whole", r.body == small)
+
     # The PRODUCTION rule, read from config.yaml, not a copy: a lost IST offset or a regex edit
     # there must fail here too.
     from pathlib import Path

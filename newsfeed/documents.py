@@ -65,11 +65,27 @@ async def fetch_document(session: aiohttp.ClientSession, url: str, cfg) -> Docum
                 result.failure_stage = "fetch"
                 result.failure_detail = f"HTTP {response.status}"
                 return result
-            result.body = (await response.read())[:max_bytes]
+            # Stream up to the cap instead of reading the whole body and slicing it: read() buffered
+            # a page of any size in full first, on a 1 GB host. The bytes kept are identical (the
+            # first max_bytes), so stored text and everything derived from it are unchanged.
+            result.body = await _read_capped(response.content, max_bytes)
     except Exception as exc:
         result.failure_stage = "fetch"
         result.failure_detail = f"{type(exc).__name__}: {exc}"[:300]
     return result
+
+
+async def _read_capped(stream, max_bytes: int, chunk: int = 65536) -> bytes:
+    """The first max_bytes of a response body, never pulling more than that from the stream."""
+    parts: list[bytes] = []
+    got = 0
+    while got < max_bytes:
+        piece = await stream.read(min(chunk, max_bytes - got))
+        if not piece:
+            break
+        parts.append(piece)
+        got += len(piece)
+    return b"".join(parts)
 
 
 def extract_text(body: bytes, cfg) -> str | None:
