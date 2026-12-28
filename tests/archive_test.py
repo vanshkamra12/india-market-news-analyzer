@@ -363,6 +363,18 @@ def main() -> int:
         check("a whole transfer is renamed into the chain", [Path(p).name for p in pa.deltas()]
               == [Path(remote_name).name], str(pa.deltas()))
         check("...and no .part is left behind", not (local9 / (Path(remote_name).name + ".part")).exists())
+
+        # A fragment an EARLIER run left (it exported under a different name) can never be resumed:
+        # the next pull removes it before transferring anything (review of 685a51d).
+        stale = local9 / "delta-20261201T000000000000Z.ndjson.gz.part"
+        stale.write_bytes(b"x" * 1000)
+        res.update(rows=0, by_table={}, marks={"articles": 2})       # caught up: no new transfer
+        pa.ssh = lambda script, timeout=0: ("RESULT " + json.dumps({**res, "rows": 0, "full_changed": []})
+                                            if "archive.export" in script else "")
+        pa.pull_deltas()
+        check("a stale .part from an earlier run is removed by the next pull", not stale.exists())
+        check("...and the completed delta is untouched",
+              [Path(p).name for p in pa.deltas()] == [Path(remote_name).name])
         check("...and the marks advanced", pa.load_marks().get("articles") == 2)
         print("\n== 10. export reads ONE snapshot: a write between hash and stream is not half-seen ==")
         vs = fresh(tmp, "snap")

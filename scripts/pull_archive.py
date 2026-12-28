@@ -143,6 +143,24 @@ def partial_name(final: str) -> str:
     return final + ".part"
 
 
+def clear_stale_parts(pattern: str) -> int:
+    """Delete fragments an EARLIER run left behind; return how many.
+
+    A fragment is resumable only within the scp_from call that made it (its retries share the
+    .part). The next run exports under a NEW name (delta stamps and base stamps are fresh each run),
+    so a leftover .part can never be resumed -- it would only sit there and count against the archive
+    budget in disk_report. Called before any transfer starts, so it cannot touch an in-flight file.
+    """
+    gone = 0
+    for path in glob.glob(os.path.join(LOCAL, pattern)):
+        size = os.path.getsize(path)
+        os.remove(path)
+        print(f"  removed a stale fragment from an earlier run: {os.path.basename(path)} "
+              f"({size/1e6:.1f} MB)")
+        gone += 1
+    return gone
+
+
 def deltas() -> list[str]:
     return sorted(glob.glob(os.path.join(LOCAL, "delta-*.ndjson.gz")))
 
@@ -243,6 +261,7 @@ def pull_base() -> str:
     # Built under a name outside the base-*.db.gz glob and renamed only after integrity_check.
     # base_path() takes the NEWEST base-*, so a fragment left at dest by exhausted retries would
     # have become the base of every later rebuild.
+    clear_stale_parts("base-*.db.gz.part")
     part = partial_name(dest)
     if name.endswith(".gz"):
         print("  checking its gzip integrity on the VM before transferring ...")
@@ -417,6 +436,7 @@ def pull_deltas() -> dict:
     lost and a failure costs one chunk rather than the whole backlog.
     """
     os.makedirs(LOCAL, exist_ok=True)
+    clear_stale_parts("delta-*.ndjson.gz.part")
     totals = {"chunks": 0, "rows": 0, "bytes": 0, "files": []}
     for rnd in range(1, MAX_CHUNKS_PER_RUN + 1):
         stored = load_marks()
