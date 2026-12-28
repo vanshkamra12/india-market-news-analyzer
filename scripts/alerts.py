@@ -208,9 +208,15 @@ def source_checks(conn: sqlite3.Connection, polling: bool) -> list[tuple[str, bo
         return []
     rows = conn.execute("select key, consecutive_failures, last_success_at from sources "
                         "where status = 'disabled' order by key").fetchall()
+    # consecutive_failures is reset by a daemon restart while status='disabled' persists (the
+    # breaker's state is sticky across restarts), so 0 here does not mean "no failures": say so.
     out = [(f"source:{key}", True,
-            f"{key} disabled by the circuit breaker after {fails} consecutive failures "
-            f"(last success {(last or 'never')[:16]})") for key, fails, last in rows]
+            f"{key} is disabled by the circuit breaker "
+            + (f"({fails} consecutive failures recorded" if fails else
+               "(failure count since reset by a restart")
+            + f"; last success {(last or 'never')[:16]}). The disabled state survives restarts, "
+              "after which the feed is not polled at all: re-enabling it is a manual step.")
+           for key, fails, last in rows]
     down = {name for name, _, _ in out}
     for name, entry in sorted(load_state().items()):
         if name.startswith("source:") and entry.get("firing") and name not in down:

@@ -286,6 +286,12 @@ def source_section() -> None:
         alerts.main()
         check(f"a breaker-disabled feed fires once ({[t for t, _ in SENT]})",
               len(SENT) == 1 and "SOURCE:EIA_PRESS" in SENT[0][0] and "473" in SENT[0][1])
+        set_status("eia_press", "disabled", 0)          # a restart resets the count, not the state
+        f = {n: txt for n, on, txt in alerts.checks()}
+        check(f"after a restart (0 failures recorded) the detail does not claim '0 failures' "
+              f"({f['source:eia_press']!r})",
+              "after 0" not in f["source:eia_press"] and "reset by a restart" in f["source:eia_press"])
+        set_status("eia_press", "disabled", 473)
         alerts.main()
         check(f"still disabled: no repeat ({len(SENT)})", len(SENT) == 1)
         set_status("healthy_feed", "disabled", 10)
