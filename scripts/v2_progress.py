@@ -48,6 +48,7 @@ from eventstudy import db as esdb, v2_funnel as F  # noqa: E402
 
 TRIGGER = 100                                      # registered in HYPOTHESES.md; do not change
 PROMPT_VERSION = "grader-prompt-1"                 # eventstudy/v2_grader_prompt.md
+LAUNCHD_LABEL = "com.vanshk.newsfeed-v2-progress"
 ARM = "primary"                                    # the main test
 PY = os.path.join(ROOT, ".venv", "bin", "python")
 WORK = os.path.join(ROOT, "eventstudy", "data", "v2_work")
@@ -91,6 +92,48 @@ def choose_snapshot(pull, verify_now, rebuild_verified) -> str:
     info = rebuild_verified()
     return (f"VM unreachable; last verified archive ({info['at'][:16]}Z, base + "
             f"{info['deltas']} deltas)")
+
+
+def week_key(when: dt.datetime) -> tuple[int, int]:
+    iso = when.astimezone(dt.timezone.utc).isocalendar()
+    return iso[0], iso[1]
+
+
+def week_already_counted(conn: sqlite3.Connection, now: dt.datetime) -> str | None:
+    """counted_at of a v2_progress row in `now`'s ISO week (UTC), or None.
+
+    Only 5 weekly rows were recorded in 8 weeks, and a kickstart or a launchd catch-up on wake can
+    start a second ~45 minute run in a week that already has its count.
+    """
+    for (at,) in conn.execute("SELECT counted_at FROM v2_progress ORDER BY id DESC"):
+        if week_key(dt.datetime.fromisoformat(at)) == week_key(now):
+            return at
+    return None
+
+
+def is_scheduled(argv_flag: bool, env=os.environ) -> bool:
+    """--scheduled, or launched by this job's own launchd label. The installed plist passes no
+    flag and is not ours to change; launchd sets XPC_SERVICE_NAME to the job label."""
+    return argv_flag or env.get("XPC_SERVICE_NAME") == LAUNCHD_LABEL
+
+
+def snapshot_info(news_db: str, now: dt.datetime) -> dict:
+    """Max article id and the age of the newest article in the snapshot counted from.
+
+    The v2_progress schema is write-once and has no column for these, and adding one needs a
+    migration, so they live in the log/push line only."""
+    c = sqlite3.connect(f"file:{news_db}?mode=ro", uri=True)
+    try:
+        max_id, newest = c.execute("SELECT MAX(id), MAX(fetched_at) FROM articles").fetchone()
+    finally:
+        c.close()
+    age = None
+    if newest:
+        t = dt.datetime.fromisoformat(newest.replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=dt.timezone.utc)
+        age = round((now - t).total_seconds() / 86400, 2)
+    return {"max_article_id": max_id, "newest_fetched_at": newest, "archive_age_days": age}
 
 
 def _load_puller():
@@ -272,6 +315,9 @@ def main() -> int:
     ap.add_argument("--labels", help="labels file (default DIR/grader_view/labels_<grader>.json)")
     ap.add_argument("--keep-snapshot", action="store_true")
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--scheduled", action="store_true",
+                    help="unattended run: exit 0 if this ISO week already has a row (launchd is "
+                         "detected without it)")
     args = ap.parse_args()
 
     conn = esdb.connect()
@@ -287,6 +333,16 @@ def main() -> int:
         import_labels(args.import_labels, args.grader, labels, conn)
         return 0
 
+    now = dt.datetime.now(dt.timezone.utc)
+    if is_scheduled(args.scheduled) and not (args.db or args.export_ungraded):
+        done = week_already_counted(conn, now)
+        if done:
+            print(f"  this ISO week already has a v2_progress row ({done}); scheduled run "
+                  f"skipped. Run by hand to count again.")
+            return 0
+    # Hold the Mac awake for the whole run (released by caffeinate -w when we exit).
+    _load_puller().hold_awake()
+
     try:
         news_db, provenance = (args.db, f"given snapshot {args.db}") if args.db else rebuild()
     except ArchiveRejected as exc:
@@ -298,6 +354,9 @@ def main() -> int:
         export_ungraded(cands, conn, args.export_ungraded)
         return 0
     res = count(cands, meta, conn)
+    snap = snapshot_info(news_db, dt.datetime.now(dt.timezone.utc))
+    provenance += (f"; snapshot max article id {snap['max_article_id']}, newest article "
+                   f"{snap['newest_fetched_at']} ({snap['archive_age_days']} d old)")
     first = record(res, conn)
     if not args.db and not args.keep_snapshot:
         shutil.rmtree(WORK, ignore_errors=True)

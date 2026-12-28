@@ -327,6 +327,36 @@ MAX_CHUNKS_PER_RUN = 40         # a guard, not a limit: 40 x 20k rows is far mor
 AUTO_SKIP_HOURS = 20
 
 
+CAFFEINATE = "/usr/bin/caffeinate"
+
+
+def hold_awake(pid: int | None = None, popen=subprocess.Popen, exists=os.path.exists):
+    """Hold a power assertion for the life of process `pid` (default: this one), or None.
+
+    `caffeinate -i -s -w PID`: -i stops idle sleep, -s stops system sleep on AC (a no-op on
+    battery), -w ties the assertion to the PID so it is released even if we crash. A Monday-10:00
+    job and a 02:30 pull were both interrupted by the Mac sleeping mid-run. No /usr/bin/caffeinate
+    (the VM, Linux) means no-op. Never raises: failing to hold the Mac awake must not stop the work.
+    """
+    if not exists(CAFFEINATE):
+        return None
+    try:
+        return popen([CAFFEINATE, "-i", "-s", "-w", str(os.getpid() if pid is None else pid)],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL)
+    except OSError as exc:
+        print(f"  (could not hold the Mac awake: {exc})")
+        return None
+
+
+def release_awake(proc) -> None:
+    if proc is not None:
+        try:
+            proc.terminate()
+        except OSError:
+            pass
+
+
 def wake_capabilities(run=subprocess.run) -> list[str] | None:
     """The Mac's current system capabilities from `pmset -g systemstate`, or None if unreadable."""
     try:
@@ -635,6 +665,15 @@ def disk_report() -> None:
 
 
 def main() -> int:
+    held: list = []
+    try:
+        return _main(held)
+    finally:
+        for proc in held:
+            release_awake(proc)
+
+
+def _main(held: list) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--base", action="store_true", help="replace the single full snapshot")
     ap.add_argument("--verify", action="store_true", help="rebuild from base+deltas and compare")
@@ -653,6 +692,7 @@ def main() -> int:
     rc = 0
     if args.base or not base_path():
         print("== base ==")
+        held.append(hold_awake())
         pull_base()
 
     if args.verify or args.prove_verify_fails or args.prove_schema_check_fails:
@@ -670,6 +710,8 @@ def main() -> int:
                 print(f"== skipped: {dark} ==")
                 return 0
         print("== deltas ==")
+        if not held:
+            held.append(hold_awake())
         pull_deltas()
         # Reached only if every chunk transferred and verified; a failure raises before this, so
         # the next scheduled slot retries.
