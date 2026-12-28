@@ -173,12 +173,17 @@ def checks() -> list[tuple[str, bool, str]]:
     out.append(("disk", pct > DISK_PCT,
                 f"{pct:.0f}% of {used.total/2**30:.0f} GiB used, {used.free/2**30:.0f} GiB free"))
 
-    stamps = sorted(BACKUPS.glob("newsfeed-2*.db*")) if BACKUPS.is_dir() else []
+    # .CORRUPT copies are renamed from a verification failure and keep a fresh mtime; counting them
+    # let an hour-after-hour failing backup read as "newest backup 5 min old".
+    stamps = sorted(p for p in BACKUPS.glob("newsfeed-2*.db*")
+                    if not p.name.endswith(".CORRUPT")) if BACKUPS.is_dir() else []
+    corrupt = len(list(BACKUPS.glob("newsfeed-2*.CORRUPT"))) if BACKUPS.is_dir() else 0
     if stamps:
         newest = max(p.stat().st_mtime for p in stamps)
         b_age = (dt.datetime.now().timestamp() - newest) / 60
         out.append(("backup", b_age > BACKUP_MIN,
-                    f"newest backup {b_age:.0f} min old, {len(stamps)} kept (limit {BACKUP_MIN} min)"))
+                    f"newest VERIFIED backup {b_age:.0f} min old, {len(stamps)} kept, "
+                    f"{corrupt} .CORRUPT (limit {BACKUP_MIN} min)"))
     else:
         out.append(("backup", True, "no timestamped backup present at all"))
 

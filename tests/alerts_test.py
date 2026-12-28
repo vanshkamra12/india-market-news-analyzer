@@ -238,6 +238,25 @@ def undelivered_section() -> None:
         shutil.rmtree(d)
 
 
+def corrupt_backup_section() -> None:
+    print("\n6. A .CORRUPT copy is not a backup")
+    d = synth(poll=1, art=1, backup=300)              # the newest VERIFIED backup is 5 h old
+    try:
+        fresh = alerts.BACKUPS / "newsfeed-20261229T000000.db.CORRUPT"
+        fresh.write_bytes(b"x")                       # failed verification a minute ago
+        f = {n: (on, txt) for n, on, txt in alerts.checks()}
+        check(f"a fresh .CORRUPT beside a 5 h old backup -> backup FIRES ({f['backup'][1]})",
+              f["backup"][0] is True)
+        check("the detail counts the .CORRUPT copy", "1 .CORRUPT" in f["backup"][1])
+        for p in alerts.BACKUPS.glob("newsfeed-2*.db.gz"):
+            p.unlink()
+        f = {n: (on, txt) for n, on, txt in alerts.checks()}
+        check(f"only a .CORRUPT present -> 'no timestamped backup' fires ({f['backup'][1]})",
+              f["backup"][0] is True and "no timestamped backup" in f["backup"][1])
+    finally:
+        shutil.rmtree(d)
+
+
 def falsifiability_section() -> None:
     print("\nFALSIFIABILITY -- reintroduce each bug and show the check goes red")
     SENT.clear()
@@ -306,6 +325,7 @@ def main() -> int:
     procmem_section()
     edges_section()
     undelivered_section()
+    corrupt_backup_section()
     thresholds_section()
     exclusivity_section()
     falsifiability_section()
