@@ -459,6 +459,13 @@ def store(
                 (revision_of,),
             ).fetchone()[0] or 0) + 1
 
+        # One item, all or nothing: the articles row is autocommitted on the daemon's connection,
+        # so without its own savepoint a later IntegrityError (semantics, item keys, document)
+        # left a half-written article that was counted written AND aborted. The raw payload above
+        # stays: it is immutable evidence and the suppression row points at it.
+        counters = (report.articles_written, report.item_attributed, report.item_unattributed,
+                    report.revisions_stored, len(report.revision_details))
+        conn.execute("SAVEPOINT store_item")
         try:
             conn.execute(
                 "INSERT INTO articles(source_id,raw_payload_id,guid,url,fetch_identity,"
@@ -492,7 +499,13 @@ def store(
                     f"rev{revision_seq} of article {revision_of}: {item.title[:70]!r}")
             if item.document is not None and item.document.body:
                 _store_document(conn, article_id, item, cfg)
+            conn.execute("RELEASE store_item")
         except sqlite3.IntegrityError as exc:
+            conn.execute("ROLLBACK TO store_item")
+            conn.execute("RELEASE store_item")
+            (report.articles_written, report.item_attributed, report.item_unattributed,
+             report.revisions_stored) = counters[:4]
+            del report.revision_details[counters[4]:]
             message = str(exc)
             conn.execute(
                 "INSERT INTO ingest_suppressions(source_id,raw_payload_id,reason,"
@@ -502,4 +515,12 @@ def store(
                  item.payload_sha, None, message, utcnow()),
             )
             report.trigger_aborts.append(f"{item.title[:70]!r}: {message}")
+        except BaseException:
+            # Anything else propagates, but never with the item savepoint still open: on an
+            # autocommit connection with no outer savepoint that would leave every later write
+            # in a transaction nothing commits. (The daemon goes through store_atomic, whose
+            # batch rollback would also close it; a direct caller of store() would not.)
+            conn.execute("ROLLBACK TO store_item")
+            conn.execute("RELEASE store_item")
+            raise
     return report

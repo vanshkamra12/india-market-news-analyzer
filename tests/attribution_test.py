@@ -333,8 +333,41 @@ def main() -> int:
             conn.close()
             return n
         check("store_atomic: the article is rolled back with its failed attribution", failing(True) == 0)
-        check("plain store leaves the article behind, unattributed (the failure the guard prevents)",
-              failing(False) == 1)
+        # Plain store() now rolls back the ITEM whose write fails (a per-item savepoint), so the
+        # single-item 2026-11-01 case no longer strands an article even without the batch guard.
+        check("plain store no longer strands the failing article itself", failing(False) == 0)
+
+        def failing_second(atomic: bool) -> tuple[int, int]:
+            # What the batch guard is still for: item 1 stores, item 2's attribution fails.
+            cfg, conn, ids = fresh_db(tmp, f"atomic2_{atomic}")
+            _, parsed = ingest.parse_feed(rss([
+                gnews_item(HEADLINE, "Mint", "https://www.livemint.com", "CBMiTUlOVA", 50),
+                gnews_item("RBI keeps repo rate unchanged at 5.25%", "Mint",
+                           "https://www.livemint.com", "CBMiTUlOVB", 40)]), NOW, cfg)
+            calls = {"n": 0}
+            real = ingest._attribute
+
+            def attribute_then_fail(*a, **k):
+                calls["n"] += 1
+                if calls["n"] == 2:
+                    raise sqlite3.OperationalError("no such table: article_publishers")
+                return real(*a, **k)
+            ingest._attribute = attribute_then_fail
+            fn = ingest.store_atomic if atomic else ingest.store
+            try:
+                fn(conn, ids["gnews"], parsed, cfg, item_attribution=True)
+            except sqlite3.OperationalError:
+                pass
+            finally:
+                ingest._attribute = real
+            n = conn.execute("SELECT COUNT(*) FROM articles").fetchone()[0]
+            open_txn = conn.in_transaction
+            conn.close()
+            return n, open_txn
+        check("plain store keeps item 1 of a batch whose item 2 fails (no batch atomicity)",
+              failing_second(False) == (1, False))
+        check("store_atomic stores nothing from that batch (the guard is load-bearing)",
+              failing_second(True) == (0, False))
 
         print("\n== 9. stranded articles are repaired from their stored payload ==")
         cfg, conn, ids = fresh_db(tmp, "backfill")
