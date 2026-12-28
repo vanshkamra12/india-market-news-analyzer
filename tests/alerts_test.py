@@ -322,6 +322,79 @@ def source_section() -> None:
         shutil.rmtree(d)
 
 
+def check_error_section() -> None:
+    print("\n6. CHECK ERRORS -- a check that raises is an alarm, and the others still run")
+    SENT.clear()
+    pinged: list[bool] = []
+    real_push, real_ping = alerts.push, alerts.ping_deadman
+    alerts.push = fake_push
+    alerts.ping_deadman = lambda ok: pinged.append(ok) or "stub"
+    d = synth(poll=600, art=1, backup=1)
+    try:
+      with _PinnedDisk(50):
+        # Fault 1: the articles table vanishes -> the barren check raises OperationalError.
+        c = sqlite3.connect(alerts.DB); c.execute("alter table articles rename to articles_x")
+        c.commit(); c.close()
+        try:
+            alerts.main()
+            survived = True
+        except Exception as exc:
+            survived = False
+            print(f"    main() raised {type(exc).__name__}: {exc}")
+        check("main() survives a raising check", survived)
+        st = alerts.load_state() if alerts.STATE.exists() else {}
+        check("state file saved despite the failure", alerts.STATE.exists())
+        check("the raising check is a FIRING check_error:barren alarm",
+              st.get("check_error:barren", {}).get("firing") is True)
+        check("the other checks still ran: liveness fired and was pushed",
+              st.get("liveness", {}).get("firing") is True
+              and any("LIVENESS" in t for t, _ in SENT))
+        check("the check_error alarm was pushed",
+              any("CHECK_ERROR:BARREN" in t for t, _ in SENT))
+        n = len(SENT)
+        alerts.main()
+        check(f"still failing: no repeat push ({len(SENT) - n})", len(SENT) == n)
+
+        # recovery: the table comes back
+        c = sqlite3.connect(alerts.DB); c.execute("alter table articles_x rename to articles")
+        c.commit(); c.close()
+        alerts.main()
+        check("recovered: falling edge pushed and state cleared",
+              any("check_error:barren RECOVERED" in t for t, _ in SENT)
+              and alerts.load_state()["check_error:barren"]["firing"] is False)
+
+        # Fault 2: liveness itself cannot be evaluated (no clean poll row -> NULL).
+        c = sqlite3.connect(alerts.DB); c.execute("delete from fetch_log where error_class is null")
+        c.commit(); c.close()
+        pinged.clear()
+        try:
+            alerts.main()
+            survived = True
+        except Exception:
+            survived = False
+        check("main() survives an unevaluable liveness", survived)
+        check("check_error:liveness fires",
+              alerts.load_state().get("check_error:liveness", {}).get("firing") is True)
+        check(f"the dead-man is WITHHELD when liveness cannot be evaluated ({pinged[-1:]})",
+              pinged[-1:] == [False])
+        check("disk and backup were still evaluated",
+              "disk" in alerts.load_state() and "backup" in alerts.load_state())
+
+        # Fault 3: the database file itself is unreadable.
+        alerts.DB.write_bytes(b"not a database" * 100)
+        try:
+            alerts.main()
+            survived = True
+        except Exception:
+            survived = False
+        check("main() survives a corrupt database", survived)
+        check("disk/backup still evaluated with the DB corrupt",
+              "disk" in alerts.load_state())
+    finally:
+        alerts.push, alerts.ping_deadman = real_push, real_ping
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def falsifiability_section() -> None:
     print("\nFALSIFIABILITY -- reintroduce each bug and show the check goes red")
     SENT.clear()
@@ -390,6 +463,7 @@ def main() -> int:
     procmem_section()
     edges_section()
     undelivered_section()
+    check_error_section()
     corrupt_backup_section()
     source_section()
     thresholds_section()

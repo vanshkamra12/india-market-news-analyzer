@@ -143,37 +143,31 @@ def save_state(s: dict) -> None:
     STATE.write_text(json.dumps(s, indent=1))
 
 
-def checks() -> list[tuple[str, bool, str]]:
-    """(name, firing, detail) for each alarm."""
-    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
-    out: list[tuple[str, bool, str]] = []
+def _check_liveness(conn: sqlite3.Connection, now: dt.datetime) -> tuple[tuple[str, bool, str], float]:
+    last_poll = conn.execute("select max(started_at) from fetch_log where error_class is null").fetchone()[0]
+    age = (now - dt.datetime.strptime(last_poll[:19], "%Y-%m-%dT%H:%M:%S")).total_seconds()
+    return (("liveness", age > LIVENESS_SEC,
+             f"last clean poll {age/60:.1f} min ago (limit {LIVENESS_SEC/60:.0f} min)"), age)
 
-    conn = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=30)
-    try:
-        q = lambda s, *a: conn.execute(s, a).fetchone()[0]
 
-        last_poll = q("select max(started_at) from fetch_log where error_class is null")
-        age = (now - dt.datetime.strptime(last_poll[:19], "%Y-%m-%dT%H:%M:%S")).total_seconds()
-        out.append(("liveness", age > LIVENESS_SEC,
-                    f"last clean poll {age/60:.1f} min ago (limit {LIVENESS_SEC/60:.0f} min)"))
+def _check_barren(conn: sqlite3.Connection, now: dt.datetime, polling: bool) -> tuple[str, bool, str]:
+    last_art = conn.execute("select max(fetched_at) from articles").fetchone()[0]
+    art_age = (now - dt.datetime.strptime(last_art[:19], "%Y-%m-%dT%H:%M:%S")).total_seconds() / 60
+    # Barren only counts when polling is alive -- otherwise it is just liveness again, and two
+    # alarms firing for one cause is how an alert channel gets muted.
+    return ("barren", polling and art_age > BARREN_MIN,
+            f"no new article for {art_age:.0f} min while polling (limit {BARREN_MIN} min, "
+            f"35-day healthy max 70 min)")
 
-        last_art = q("select max(fetched_at) from articles")
-        art_age = (now - dt.datetime.strptime(last_art[:19], "%Y-%m-%dT%H:%M:%S")).total_seconds() / 60
-        # Barren only counts when polling is alive -- otherwise it is just liveness again, and two
-        # alarms firing for one cause is how an alert channel gets muted.
-        polling = age <= LIVENESS_SEC
-        out.append(("barren", polling and art_age > BARREN_MIN,
-                    f"no new article for {art_age:.0f} min while polling (limit {BARREN_MIN} min, "
-                    f"35-day healthy max 70 min)"))
-        out.extend(source_checks(conn, polling))
-    finally:
-        conn.close()
 
+def _check_disk() -> tuple[str, bool, str]:
     used = shutil.disk_usage(ROOT)
     pct = used.used / used.total * 100
-    out.append(("disk", pct > DISK_PCT,
-                f"{pct:.0f}% of {used.total/2**30:.0f} GiB used, {used.free/2**30:.0f} GiB free"))
+    return ("disk", pct > DISK_PCT,
+            f"{pct:.0f}% of {used.total/2**30:.0f} GiB used, {used.free/2**30:.0f} GiB free")
 
+
+def _check_backup() -> tuple[str, bool, str]:
     # .CORRUPT copies are renamed from a verification failure and keep a fresh mtime; counting them
     # let an hour-after-hour failing backup read as "newest backup 5 min old".
     stamps = sorted(p for p in BACKUPS.glob("newsfeed-2*.db*")
@@ -182,12 +176,62 @@ def checks() -> list[tuple[str, bool, str]]:
     if stamps:
         newest = max(p.stat().st_mtime for p in stamps)
         b_age = (dt.datetime.now().timestamp() - newest) / 60
-        out.append(("backup", b_age > BACKUP_MIN,
-                    f"newest VERIFIED backup {b_age:.0f} min old, {len(stamps)} kept, "
-                    f"{corrupt} .CORRUPT (limit {BACKUP_MIN} min)"))
-    else:
-        out.append(("backup", True, "no timestamped backup present at all"))
+        return ("backup", b_age > BACKUP_MIN,
+                f"newest VERIFIED backup {b_age:.0f} min old, {len(stamps)} kept, "
+                f"{corrupt} .CORRUPT (limit {BACKUP_MIN} min)")
+    return ("backup", True, "no timestamped backup present at all")
 
+
+def checks() -> list[tuple[str, bool, str]]:
+    """(name, firing, detail) for each alarm.
+
+    Every check is independent: one that raises (locked or corrupt DB, a NULL where a timestamp was
+    expected, an unreadable directory) becomes a FIRING "check_error:<name>" alarm and the others
+    still run. Before, the exception left main() with nothing evaluated, nothing pushed and the
+    state file unsaved -- the alarm script failing was silent. A failed liveness check is simply
+    absent from the result, which main() treats as "liveness not evaluated" (dead-man withheld).
+    """
+    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+    out: list[tuple[str, bool, str]] = []
+    errors: set[str] = set()
+
+    def run(name: str, fn):
+        try:
+            return fn()
+        except Exception as exc:
+            errors.add(name)
+            out.append((f"check_error:{name}", True,
+                        f"check '{name}' raised {type(exc).__name__}: {exc}"))
+            return None
+
+    conn = run("db", lambda: sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=30))
+    try:
+        age = None
+        if conn is not None:
+            res = run("liveness", lambda: _check_liveness(conn, now))
+            if res is not None:
+                out.append(res[0])
+                age = res[1]
+        if age is not None:
+            polling = age <= LIVENESS_SEC
+            r = run("barren", lambda: _check_barren(conn, now, polling))
+            if r is not None:
+                out.append(r)
+            r = run("sources", lambda: source_checks(conn, polling))
+            if r is not None:
+                out.extend(r)
+    finally:
+        if conn is not None:
+            conn.close()
+
+    for fn, name in ((_check_disk, "disk"), (_check_backup, "backup")):
+        r = run(name, fn)
+        if r is not None:
+            out.append(r)
+
+    for name, entry in sorted(load_state().items()):
+        if name.startswith("check_error:") and entry.get("firing") and name[12:] not in errors:
+            out.append((name, False, f"check '{name[12:]}' evaluates again without error"))
     return out
 
 
@@ -300,7 +344,8 @@ def main() -> int:
     # The dead-man is pinged only when liveness is green, so the external watcher also fires if
     # the daemon dies or this script stops running at all. It follows what the check SAW, not the
     # stored state: an undelivered liveness notice must not let the dead-man report healthy.
-    liveness_ok = not seen.get("liveness", False)
+    # A liveness check that raised is absent from `seen`: not evaluated is not healthy.
+    liveness_ok = "liveness" in seen and not seen["liveness"]
     print(f"  deadman   {ping_deadman(liveness_ok)}")
     try:
         print(f"  procmem   {sample_process_memory(daemon_pid())}")
