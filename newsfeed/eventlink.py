@@ -411,7 +411,7 @@ class EventLinker:
     def _run_stories(self, stories, report, cache_ent, cache_anc) -> EventReport:
         own_txn = not self.conn.in_transaction
         if own_txn:
-            self.conn.execute("BEGIN")
+            self.conn.execute("BEGIN IMMEDIATE")
         try:
             self._link_stories(stories, report, cache_ent, cache_anc, own_txn)
             self._flush_rejections()
@@ -425,6 +425,10 @@ class EventLinker:
             self.conn.execute("COMMIT")
         return report
 
+    # IMMEDIATE, not deferred: a deferred BEGIN followed by a read takes a snapshot, and if another
+    # connection commits before this transaction's first write, that write fails at once with
+    # SQLITE_BUSY_SNAPSHOT -- busy_timeout does not apply. Taking the write lock up front waits on
+    # busy_timeout like the old autocommit statements did. (Review of 1d6ec10; reproduced on WAL.)
     COMMIT_EVERY = 500
 
     # ---------------------------------------------------- in-memory event window
@@ -469,7 +473,7 @@ class EventLinker:
             if own_txn and report.stories_seen and report.stories_seen % self.COMMIT_EVERY == 0:
                 self._flush_rejections()
                 self.conn.execute("COMMIT")
-                self.conn.execute("BEGIN")
+                self.conn.execute("BEGIN IMMEDIATE")
             report.stories_seen += 1
             f = self.features(story)
             if not f.supergroup or len(f.entities) < self.min_shared:

@@ -393,6 +393,42 @@ def main() -> int:
               done == 0, f"{done} stories linked")
         conn.close()
 
+        print("\n== a concurrent writer during a chunk does not crash the linker ==")
+        # Review of 1d6ec10: with a deferred BEGIN the chunk's first read takes a snapshot; if another
+        # connection commits before the chunk's first write, that write fails at once with
+        # SQLITE_BUSY_SNAPSHOT (busy_timeout does not apply). BEGIN IMMEDIATE holds the write lock,
+        # so the OTHER writer waits instead and the linker completes.
+        shutil.copy(template, tmp / "concurrent.db")
+        ccfg = _cfg(tmp, "concurrent")
+        conn = db.connect(ccfg)
+        other = sqlite3.connect(str(tmp / "concurrent.db"), timeout=0.2, isolation_level=None)
+        seen = {"blocked": 0, "committed": 0}
+
+        class Interleaved(EventLinker):
+            n = 0
+
+            def features(self, story):
+                Interleaved.n += 1
+                result = super().features(story)   # the chunk has READ: its snapshot is taken
+                if Interleaved.n == 1:              # ...and has not yet written anything
+                    try:
+                        other.execute("UPDATE sources SET updated_at=updated_at WHERE id=(SELECT MIN(id) FROM sources)")
+                        seen["committed"] += 1
+                    except sqlite3.OperationalError:
+                        seen["blocked"] += 1
+                return result
+        try:
+            Interleaved(ccfg, conn).run(rebuild=True)
+            crashed = None
+        except sqlite3.OperationalError as exc:
+            crashed = exc
+        other.close()
+        check(f"the linker completes with another connection writing mid-chunk ({crashed!r}, {seen})",
+              crashed is None)
+        check("the other writer was made to wait (the linker held the write lock)",
+              seen["blocked"] == 1 and seen["committed"] == 0)
+        conn.close()
+
         print("\n== FALSIFIABILITY: each optimisation, broken, is caught by this comparison ==")
         for cls, why in ((StaleWindowLinker, "window never sees last_activity_at advance"),
                          (NoNewEventsLinker, "events created mid-run are invisible"),
