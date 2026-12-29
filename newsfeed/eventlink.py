@@ -426,9 +426,22 @@ class EventLinker:
         the event it seeded. Human must-links are applied after the scoring pass and never fed the
         caches, so they are left out here too.
 
-        Not repaired: a done story is never re-featured, so members that join it after it was
-        linked do not reach its event (measured small: 3 events on the Oct-7 corpus). Nor are
-        df_share or IDF moved; the active snapshot is used. A rebuild resets all of it.
+        The result equals a rebuild when the new stories sort after every done one and nothing
+        else changed (shown on real data, NOTES L117 s17). Where it does not, a rebuild resets it:
+          * A done story is never re-featured. Members that join a linked story do not reach its
+            event (measured small: 3 events on the Oct-7 corpus), and a story refused before
+            scoring stays refused even if a later `reprocess --stage tag|entity` gives it a
+            supergroup or entities (reproduced). Rebuild after any reprocess.
+          * A late story (first_seen_at before done stories) is scored against an event layer
+            that has already moved past it; a rebuild would process it first and might seed
+            differently. t0 is never moved (tests/t0_revision_test.py).
+          * The cannot-link check reads event membership from stored links, including human
+            must-links an earlier run applied, which a rebuild applies only after scoring. The
+            incremental run can therefore refuse a pair the rebuild would link (the safe side).
+          * df_share and IDF stay on the active snapshot.
+          * apply_must_links runs again on every run; a must-link that still clashes files a new
+            candidate_decision_conflicts row each time, as repeated rebuilds already do (that
+            table is not cleared by a rebuild).
         """
         done = {r[0] for r in self.conn.execute(
             "SELECT story_id FROM story_event_links UNION "
