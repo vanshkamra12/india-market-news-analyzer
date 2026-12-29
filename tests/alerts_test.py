@@ -17,6 +17,8 @@ section ends by reintroducing the bug and showing the check goes red.
                    cause is how a channel gets muted.
   5. UNDELIVERED -- a push that fails must be retried next run, not recorded as told; and the
                    dead-man follows what the check saw, not whether the notice got through.
+  8. SILENCE    -- a feed that answers but has stopped producing (sebi_all, 2026-11-15..26) fires
+                   source_silent:<key>; weekends, outages, restarts and revisions are handled.
 """
 from __future__ import annotations
 
@@ -82,8 +84,10 @@ def synth(poll: float, art: float, backup: float) -> pathlib.Path:
     iso = lambda m: (now - dt.timedelta(minutes=m)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     c = sqlite3.connect(db)
     c.executescript("""
-        create table fetch_log (id integer primary key, started_at text, error_class text);
-        create table articles  (id integer primary key, fetched_at text);
+        create table fetch_log (id integer primary key, started_at text, error_class text,
+                                source_id int, http_status int, items_seen int, body_changed int);
+        create table articles  (id integer primary key, fetched_at text, source_id int,
+                                revision_of int);
         create table sources   (id integer primary key, key text, enabled int, status text,
                                 consecutive_failures int, last_success_at text);
         insert into sources (key, enabled, status, consecutive_failures, last_success_at) values
@@ -322,6 +326,186 @@ def source_section() -> None:
         shutil.rmtree(d)
 
 
+def silence_section() -> None:
+    print("\n8. SILENCE -- a feed that answers 200 but stopped producing (sebi_all, Nov 15-26)")
+    UTC = dt.timezone.utc
+    iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+    def db(articles: dict[str, list], polls: dict[str, tuple], status: dict | None = None):
+        """articles: key -> [(fetched_at, revision_of)]; polls: key -> (first, last, step_min, kind)
+        where kind is 'ok' | 'empty' | '403'."""
+        c = sqlite3.connect(":memory:")
+        c.executescript("""
+            create table sources  (id integer primary key, key text, enabled int, status text);
+            create table articles (id integer primary key, fetched_at text, source_id int, revision_of int);
+            create table fetch_log (id integer primary key, started_at text, error_class text,
+                                    source_id int, http_status int, items_seen int, body_changed int);""")
+        keys = sorted(set(articles) | set(polls))
+        for i, k in enumerate(keys, 1):
+            en, st = (status or {}).get(k, (1, "active"))
+            c.execute("insert into sources values (?,?,?,?)", (i, k, en, st))
+        sid = {k: i for i, k in enumerate(keys, 1)}
+        for k, rows in articles.items():
+            for t, rev in rows:
+                c.execute("insert into articles (fetched_at, source_id, revision_of) values (?,?,?)",
+                          (iso(t), sid[k], rev))
+        for k, (a, b, step, kind) in polls.items():
+            t = a
+            while t <= b:
+                code, err, seen, chg = {"ok": (304, None, 0, 0), "empty": (200, None, 0, 1),
+                                        "403": (403, "HTTPError", 0, 0)}[kind]
+                c.execute("insert into fetch_log (started_at, error_class, source_id, http_status, "
+                          "items_seen, body_changed) values (?,?,?,?,?,?)",
+                          (iso(t), err, sid[k], code, seen, chg))
+                t += dt.timedelta(minutes=step)
+        c.commit()
+        return c
+
+    def fired(c, now, polling=True):
+        return {n: (f, d) for n, f, d in alerts.source_silence_checks(c, polling, now)}
+
+    D = lambda *a: dt.datetime(*a)
+    # 2026-11-13 is the Friday of sebi_all's last article before its silence; 11-18 the Wednesday.
+    last = D(2026, 11, 13, 12, 30)
+    polled = (last - dt.timedelta(hours=1), D(2026, 11, 19), 30, "empty")
+
+    # -- the limits are arithmetic on the measurement, not typed in
+    check("limits follow K x measured longest gap, 12h-rounded, floor 24h: sebi_all 48h -> 72h, "
+          "rbi_press 38h -> 60h, bs_latest 7.7h -> 24h",
+          (alerts.silence_limit_h("sebi_all"), alerts.silence_limit_h("rbi_press"),
+           alerts.silence_limit_h("bs_latest")) == (72, 60, 24))
+    check("weekends are removed from the clock: Fri 18:00 IST -> Mon 18:00 IST is 24 business hours",
+          abs(alerts.business_hours(D(2026, 11, 13, 12, 30), D(2026, 11, 16, 12, 30)) - 24) < 1e-9)
+
+    # -- fires above the limit, silent below it, around the real sebi_all silence
+    c = db({"sebi_all": [(last, None)]}, {"sebi_all": polled})
+    before = fired(c, D(2026, 11, 18, 12, 0))           # 71.5 business hours
+    after = fired(c, D(2026, 11, 18, 13, 0))            # 72.5
+    check("sebi_all at 71.5 business hours of silence (limit 72): quiet", before == {})
+    check("sebi_all at 72.5 business hours: fires source_silent:sebi_all", "source_silent:sebi_all" in after)
+    f, detail = after.get("source_silent:sebi_all", (False, ""))
+    check(f"the detail names the key, the limit, the last article and the empty-feed polls ({detail[:90]}...)",
+          "72h" in detail and "2026-11-13 12:30Z" in detail and "returned an empty feed" in detail
+          and " 0 returned" not in detail)
+    check("the real sebi_all silence is caught within 5.0 days of its last article "
+          "(and 3.4 days after its first empty poll, 2026-11-15 02:31Z)", (D(2026, 11, 18, 13, 0) - last).days <= 5)
+
+    # -- weekends do not count (the whole point of the business clock)
+    fri = D(2026, 11, 13, 12, 30)
+    c = db({"bs_latest": [(fri, None)]}, {"bs_latest": (fri - dt.timedelta(hours=1), D(2026, 11, 16, 4), 30, "ok")})
+    mon = D(2026, 11, 16, 3, 30)            # 63h of wall clock, 15 business hours (limit 24)
+    check("a Friday-evening article is not 'silent' on Monday morning (63 wall hours, 15 business)",
+          fired(c, mon) == {})
+    real_bh, alerts.business_hours = alerts.business_hours, (lambda a, b: (b - a).total_seconds() / 3600)
+    try:
+        wall = fired(c, mon)
+    finally:
+        alerts.business_hours = real_bh
+    check("WITH a wall clock the same healthy weekend false-fires (the weekend exclusion is load-bearing)",
+          "source_silent:bs_latest" in wall)
+
+    # -- a healthy gap at the measured maximum must not fire; K below the measured knee does
+    wk = D(2026, 10, 19, 12, 31)            # sebi_all's real clean maximum: Mon 12:31 -> Wed 12:30, 48h
+    c = db({"sebi_all": [(wk, None)]}, {"sebi_all": (wk - dt.timedelta(hours=1), D(2026, 10, 21, 13), 30, "ok")})
+    now = D(2026, 10, 21, 12, 35)
+    check("sebi_all's own longest healthy gap (48 business hours) does not fire", fired(c, now) == {})
+    real_k, alerts.SILENCE_K = alerts.SILENCE_K, 1.0
+    try:
+        k1 = fired(c, now)
+    finally:
+        alerts.SILENCE_K = real_k
+    check("WITH K=1.0 (limit 48h, no margin) the same healthy gap false-fires", "source_silent:sebi_all" in k1)
+
+    # -- an outage or restart restarts the clock; so does not being polled at all
+    art = D(2026, 12, 1, 6, 0)
+    c = db({"bs_latest": [(art, None)]},
+           {"bs_latest": (D(2026, 12, 3, 6, 0), D(2026, 12, 3, 9, 0), 10, "ok")})   # polling resumed 2.5h ago
+    now = D(2026, 12, 3, 9, 0)
+    check("after a 2-day polling gap the silence is counted from when polling resumed, not from "
+          "before the outage", fired(c, now) == {})
+    real_g, alerts.SILENCE_POLL_GAP_SEC = alerts.SILENCE_POLL_GAP_SEC, 10 ** 9
+    try:
+        nogap = fired(c, now)
+    finally:
+        alerts.SILENCE_POLL_GAP_SEC = real_g
+    check("WITHOUT the poll-gap reset the first poll after an outage false-fires",
+          "source_silent:bs_latest" in nogap)
+    c = db({"bs_latest": [(art, None)]}, {"bs_latest": (art, D(2026, 12, 2, 6, 0), 30, "ok")})
+    check("a source not polled for 3 hours is not 'silent' (that is the breaker's / liveness' business)",
+          fired(c, D(2026, 12, 3, 9, 0)) == {})
+    check("polling dead (liveness firing): nothing, so one cause raises one alarm",
+          fired(db({"sebi_all": [(last, None)]}, {"sebi_all": polled}), D(2026, 11, 18, 13, 0),
+                polling=False) == {})
+
+    # -- who is not covered / what counts as production
+    c = db({"sebi_all": [(last, None)], "ecb_press": [(last, None)], "mystery_feed": [(last, None)]},
+           {"sebi_all": polled, "ecb_press": polled, "mystery_feed": polled},
+           status={"sebi_all": (1, "disabled")})
+    check("a breaker-disabled source is skipped (source:<key> speaks for it); exempt and unlisted "
+          "sources never fire", fired(c, D(2026, 11, 25, 12, 0)) == {})
+    c = db({"bs_latest": [(D(2026, 12, 1, 6, 0), None), (D(2026, 12, 3, 8, 0), 1)]},
+           {"bs_latest": (D(2026, 12, 1, 5, 0), D(2026, 12, 3, 9, 0), 30, "ok")})
+    check("a recent REVISION does not reset the clock: one outlet editing itself is not production "
+          "(revisions are not corroboration; they are not liveness of the feed either)",
+          "source_silent:bs_latest" in fired(c, D(2026, 12, 3, 9, 0)))
+    c = db({"bs_latest": [(D(2026, 12, 1, 6, 0), None)]},
+           {"bs_latest": (D(2026, 12, 1, 5, 0), D(2026, 12, 3, 9, 0), 30, "403")})
+    f, detail = fired(c, D(2026, 12, 3, 9, 0)).get("source_silent:bs_latest", (False, ""))
+    check(f"a feed 403ing below the breaker's reach (Business Standard, Dec 3-10) fires and says "
+          f"how many polls failed ({detail[100:200]!r})", f and " failed" in detail and "4" in detail)
+
+    # -- every source in config.yaml either has a measured limit or is named as exempt
+    import yaml
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    enabled = [s["key"] for s in cfg["sources"] if s.get("enabled", True)]
+    missing = [k for k in enabled if k not in alerts.SILENCE_GAP_H and k not in alerts.SILENCE_EXEMPT]
+    check(f"every enabled source in config.yaml has a silence limit or a stated exemption "
+          f"(a new source must be measured or exempted on purpose; missing: {missing})", not missing)
+    check("no source is both measured and exempt",
+          not set(alerts.SILENCE_GAP_H) & set(alerts.SILENCE_EXEMPT))
+    tier0 = {s["key"] for s in cfg["sources"] if s["tier"] == 0}
+    check(f"the Tier-0 sources the alarm does not cover are exactly the exempt ones, named "
+          f"({sorted(tier0 & set(alerts.SILENCE_EXEMPT))})",
+          tier0 - set(alerts.SILENCE_GAP_H) == tier0 & set(alerts.SILENCE_EXEMPT))
+
+    # -- through the edge loop: once, no repeat, recovery
+    SENT.clear()
+    real, alerts.push = alerts.push, fake_push
+    real_ping, alerts.ping_deadman = alerts.ping_deadman, (lambda ok: "stub")
+    d = synth(poll=1, art=1, backup=1)
+    try:
+        now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+        c = sqlite3.connect(alerts.DB)
+        c.execute("insert into sources (key, enabled, status, consecutive_failures) "
+                  "values ('sebi_all', 1, 'active', 0)")
+        sid = c.execute("select id from sources where key='sebi_all'").fetchone()[0]
+        c.execute("insert into articles (fetched_at, source_id) values (?, ?)",
+                  (iso(now - dt.timedelta(days=14)), sid))
+        t = now - dt.timedelta(days=10)
+        while t <= now:
+            c.execute("insert into fetch_log (started_at, source_id, http_status, items_seen, body_changed) "
+                      "values (?,?,200,0,1)", (iso(t), sid))
+            t += dt.timedelta(minutes=30)
+        c.commit(); c.close()
+        with _PinnedDisk(50):
+            alerts.main()
+            check(f"edge loop: sebi_all silent -> exactly one notice ({[t for t, _ in SENT]})",
+                  len(SENT) == 1 and "SOURCE_SILENT:SEBI_ALL" in SENT[0][0])
+            alerts.main()
+            check(f"still silent: no repeat ({len(SENT)})", len(SENT) == 1)
+            c = sqlite3.connect(alerts.DB)
+            c.execute("insert into articles (fetched_at, source_id) values (?, ?)", (iso(dt.datetime.now(UTC).replace(tzinfo=None)), sid))
+            c.commit(); c.close()
+            alerts.main()
+            check(f"a new article: one RECOVERED notice ({SENT[-1][0]!r})",
+                  len(SENT) == 2 and "source_silent:sebi_all RECOVERED" in SENT[-1][0])
+            alerts.main()
+            check(f"recovered and quiet ({len(SENT)})", len(SENT) == 2)
+    finally:
+        alerts.push, alerts.ping_deadman = real, real_ping
+        shutil.rmtree(d)
+
+
 def check_error_section() -> None:
     print("\n6. CHECK ERRORS -- a check that raises is an alarm, and the others still run")
     SENT.clear()
@@ -481,6 +665,7 @@ def main() -> int:
     check_error_section()
     corrupt_backup_section()
     source_section()
+    silence_section()
     thresholds_section()
     exclusivity_section()
     falsifiability_section()
