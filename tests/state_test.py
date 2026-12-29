@@ -119,14 +119,22 @@ def main() -> int:
             r"\b(amend(ed|ment)|revised|modified|extended till|deadline extended)\b", _re.I)]
         saved_v = det.state_vetoes.get("amended", ())
         det.state_vetoes["amended"] = ()
+        # detect_state() compiles the rules into per-state tables on first use and keeps them, so a
+        # rule changed after that is invisible until the tables are rebuilt. Without this rebuild
+        # the break-it silently tested the FIXED rule and read 0 false positives (after 1d6ec10).
+        det._build_state_tables()
         bare_fp = sum(1 for cid, lab in labels.items()
                       if lab["label"] != "AMENDED"
                       and det.detect_state(cases[cid]["excerpt"]) == "amended")
         det.state_rules["amended"] = saved
         det.state_vetoes["amended"] = saved_v
+        det._build_state_tables()
+        restored_fp = sum(1 for cid, lab in labels.items()
+                          if lab["label"] != "AMENDED"
+                          and det.detect_state(cases[cid]["excerpt"]) == "amended")
         check(f"the bare keyword reintroduces false positives ({bare_fp} of 15), "
               "so this suite can fail", bare_fp > 0)
-        check("and the fixed rule still has none", fp == 0)
+        check(f"and the restored rule has none again ({restored_fp})", restored_fp == 0)
 
     print(f"\n{len(PASS)} passed, {len(FAIL)} failed, {len(_skip.SKIPPED)} skipped, "
           f"{len(OPEN_BUGS)} known open bug(s)")
