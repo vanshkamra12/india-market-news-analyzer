@@ -10,9 +10,11 @@ deterministic synthetic corpus on a freshly migrated scratch database:
   * the linker never moves t0 when a later-arriving story carries an earlier trusted time;
   * but NO code path files an `event_t0_revisions` row for it. Migration 029 states it outright
     ("no code ever writes one") and chose point-in-time t0 from articles.fetched_at instead, because
-    EVENT_LAYER_TABLES wipes the table on every rebuild. The path the invariant text describes is
-    therefore not reached, by design. The STORY-level analogue, story_canonical_revisions, IS filed
-    by dedup and is asserted here as the contrast.
+    EVENT_LAYER_TABLES wipes the table on every rebuild. Inside a rebuild the case cannot arise (the
+    earlier story seeds the event); an incremental `events link` (rebuild=False) does reach it --
+    that path crashed until the linker learned to resume a stored layer -- and t0 is kept, with no
+    row filed. The STORY-level analogue, story_canonical_revisions, IS filed by dedup and is
+    asserted here as the contrast.
 
 Checks that pin the current (designed) behaviour are labelled PIN; they will go red, deliberately,
 the day someone implements event-level revision filing, and should then be replaced by the
@@ -176,22 +178,37 @@ def main() -> int:
               f"{evs[0]['first_seen_at']} article {evs[0]['first_seen_article_id']}")
         ev = evs[0]
 
-        # The only other way for a later story to reach an existing event is an incremental run
-        # (rebuild=False). It cannot: the per-run entity cache starts empty, the first story
-        # cannot match its own event and tries to re-create it.
-        crashed = False
-        try:
-            EventLinker(cfg, conn).run(rebuild=False)
-        except sqlite3.IntegrityError as exc:
-            crashed = "events.event_key" in str(exc)
-        check("PIN (finding): `events link` without --rebuild over an existing event layer "
-              "crashes on events.event_key, so no incremental link of a late story exists", crashed)
-        check("... and t0 and the event count are untouched by it",
-              [(r["id"], r["first_seen_at"]) for r in event_row(conn)] == [(ev["id"], T_B)])
+        print("\n== the same B arriving AFTER A's event exists: an incremental run ==")
+        # Inside a rebuild the earlier member always seeds (above). An incremental run
+        # (rebuild=False) is the path on which an earlier-timed member reaches an EXISTING event.
+        # It used to crash on events.event_key; it now resumes the stored layer.
+        maintenance.clear_event_layer(conn)               # links/transitions reference story 2
+        conn.execute("DELETE FROM story_members WHERE story_id=2")
+        conn.execute("DELETE FROM stories WHERE id=2")
+        EventLinker(cfg, conn).run(rebuild=True)          # the layer as it was before B arrived
+        before = event_row(conn)
+        check("before B: one event, seeded by A at T_A",
+              len(before) == 1 and before[0]["first_seen_at"] == T_A
+              and before[0]["first_seen_article_id"] == 1)
+        add_story(conn, cfg, 2, 2, T_B)
+        rep = EventLinker(cfg, conn).run(rebuild=False)
+        evs = event_row(conn)
+        links = conn.execute(
+            "SELECT story_id, event_id FROM story_event_links ORDER BY story_id").fetchall()
+        check("the incremental run sees only B", rep.stories_seen == 1, str(rep.stories_seen))
+        check("B links to A's existing event (no second event)",
+              len(evs) == 1 and [tuple(r) for r in links] == [(1, evs[0]["id"]), (2, evs[0]["id"])],
+              f"links={[tuple(r) for r in links]} events={len(evs)}")
+        check("t0 stays A's: the linker never tries to move it (and the trigger would refuse)",
+              evs[0]["first_seen_at"] == T_A and evs[0]["first_seen_article_id"] == 1
+              and evs[0]["first_seen_trust"] == "trusted",
+              f"{evs[0]['first_seen_at']} article {evs[0]['first_seen_article_id']}")
+        ev = evs[0]
 
         print("\n== the audit row: PIN of designed behaviour (see module docstring) ==")
         n_rev = conn.execute("SELECT COUNT(*) FROM event_t0_revisions").fetchone()[0]
-        check("PIN: no event_t0_revisions row is filed for the earlier member (path not reached)",
+        check("PIN: no event_t0_revisions row is filed for the earlier member (designed, migration "
+              "029; the path IS reached now, by the incremental run above)",
               n_rev == 0, f"{n_rev} rows -- someone implemented the path; replace this PIN with "
               "field assertions: current=T_A proposed=T_B trust=trusted article=2 status=open")
         check("event_t0_revisions is wiped by every event rebuild (why none is filed)",

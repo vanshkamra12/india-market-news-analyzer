@@ -390,6 +390,8 @@ class EventLinker:
 
         cache_ent: dict[int, dict[int, float]] = defaultdict(dict)
         cache_anc: dict[int, set[str]] = defaultdict(set)
+        if not rebuild:
+            stories = self._resume_from_stored(stories, cache_ent, cache_anc)
 
         # The connection is in autocommit mode, so without an explicit transaction every INSERT
         # and UPDATE below is its own commit -- 20 of the 56 seconds of a 22k-story rebuild
@@ -407,6 +409,47 @@ class EventLinker:
             self.conn.execute(f"PRAGMA cache_size = {prev_cache}")
 
     CACHE_KIB = 65536
+
+    def _resume_from_stored(self, stories, cache_ent, cache_anc) -> list:
+        """An incremental run continues the stored event layer instead of re-scoring it.
+
+        Without this, `run(rebuild=False)` re-scored every story from the start with empty caches:
+        the first story that already had an event failed `_create_event` on UNIQUE
+        events.event_key and the run aborted, and had it not, no new story could ever have linked
+        to an older event because the caches start empty.
+
+        A story is DONE once it has a link or a gate refusal with no event (refused before
+        scoring: no supergroup or no specific entity); every story a run sees ends in one or the
+        other. The caches are rebuilt exactly as the scoring pass built them: in story order, each
+        story's entities and anchors go to its PRIMARY event, the one `_link_stories` filed it
+        under -- its highest-confidence link, ties to the lower event id (the `scored` sort), or
+        the event it seeded. Human must-links are applied after the scoring pass and never fed the
+        caches, so they are left out here too.
+
+        Not repaired: a done story is never re-featured, so members that join it after it was
+        linked do not reach its event (measured small: 3 events on the Oct-7 corpus). Nor are
+        df_share or IDF moved; the active snapshot is used. A rebuild resets all of it.
+        """
+        done = {r[0] for r in self.conn.execute(
+            "SELECT story_id FROM story_event_links UNION "
+            "SELECT story_id FROM gate_rejections WHERE event_id IS NULL")}
+        if not done:
+            return stories
+        primary: dict[int, tuple[float, int]] = {}
+        for r in self.conn.execute(
+                "SELECT story_id, event_id, confidence FROM story_event_links "
+                "WHERE method IN ('seed', 'scored')"):
+            key = (-r["confidence"], r["event_id"])
+            cur = primary.get(r["story_id"])
+            if cur is None or key < cur:
+                primary[r["story_id"]] = key
+        for story in stories:
+            key = primary.get(story["id"])
+            if key is not None:
+                f = self.features(story)
+                cache_ent[key[1]].update(f.entities)
+                cache_anc[key[1]] |= f.anchors
+        return [s for s in stories if s["id"] not in done]
 
     def _run_stories(self, stories, report, cache_ent, cache_anc) -> EventReport:
         own_txn = not self.conn.in_transaction
