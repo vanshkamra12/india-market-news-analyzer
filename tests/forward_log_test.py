@@ -7,14 +7,19 @@ Frozen: 250-day lookback, >= 60 qualifying observations, "non-event" excludes th
 series and of every previously logged forward event, baseline uses only data before day 0, day 0 =
 first trading day whose 15:30 IST close is at or after the announcement. This suite pins that on
 synthetic series whose answers are worked by hand below, then (when the local eventstudy.db is
-present) recomputes every stored forward_log row by an independent implementation, read-only.
+present) recomputes every stored forward_log row by an independent implementation, read-only, as
+it was logged: from the calendar rows and forward entries that existed at that moment.
 
 It does not choose or change the method; a disagreement is reported, not repaired.
+
+FORWARD_LOG_TEST_DB points part_real at another copy of the database (used to show that a
+tampered stored value turns it red).
 """
 from __future__ import annotations
 
 import datetime as dt
 import importlib.util
+import os
 import pathlib
 import sqlite3
 import sys
@@ -32,7 +37,8 @@ _spec.loader.exec_module(FL)
 
 PASS: list[str] = []
 FAIL: list[str] = []
-REAL_DB = ROOT / "eventstudy" / "data" / "eventstudy.db"
+REAL_DB = pathlib.Path(os.environ.get("FORWARD_LOG_TEST_DB")
+                       or ROOT / "eventstudy" / "data" / "eventstudy.db")
 
 
 def check(label: str, ok: bool) -> None:
@@ -302,10 +308,14 @@ def independent_day0(ev, days: list[str]) -> str | None:
     return None
 
 
+def utc(s: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
 def part_real() -> None:
-    print("\n== stored forward_log rows, recomputed independently (read-only) ==")
+    print("\n== stored forward_log rows, recomputed as logged (read-only) ==")
     if not _skip.have(REAL_DB):
-        _skip.skip("forward_log stored rows", f"{REAL_DB.relative_to(ROOT)} not present (local-only data)")
+        _skip.skip("forward_log stored rows", f"{REAL_DB} not present (local-only data)")
         return
     c = sqlite3.connect(f"file:{REAL_DB}?mode=ro", uri=True, timeout=30)
     c.row_factory = sqlite3.Row
@@ -316,18 +326,32 @@ def part_real() -> None:
     pos = {d: i for i, d in enumerate(days)}
     vid = c.execute("SELECT id FROM instruments WHERE canonical='India VIX'").fetchone()[0]
     lvl = {r[0]: r[1] for r in c.execute("SELECT trade_date, close FROM prices WHERE instrument_id=?", (vid,))}
-    event_days = {r[0] for r in c.execute(
-        """SELECT d.day0 FROM event_day0 d JOIN macro_events m ON m.id=d.event_id
+    # Each entry is recomputed from what existed when it was logged: macro_events rows created
+    # before its logged_at, and forward day-0s logged before it. "Before" for forward entries is
+    # the lower id, not the timestamp: one run logs several entries under a single logged_at, and
+    # each later one already excludes the earlier ones. Calendar rows added afterwards are meant to
+    # leave a write-once entry behind (NOTES L120: 28 rows on 2027-01-01 moved all three), so the
+    # full-calendar figure is printed for the record and never checked.
+    macro = [(r[0], utc(r[1])) for r in c.execute(
+        """SELECT d.day0, m.created_at FROM event_day0 d JOIN macro_events m ON m.id=d.event_id
            WHERE d.mapping_mode='default' AND d.studiable=1 AND d.day0 IS NOT NULL
-             AND m.series IN ('fomc','rbi_mpc','us_cpi','india_cpi','india_gdp')""")}
-    event_days |= {r["day0"] for r in rows}
+             AND m.series IN ('fomc','rbi_mpc','us_cpi','india_cpi','india_gdp')""")]
 
     def pct(i: int) -> float | None:
         if i < 1 or not lvl.get(days[i - 1]) or not lvl.get(days[i]):
             return None
         return 100.0 * (lvl[days[i]] - lvl[days[i - 1]]) / lvl[days[i - 1]]
 
+    def base(i: int, excluded: set[str]) -> tuple[int, float | None]:
+        vals = [pct(j) for j in range(max(0, i - 250), i) if days[j] not in excluded]
+        vals = sorted(v for v in vals if v is not None)
+        n = len(vals)
+        return n, (vals[n // 2] if n % 2 else (vals[n // 2 - 1] + vals[n // 2]) / 2) if n else None
+
     for r in rows:
+        at = utc(r["logged_at"])
+        event_days = {d for d, created in macro if created < at}
+        event_days |= {x["day0"] for x in rows if x["id"] < r["id"]}
         tag = f"{r['series']} {r['announce_date_local']}"
         ev = c.execute("SELECT * FROM forward_events WHERE id=?", (r["forward_event_id"],)).fetchone()
         d0 = independent_day0(ev, days)
@@ -338,15 +362,15 @@ def part_real() -> None:
         ch = pct(i)
         check(f"{tag}: change {r['vix_change_pct']:+.4f}% recomputed {ch:+.4f}%",
               close(ch, r["vix_change_pct"], 1e-9))
-        vals = [pct(j) for j in range(max(0, i - 250), i) if days[j] not in event_days]
-        vals = sorted(v for v in vals if v is not None)
-        n = len(vals)
-        med = (vals[n // 2] if n % 2 else (vals[n // 2 - 1] + vals[n // 2]) / 2) if n else None
-        check(f"{tag}: baseline n stored {r['baseline_n']} recomputed {n}", n == r["baseline_n"])
-        check(f"{tag}: baseline median stored {r['baseline_median_pct']:+.4f} recomputed "
+        n, med = base(i, event_days)
+        check(f"{tag}: baseline n stored {r['baseline_n']} recomputed as logged {n}", n == r["baseline_n"])
+        check(f"{tag}: baseline median stored {r['baseline_median_pct']:+.4f} recomputed as logged "
               f"{med if med is None else round(med, 4):+}", close(med, r["baseline_median_pct"], 1e-9))
-        check(f"{tag}: d = change - median, stored {r['d_pp']:+.4f}pp recomputed {ch - med:+.4f}pp",
-              close(ch - med, r["d_pp"], 1e-9))
+        check(f"{tag}: d = change - median, stored {r['d_pp']:+.4f}pp recomputed as logged "
+              f"{ch - med:+.4f}pp", close(ch - med, r["d_pp"], 1e-9))
+        fn, fmed = base(i, {d for d, _ in macro} | {x["day0"] for x in rows})
+        print(f"    (for the record, not checked) {tag} with today's full calendar: baseline n={fn} "
+              f"median {fmed:+.4f}, d {ch - fmed:+.4f}pp")
         want = REGISTERED.get((r["series"], r["announce_date_local"]))
         if want is not None:
             check(f"{tag}: d rounds to the reported {want:+.2f}pp", round(r["d_pp"], 2) == want)
