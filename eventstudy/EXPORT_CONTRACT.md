@@ -43,7 +43,16 @@ Families:
 - `india_cpi`
 - `india_gdp`
 
-Status: `released`, `scheduled` or `tentative`.
+Status: `released`, `scheduled` or `tentative`. It is set against the export's own watermark
+(`as_of.outages_watermark_utc`, the last poll in the news snapshot), never the wall clock, so the same
+inputs give the same status:
+- `released`: a calendar row whose announcement instant is at or before the watermark;
+- `scheduled`: a date after the watermark;
+- `tentative`: a date after the watermark that the issuer calls tentative (the Fed's "tentative until
+  confirmed"). `tentative` is then true as well.
+
+A date that is both on the calendar and on the forward schedule is one row: the calendar's, carrying
+the schedule's tentative flag. `event_id` is unique; the producer refuses to write a duplicate.
 
 | column | meaning |
 |---|---|
@@ -53,7 +62,7 @@ Status: `released`, `scheduled` or `tentative`.
 | `t0_precision` | `exact_minute`, `window` (official bounds, no point time) or `date_only` |
 | `t0_trust` | `trusted` (an official stated time) or `inferred` (the date only) |
 | `timing_provenance` | `published` or `inferred` |
-| `t0_basis` | `official_stated_time`, `official_schedule` (future events) or `official_release_evidence` (verified research); NULL when there is no t0 |
+| `t0_basis` | `official_stated_time` (released), `official_schedule` (not yet released at the watermark) or `official_release_evidence` (verified research); NULL when there is no t0 |
 | `t0_evidence_url` | the official page that states the time |
 | `t0_note` | why a known-but-unevidenced time was not exported |
 | `t0_lower_utc`, `t0_upper_utc`, `t0_uncertainty_sec` | the interval in which the release happened. Exact: [t0, t0+60s), 60s. Window: the evidenced bounds. Date only: the whole local day, 86400s. |

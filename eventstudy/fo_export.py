@@ -150,17 +150,40 @@ def _evidence(es: sqlite3.Connection) -> dict:
         "AND verified=1 ORDER BY precision='window'")}
 
 
-def scheduled_events(es: sqlite3.Connection) -> pa.Table:
+def scheduled_events(es: sqlite3.Connection, watermark: dt.datetime) -> pa.Table:
+    """One row per event_id, with the status taken from the export's own watermark.
+
+    `watermark` is the last poll in the news snapshot (outages() computes it). A macro_events row is
+    `released` only if its announced_at_utc is at or before it; after it the row is `scheduled`, or
+    `tentative` when forward_events holds the date as tentative. The wall clock is never read, so
+    the same inputs always give the same export.
+
+    Since 2027-01-01 macro_events also holds future dates that forward_events lists too (NOTES L120,
+    L121). A forward_events row whose series and date are already in macro_events is skipped, and its
+    tentative flag moves onto the macro_events row that stays. Before this, 11 events were exported
+    twice and 25 future rows said `released`.
+    """
+    if watermark is None:
+        raise ValueError("scheduled_events needs the export watermark (the news snapshot has no polls)")
     ev = _evidence(es)
-    rows = []
+    fwd = {(f["series"], f["announce_date_local"]): f for f in es.execute(
+        "SELECT * FROM forward_events ORDER BY series, announce_date_local")}
+    rows, in_macro = [], set()
     for m in es.execute("SELECT * FROM macro_events ORDER BY series, announce_date_local, id"):
+        key = (m["series"], m["announce_date_local"])
+        in_macro.add(key)
+        released = _utc(m["announced_at_utc"]) <= watermark
+        tentative = not released and key in fwd and bool(fwd[key]["tentative"])
+        status = "released" if released else "tentative" if tentative else "scheduled"
         r = _base_event(m["series"], m["announce_date_local"], m["tz_label"], m["label"],
-                        "released", m["source_url"], m["source_quote"])
+                        status, m["source_url"], m["source_quote"])
+        r["tentative"] = tentative
         if m["time_precision"] == "exact" and m["series"] in TIME_ON_SOURCE_PAGE:
             t0 = _local_to_utc(m["announce_date_local"], m["announce_time_local"], m["tz_label"])
             if t0 != _utc(m["announced_at_utc"]):
                 raise ValueError(f"macro_events {m['id']}: local time and stored UTC disagree")
-            _set_t0(r, t0, "official_stated_time", m["source_url"])
+            # Not yet released: the time is the schedule's, as for a forward_events row.
+            _set_t0(r, t0, "official_stated_time" if released else "official_schedule", m["source_url"])
         elif (m["series"], m["announce_date_local"]) in ev:
             e = ev[(m["series"], m["announce_date_local"])]
             if e["precision"] == "exact_minute":
@@ -179,7 +202,9 @@ def scheduled_events(es: sqlite3.Connection) -> pa.Table:
                  quote_verbatim=bool(m["quote_verbatim"]),
                  decision_available_at_utc=r["public_t0_utc"] if m["decision"] else None)
         rows.append(r)
-    for f in es.execute("SELECT * FROM forward_events ORDER BY series, announce_date_local"):
+    for key, f in fwd.items():
+        if key in in_macro:
+            continue
         r = _base_event(f["series"], f["announce_date_local"], f["tz_label"],
                         "scheduled meeting", "tentative" if f["tentative"] else "scheduled",
                         f["source_url"], f["source_quote"])
@@ -191,6 +216,10 @@ def scheduled_events(es: sqlite3.Connection) -> pa.Table:
             _set_date_only(r, f["announce_date_local"], f["tz_label"])
         rows.append(r)
     rows.sort(key=lambda r: r["event_id"])
+    ids = [r["event_id"] for r in rows]
+    if len(ids) != len(set(ids)):
+        dup = sorted({i for i in ids if ids.count(i) > 1})
+        raise ValueError(f"scheduled_events: event_id not unique: {', '.join(dup[:10])}")
     return pa.Table.from_pylist(rows, schema=SCHED_SCHEMA)
 
 
@@ -329,10 +358,10 @@ def build(news_db: str, out: str, es_path: str | None = None, *,
     outdir = Path(out)
     outdir.mkdir(parents=True, exist_ok=True)
 
-    sched = scheduled_events(es)
+    outs, watermark = outages(news)
+    sched = scheduled_events(es, watermark)
     if _sched_hook:
         sched = _sched_hook(sched, news)
-    outs, watermark = outages(news)
     idx, prices_to = daily_indices(es)
     files = {"scheduled_events.parquet": sched, "outages.parquet": outs,
              "daily_indices.parquet": idx}
