@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""The forward test. Updates prices, then logs the registered statistic for any event now measurable.
+"""The forward test. Updates prices, rebuilds event_day0, then logs the registered statistic for any
+event now measurable.
 
 The method is FROZEN by HYPOTHESES.md (2026-10-08). This script computes it; it does not choose it.
 Nothing here may be changed to improve the result, and `forward_log` has write-once triggers so an
 entry cannot be revised after the fact.
 
 Usage, on the Mac only:
-    scripts/forward_log.py                      # update prices, log anything measurable, show status
+    scripts/forward_log.py                      # update prices, rebuild event_day0, log, show status
     scripts/forward_log.py --status             # show status without fetching
     scripts/forward_log.py --add rbi_mpc 2026-12-05 --url <rbi url> [--time 10:00] [--quote "..."]
 """
@@ -38,6 +39,16 @@ def update_prices(conn) -> dict:
     prices.rebuild_prices(conn)
     R.build_returns(conn)
     return {"fetched": s["requested"], "trading": s["trading"], "from": str(start), "to": str(end)}
+
+
+def refresh_day0(conn) -> dict:
+    """Rebuild event_day0 from the trading days now in prices, before anything is logged.
+
+    event_day0 maps an event only once its day 0 has traded, so a calendar row loaded ahead of time
+    stays unmapped until the next rebuild. Left as a manual step (NOTES L120), a forgotten rebuild
+    would leave that event's day 0 inside the next entry's "non-event" baseline.
+    """
+    return tradingcal.build_day0(conn, tradingcal.trading_days(conn))
 
 
 def baseline(conn, days, index, chg, day0: str) -> tuple[float, int] | None:
@@ -168,6 +179,7 @@ def main() -> int:
     if not a.status:
         u = update_prices(conn)
         print(f"  prices: fetched {u['fetched']} date(s)" + (f" {u['from']}..{u['to']}" if u["from"] else " (up to date)"))
+        print(f"  event_day0: rebuilt, {refresh_day0(conn)['rows']} rows")
         for w in log_due(conn):
             print(f"  LOGGED {w['series']} announced {w['announce']} -> day0 {w['day0']}: "
                   f"VIX {w['chg']:+.2f}%, baseline {w['baseline']:+.2f}%, d={w['d']:+.2f}pp ({w['basis']})")

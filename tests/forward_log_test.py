@@ -17,18 +17,21 @@ tampered stored value turns it red).
 """
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import importlib.util
+import io
 import os
 import pathlib
 import sqlite3
 import sys
+import tempfile
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from eventstudy import db as esdb, vix as V                   # noqa: E402
+from eventstudy import db as esdb, tradingcal, vix as V       # noqa: E402
 from tests import _skip, _summary                              # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("forward_log", ROOT / "scripts" / "forward_log.py")
@@ -61,25 +64,38 @@ def weekdays(n: int, start=dt.date(2025, 1, 6), skip=()) -> list[dt.date]:
     return out
 
 
-def make_db(days: list[dt.date], chg: dict[int, float]) -> sqlite3.Connection:
-    """In-memory eventstudy schema with an India VIX series whose day-k change is chg[k] percent.
+def make_db(days: list[dt.date], chg: dict[int, float], path: str = ":memory:",
+            upto: int | None = None) -> sqlite3.Connection:
+    """Eventstudy schema with an India VIX series whose day-k change is chg[k] percent.
 
     level[0] = 100 and level[k] = level[k-1] * (1 + chg[k]/100), so the registered statistic's
     change (level[k]-level[k-1])/level[k-1]*100 equals chg[k] (to float precision) by construction.
+    Prices stop before days[upto] when upto is given (add_vix adds the rest later).
     """
-    c = sqlite3.connect(":memory:")
+    c = sqlite3.connect(path)
     c.row_factory = sqlite3.Row
     esdb.migrate(c)
+    # One placeholder snapshot, so the prices satisfy their foreign key when a test reopens the
+    # file through db.connect(), which turns foreign keys on.
+    c.execute("INSERT INTO raw_snapshots (id, requested_date, url, http_status, bytes, sha256, "
+              "is_trading_day, fetched_at) VALUES (0, '1900-01-01', 'x', 200, 0, 'x', 0, 't')")
     vid = c.execute("SELECT id FROM instruments WHERE canonical='India VIX'").fetchone()
-    vid = vid[0] if vid else c.execute(
-        "INSERT INTO instruments (canonical, kind) VALUES ('India VIX', 'volatility')").lastrowid
+    if not vid:
+        c.execute("INSERT INTO instruments (canonical, kind) VALUES ('India VIX', 'volatility')")
+    add_vix(c, days, chg, 0, len(days) if upto is None else upto)
+    return c
+
+
+def add_vix(c, days: list[dt.date], chg: dict[int, float], lo: int, hi: int) -> None:
+    """Insert the India VIX closes of days[lo:hi], on the same level path as make_db."""
+    vid = c.execute("SELECT id FROM instruments WHERE canonical='India VIX'").fetchone()[0]
     lvl = 100.0
-    for k, d in enumerate(days):
+    for k in range(hi):
         if k > 0:
             lvl *= 1 + chg[k] / 100.0
-        c.execute("INSERT INTO prices (instrument_id, trade_date, close, source_name, raw_snapshot_id) "
-                  "VALUES (?, ?, ?, 'x', 0)", (vid, d.isoformat(), lvl))
-    return c
+        if k >= lo:
+            c.execute("INSERT INTO prices (instrument_id, trade_date, close, source_name, raw_snapshot_id) "
+                      "VALUES (?, ?, ?, 'x', 0)", (vid, days[k].isoformat(), lvl))
 
 
 def macro_day0(c, series: str, day0: dt.date) -> None:
@@ -279,6 +295,74 @@ def part_alignment() -> None:
           n0 == 0 and c.execute("SELECT COUNT(*) FROM forward_log").fetchone()[0] == len(cases))
 
 
+def part_day0_refresh() -> None:
+    print("\n== the daily run rebuilds event_day0 before it logs ==")
+    # 300 weekdays, idx 0..299. An RBI resolution published 11:45 IST on idx 280 is already in the
+    # calendar, but the price history ends at idx 270, so the last rebuild gave it no day 0. The
+    # run's price update (stubbed: no network) adds idx 271..299; the forward event is idx 290.
+    # Daily % changes: 1..39 +10 (outside the window), 40..164 +1, 165..289 +3, except 280 +9 (the
+    # resolution); 290 -2.5 (day 0); 291..299 +50. Window = idx 40..289.
+    #   resolution excluded: 125 ones + 124 threes, n=249, median = 125th = 1.0, d = -3.5
+    #   resolution leaked:   125 ones + 124 threes + one 9, n=250, median = (1+3)/2 = 2.0, d = -4.5
+    days = weekdays(300)
+    chg = {k: 10.0 for k in range(1, 40)}
+    chg.update({k: 1.0 for k in range(40, 165)})
+    chg.update({k: 3.0 for k in range(165, 290)})
+    chg[280], chg[290] = 9.0, -2.5
+    chg.update({k: 50.0 for k in range(291, 300)})
+    release = days[280].isoformat()
+
+    def run(rebuild: bool) -> tuple:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = str(pathlib.Path(tmp) / "es.db")
+            c = make_db(days, chg, path, upto=271)
+            at = dt.datetime.combine(days[280], dt.time(11, 45), tzinfo=tradingcal.IST)
+            c.execute("""INSERT INTO macro_events (series, label, announced_at_utc, announce_date_local,
+                             announce_time_local, tz_label, time_precision, source_url, verified_at,
+                             created_at)
+                         VALUES ('rbi_mpc', 'x', ?, ?, '11:45', 'Asia/Kolkata', 'exact', 'u', 't', 't')""",
+                      (at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), release))
+            tradingcal.build_day0(c, tradingcal.trading_days(c))
+            before = c.execute("SELECT day0 FROM event_day0 WHERE mapping_mode='default'").fetchone()[0]
+            fwd_event(c, "rbi_mpc", days[290], None)
+            c.commit()
+            c.close()
+
+            def fake_update(conn) -> dict:
+                add_vix(conn, days, chg, 271, 300)
+                conn.commit()
+                return {"fetched": 29, "trading": 29, "from": str(days[271]), "to": str(days[299])}
+
+            saved = FL.update_prices, FL.refresh_day0, FL.db.connect, sys.argv
+            FL.update_prices = fake_update
+            if not rebuild:
+                FL.refresh_day0 = lambda conn: {"rows": 0}
+            FL.db.connect = lambda *a, **k: saved[2](path)
+            sys.argv = ["forward_log.py"]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    FL.main()
+            finally:
+                FL.update_prices, FL.refresh_day0, FL.db.connect, sys.argv = saved
+            c = sqlite3.connect(path)
+            c.row_factory = sqlite3.Row
+            mapped = release in V.event_days(c, "rbi_mpc")
+            log = c.execute("SELECT baseline_median_pct, baseline_n, d_pp FROM forward_log").fetchall()
+            c.close()
+            return before, mapped, log
+
+    before, mapped, log = run(rebuild=True)
+    check("fixture: before the run the resolution has no day 0 (its day had not traded)", before is None)
+    check(f"with the rebuild, the newly traded {release} is an event day", mapped)
+    check("and the entry's baseline excludes it: (1.0, n=249), d = -3.5pp",
+          len(log) == 1 and close(log[0][0], 1.0, 1e-6) and log[0][1] == 249 and close(log[0][2], -3.5, 1e-6))
+    # Break it: the same run with the rebuild removed.
+    _, mapped, log = run(rebuild=False)
+    check(f"break-it: without the rebuild, {release} is missing from the event days", not mapped)
+    check("break-it: and it leaks into the baseline: (2.0, n=250), d = -4.5pp",
+          len(log) == 1 and close(log[0][0], 2.0, 1e-6) and log[0][1] == 250 and close(log[0][2], -4.5, 1e-6))
+
+
 # ---------------------------------------------------------------- the real, stored entries
 
 REGISTERED = {  # (series, announce_date) -> d_pp as printed in logs/forward-log.out.log
@@ -384,6 +468,7 @@ def main() -> int:
     part_statistic()
     part_min_obs()
     part_alignment()
+    part_day0_refresh()
     part_real()
     print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
     if FAIL:
